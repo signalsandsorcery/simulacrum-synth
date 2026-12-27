@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --with pedalboard python3
 """
 macOS / Linux VST3 & AudioUnit Oracle Bridge for `simulacrum-foundry` (`--oracle-cmd`).
 

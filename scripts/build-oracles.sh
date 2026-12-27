@@ -33,6 +33,9 @@ python3 - "${MSFA_JNI}/synth.h" <<'PY'
 import sys, pathlib
 p = pathlib.Path(sys.argv[1])
 txt = p.read_text()
+if "libkern/OSAtomic.h" in txt:
+    txt = txt.replace("#include <libkern/OSAtomic.h>", "// macOS modern SDK compat")
+    txt = txt.replace("#define SynthMemoryBarrier() OSMemoryBarrier()", "#define SynthMemoryBarrier() __sync_synchronize()")
 if "#include <algorithm>" not in txt:
     old = """template<typename T>
 inline static T min(const T& a, const T& b) {
@@ -44,7 +47,8 @@ inline static T max(const T& a, const T& b) {
     return a > b ? a : b;
 }"""
     new = "#include <algorithm>\nusing std::min;\nusing std::max;"
-    p.write_text(txt.replace(old, new))
+    txt = txt.replace(old, new)
+p.write_text(txt)
 PY
 "${CXX}" -O3 -std=c++17 "${SHARED_FLAGS[@]}" -fvisibility=default \
   -include stddef.h -Wno-narrowing -Wno-parentheses \
