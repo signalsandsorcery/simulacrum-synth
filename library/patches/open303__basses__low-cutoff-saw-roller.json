@@ -1,0 +1,130 @@
+{
+  "name": "Low Cutoff Saw Roller",
+  "category": "Basses",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 39.33606,
+  "master_gain": 1.9740387,
+  "amp_vel_sens": 0.0,
+  "accent_gain_boost": 0.75688905,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.19010784,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 528.33307,
+    "resonance": 0.23880805,
+    "svf_morph": 0.0,
+    "drive": 2.5004334,
+    "keytrack": 0.52628076,
+    "env_mod_octaves": 1.349091,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 1.786791,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 2.74996,
+    "decay_ms": 2092.9353,
+    "sustain": 0.3898676,
+    "release_ms": 14.537852,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 2.74996,
+    "decay_ms": 294.52176,
+    "sustain": 0.0,
+    "release_ms": 14.537852,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.27636495,
+    "pre_gain": 2.3577693,
+    "bias": -0.3516224,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 15978.155,
+    "per_voice": false,
+    "curve": [
+      -0.9998314,
+      -0.9980225,
+      -0.9893733,
+      -0.96674824,
+      -0.9150191,
+      -0.80584323,
+      -0.6030941,
+      -0.30825117,
+      0.0,
+      0.24377207,
+      0.50590414,
+      0.7259965,
+      0.8693943,
+      0.9464812,
+      0.9825235,
+      0.99672014,
+      0.99971974
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.05076093,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Basses",
+    "role": "bass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Basses-Low",
+      "Basses-Hi"
+    ],
+    "source_synth_id": "open303",
+    "source_synth_name": "Open303",
+    "source_patch_name": "Low Cutoff Saw Roller",
+    "source_pack": "deep-sub-303",
+    "source_sha256": "e1148b3b833a707d3404755f5346a09987ea269cb6a46c5f11553f26b190e190",
+    "acoustic_fingerprint": "afp1:f9a4dc9f490b13cb:d5c9dae1d9b187655147454444444444:8244c092"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "name": "MK Planet Venus",
+  "category": "Synths",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 50.820293,
+  "master_gain": 0.5435441,
+  "amp_vel_sens": 0.05666378,
+  "accent_gain_boost": 0.0106542595,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.6167918,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 14247.538,
+    "resonance": 0.13963859,
+    "svf_morph": 0.0,
+    "drive": 2.080779,
+    "keytrack": 0.47278115,
+    "env_mod_octaves": -0.14602363,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.5586117,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 1.3420786,
+    "decay_ms": 137.21133,
+    "sustain": 0.5995188,
+    "release_ms": 239.65,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 1.3420786,
+    "decay_ms": 180.45065,
+    "sustain": 0.0,
+    "release_ms": 239.65,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 4.6499977,
+    "shape": 0.5,
+    "pitch_vibrato_cents": 16.54313,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.45466992,
+    "pre_gain": 2.2762547,
+    "bias": 0.37823534,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 13782.367,
+    "per_voice": false,
+    "curve": [
+      -0.99963415,
+      -0.9957249,
+      -0.9773666,
+      -0.93177646,
+      -0.8386905,
+      -0.67864335,
+      -0.4566752,
+      -0.21486028,
+      0.0,
+      0.28467485,
+      0.5695452,
+      0.78019464,
+      0.9011494,
+      0.9607786,
+      0.98738605,
+      0.9976469,
+      0.9997992
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.29773355,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.072997704,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Synths",
+    "role": "lead",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Synths-Low",
+      "Synths-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "MK Planet Venus",
+    "source_pack": "2 LEAD",
+    "source_sha256": "e95a41cc2ca5d83b3c35bdfa9753e009de46c8133c0c3ee710e2b9581c4d2a41",
+    "acoustic_fingerprint": "afp1:fdc7cc3b474b07c9:bfafbfa7a280797d7c7165635f5b564d:855856d7"
+  }
+}

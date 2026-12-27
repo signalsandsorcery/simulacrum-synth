@@ -1,0 +1,130 @@
+{
+  "name": "Landslide",
+  "category": "Drones",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.20531996,
+  "amp_vel_sens": 0.097755246,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.5701788,
+    "osc1_pulse_width": 0.27942058,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.8900383,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 5.801091,
+    "sub_level": 0.16271496,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.49401924,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 987.938,
+    "resonance": 0.12203118,
+    "svf_morph": 0.0,
+    "drive": 2.0078168,
+    "keytrack": 1.045905,
+    "env_mod_octaves": -1.0948396,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 800.0,
+    "decay_ms": 27.995146,
+    "sustain": 0.92301905,
+    "release_ms": 449.46402,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 611.0829,
+    "sustain": 0.8029822,
+    "release_ms": 449.46402,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 17.85003,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 14.44775,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.5682527,
+    "pre_gain": 11.899119,
+    "bias": 0.04056239,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 4200.0,
+    "per_voice": false,
+    "curve": [
+      -1.0182836,
+      -1.0175611,
+      -1.0140663,
+      -1.0045817,
+      -0.9810987,
+      -0.923021,
+      -0.77847904,
+      -0.45658225,
+      0.018351052,
+      0.50999963,
+      0.83127016,
+      0.96394134,
+      1.0034788,
+      1.005835,
+      0.9974823,
+      0.9895679,
+      0.984663
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.273972,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.30302846,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Drones",
+    "role": "pads",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Drones-Low",
+      "Drones-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "Landslide",
+    "source_pack": "3 Pads",
+    "source_sha256": "8891bd6f5ccadfe15bf83e9cdd9edf47c11263d9fb20517d1413ac255e8301a9",
+    "acoustic_fingerprint": "afp1:1cc6f46f771827cd:c1c5c1c99ba48366615a585857575757:00d356cd"
+  }
+}

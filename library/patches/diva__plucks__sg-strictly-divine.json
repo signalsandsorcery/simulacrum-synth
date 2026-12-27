@@ -1,0 +1,130 @@
+{
+  "name": "SG Strictly Divine",
+  "category": "Plucks",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 111.048775,
+  "master_gain": 0.5115921,
+  "amp_vel_sens": 0.0820347,
+  "accent_gain_boost": 0.6556116,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.1363502,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 1175.0056,
+    "resonance": 0.02,
+    "svf_morph": 0.0,
+    "drive": 1.5163634,
+    "keytrack": 0.608531,
+    "env_mod_octaves": 1.9628904,
+    "vel_mod_octaves": 0.8928725,
+    "accent_sweep_octaves": 2.0637574,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 1.1239531,
+    "decay_ms": 390.87616,
+    "sustain": 0.4011426,
+    "release_ms": 707.66315,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 1.1239531,
+    "decay_ms": 211.1174,
+    "sustain": 0.0,
+    "release_ms": 707.66315,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 3.1499991,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 9.209824,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.53838503,
+    "pre_gain": 6.4176846,
+    "bias": 0.21324289,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 18000.0,
+    "per_voice": false,
+    "curve": [
+      -0.99985933,
+      -0.99835,
+      -0.9911144,
+      -0.97204036,
+      -0.9276383,
+      -0.830377,
+      -0.63772184,
+      -0.33439782,
+      0.0,
+      0.38593414,
+      0.69851744,
+      0.86910003,
+      0.94634455,
+      0.9796488,
+      0.993584,
+      0.99881226,
+      0.99989885
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 4.4440403,
+    "mid_peak_db": 0.36002064,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": 0.49185118,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.61450547,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.38256466,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Plucks",
+    "role": "plucked",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Plucks-Low",
+      "Plucks-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "SG Strictly Divine",
+    "source_pack": "Sjoerd van Geffen",
+    "source_sha256": "4bba9033437a838722039c663189687c4fcdf59cc7b52640443c38026b007608",
+    "acoustic_fingerprint": "afp1:f984dcbfc9db1388:d9c3b7c0aba1918073665a524b443f3c:b6449d88"
+  }
+}

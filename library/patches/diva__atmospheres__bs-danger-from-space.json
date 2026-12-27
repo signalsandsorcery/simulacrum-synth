@@ -1,0 +1,130 @@
+{
+  "name": "BS Danger From Space",
+  "category": "Atmospheres",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.21469992,
+  "amp_vel_sens": 0.1763896,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.30733812,
+    "osc1_pulse_width": 0.4946047,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.9612359,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 7.3490677,
+    "sub_level": 0.26668513,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.85,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 1999.8829,
+    "resonance": 0.09431745,
+    "svf_morph": 0.0,
+    "drive": 1.4552706,
+    "keytrack": 0.9483872,
+    "env_mod_octaves": -0.99294686,
+    "vel_mod_octaves": 0.14538568,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 141.31776,
+    "decay_ms": 52.061253,
+    "sustain": 0.96644646,
+    "release_ms": 750.4443,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 26.192488,
+    "sustain": 0.58189,
+    "release_ms": 750.4443,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 28.0,
+    "bias": -0.3,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 4200.0,
+    "per_voice": false,
+    "curve": [
+      -1.104543,
+      -0.94206864,
+      -1.0808489,
+      -1.0144851,
+      -1.0555693,
+      -0.71617913,
+      -0.6649192,
+      -0.56211656,
+      0.00084903056,
+      0.5030314,
+      0.6701352,
+      0.69312817,
+      0.9073442,
+      1.1491512,
+      0.80316436,
+      0.7255649,
+      0.9575639
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.74233097,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.39280444,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Atmospheres",
+    "role": "atmospheres",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Atmospheres-Low",
+      "Atmospheres-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "BS Danger From Space",
+    "source_pack": "7 EFFECTS",
+    "source_sha256": "a0bffc93db4f99769876127e9b8009906de3e8e7883479d736ee36cdd2f9d169",
+    "acoustic_fingerprint": "afp1:8da6d4ff745827cd:c1afc4a9b595927e826c69594f464340:00d25b94"
+  }
+}

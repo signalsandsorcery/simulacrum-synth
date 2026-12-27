@@ -6,3 +6,4 @@ pub mod loss;
 pub mod oracle;
 pub mod probe;
 pub mod sequences;
+pub mod vst3_daemon;

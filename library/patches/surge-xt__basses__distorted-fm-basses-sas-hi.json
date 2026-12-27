@@ -1,0 +1,130 @@
+{
+  "name": "Distorted FM (Basses-sas-hi)",
+  "category": "Basses",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 24.82309,
+  "master_gain": 2.5205936,
+  "amp_vel_sens": 0.37244758,
+  "accent_gain_boost": 0.7487958,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.009779125,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 303.96304,
+    "resonance": 0.39318115,
+    "svf_morph": 0.0,
+    "drive": 1.0047221,
+    "keytrack": 0.79800045,
+    "env_mod_octaves": 0.98199916,
+    "vel_mod_octaves": 0.43286872,
+    "accent_sweep_octaves": 0.46150225,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 2.4346583,
+    "decay_ms": 71.28897,
+    "sustain": 0.8246555,
+    "release_ms": 21.278763,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 2.4346583,
+    "decay_ms": 1654.325,
+    "sustain": 0.0,
+    "release_ms": 21.278763,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.0017581731,
+    "pre_gain": 1.0,
+    "bias": 0.13141352,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 15024.859,
+    "per_voice": false,
+    "curve": [
+      -0.99931014,
+      -0.99197966,
+      -0.95853215,
+      -0.88168186,
+      -0.7462777,
+      -0.558156,
+      -0.35006985,
+      -0.15814894,
+      0.0,
+      0.17434873,
+      0.38183743,
+      0.5967362,
+      0.77827054,
+      0.90007985,
+      0.96568567,
+      0.993423,
+      0.9994354
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.0,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Basses",
+    "role": "bass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Basses-Low",
+      "Basses-Hi"
+    ],
+    "source_synth_id": "surge-xt",
+    "source_synth_name": "Surge XT",
+    "source_patch_name": "Distorted FM",
+    "source_pack": "Basses-sas-hi",
+    "source_sha256": "11450466d7ee8ce492653db6ca7ded1c03028ff23aa9518bf92477ebac879200",
+    "acoustic_fingerprint": "afp1:ed849c9bcb1b07c9:f3dbdad0baa38c634c4a474646464646:871a5b99"
+  }
+}

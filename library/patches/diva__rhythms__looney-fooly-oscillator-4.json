@@ -1,0 +1,130 @@
+{
+  "name": "Looney Fooly Oscillator 4",
+  "category": "Rhythms",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.11392513,
+  "amp_vel_sens": 0.080039114,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.98508376,
+    "osc1_pulse_width": 0.35447878,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.7132847,
+    "osc2_shape": 0.624,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 8.540219,
+    "sub_level": 0.31378132,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.85,
+    "analog_drift_cents": 4.0,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 13191.628,
+    "resonance": 0.43645394,
+    "svf_morph": 0.0,
+    "drive": 3.420473,
+    "keytrack": 1.0489863,
+    "env_mod_octaves": -1.3174621,
+    "vel_mod_octaves": 0.18913503,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 492.80405,
+    "decay_ms": 24.45076,
+    "sustain": 0.94354886,
+    "release_ms": 11.9699955,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 98.62084,
+    "sustain": 0.6801347,
+    "release_ms": 11.9699955,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.65,
+    "pre_gain": 3.0,
+    "bias": -0.3,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 15500.0,
+    "per_voice": false,
+    "curve": [
+      -0.8960699,
+      -0.8573098,
+      -0.8401223,
+      -0.85178894,
+      -0.88008213,
+      -0.8961121,
+      -0.849926,
+      -0.6090566,
+      0.0019406412,
+      0.5346986,
+      0.8268635,
+      0.9343101,
+      0.9736273,
+      0.98905236,
+      0.9952531,
+      0.99754214,
+      0.9980153
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.7439151,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.1688142,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Rhythms",
+    "role": "perc",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Rhythms-Low",
+      "Rhythms-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "Looney Fooly Oscillator 4",
+    "source_pack": "2 Experimental FX (I-Z)",
+    "source_sha256": "7358451747712381b462c59f0a844e259c797c6fe380e6d2e7674caf9e1610bd",
+    "acoustic_fingerprint": "afp1:0ea6f46f76406ecd:aca4a18d8886847f7d777474776b5c57:009b56ad"
+  }
+}

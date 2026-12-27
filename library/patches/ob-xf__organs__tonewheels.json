@@ -1,0 +1,129 @@
+{
+  "name": "Tonewheels",
+  "category": "Organs",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 36.969738,
+  "master_gain": 2.790958,
+  "amp_vel_sens": 0.21403232,
+  "accent_gain_boost": 0.27496478,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.23176761,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 446.61877,
+    "resonance": 0.37484083,
+    "svf_morph": 0.0,
+    "drive": 1.2395496,
+    "keytrack": 0.9063793,
+    "env_mod_octaves": 0.2145505,
+    "vel_mod_octaves": 0.061224166,
+    "accent_sweep_octaves": 0.6638104,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 5.3987384,
+    "decay_ms": 127.46643,
+    "sustain": 0.6672508,
+    "release_ms": 11.637582,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 5.3987384,
+    "decay_ms": 260.03928,
+    "sustain": 0.0,
+    "release_ms": 11.637582,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 1.0500001,
+    "shape": 0.5,
+    "pitch_vibrato_cents": 3.3726974,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 320.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.07660557,
+    "pre_gain": 1.5213478,
+    "bias": 0.6250106,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 13694.48,
+    "per_voice": false,
+    "curve": [
+      -0.9992429,
+      -0.9912079,
+      -0.9547595,
+      -0.8722657,
+      -0.7306626,
+      -0.54031634,
+      -0.3359925,
+      -0.15112878,
+      0.0,
+      0.24902664,
+      0.5144724,
+      0.7337398,
+      0.8741446,
+      0.9486774,
+      0.98328006,
+      0.99686503,
+      0.99973214
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.3358003,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Organs",
+    "role": "keys",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Organs-Low",
+      "Organs-Hi"
+    ],
+    "source_synth_id": "ob-xf",
+    "source_synth_name": "OB-Xf",
+    "source_patch_name": "Tonewheels",
+    "source_sha256": "f7bf89c511e2789f7abea1e720226de018f1aa4a77a11f859ef88097bb6d39c7",
+    "acoustic_fingerprint": "afp1:f9849c9fc91b07c9:d2c8c0bcb29995655756545454545454:82586b8f"
+  }
+}

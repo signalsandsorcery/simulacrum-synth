@@ -1,0 +1,130 @@
+{
+  "name": "Antelope",
+  "category": "Brass",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.07163732,
+  "amp_vel_sens": 0.15470138,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.7136531,
+    "osc1_pulse_width": 0.2314046,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.75869226,
+    "osc2_shape": 0.624,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 5.440689,
+    "sub_level": 0.3770329,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.85,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 589.71643,
+    "resonance": 0.055260748,
+    "svf_morph": 0.0,
+    "drive": 2.41164,
+    "keytrack": 1.0560936,
+    "env_mod_octaves": -1.5,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.10097145
+  },
+  "amp_env": {
+    "attack_ms": 1.036848,
+    "decay_ms": 36.618855,
+    "sustain": 0.85666454,
+    "release_ms": 566.3873,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 1.036848,
+    "decay_ms": 795.46594,
+    "sustain": 0.48899338,
+    "release_ms": 566.3873,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 2.9499993,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 4.046725,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.7152806,
+    "pre_gain": 13.503061,
+    "bias": -0.06772087,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.99995035,
+      -0.9994168,
+      -0.99683726,
+      -0.9898602,
+      -0.9725708,
+      -0.9289206,
+      -0.8124959,
+      -0.5127972,
+      0.0,
+      0.48767775,
+      0.7933968,
+      0.9199232,
+      0.9688204,
+      0.9884315,
+      0.99638623,
+      0.9993333,
+      0.99994326
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.7132251,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.3202802,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Brass",
+    "role": "brass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Brass-Low",
+      "Brass-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "Antelope",
+    "source_pack": "2 Pads",
+    "source_sha256": "97d13de4131faa6b49a769625257c4b15b48fb3427e8cc4070c23d41d0002e4a",
+    "acoustic_fingerprint": "afp1:c4a4dc5f6f0e66c9:ccbda89e9584786f6967666665656565:001a567d"
+  }
+}

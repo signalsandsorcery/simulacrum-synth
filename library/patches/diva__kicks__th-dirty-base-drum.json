@@ -1,0 +1,126 @@
+{
+  "name": "TH Dirty Base Drum",
+  "category": "Kicks",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.36952245,
+  "amp_vel_sens": 0.15019344,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.13682252,
+    "osc1_pulse_width": 0.3834687,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.61578065,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 6.125351,
+    "sub_level": 0.12675636,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.31633788,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.14,
+    "attack_burst_ms": 14.0,
+    "bandpass_hz": 2800.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 55.0,
+    "resonance": 0.171741,
+    "svf_morph": 0.0,
+    "drive": 1.0013481,
+    "keytrack": 0.82634854,
+    "env_mod_octaves": 4.7175326,
+    "vel_mod_octaves": 1.32538,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 11.296294,
+    "decay_ms": 728.46155,
+    "sustain": 0.33285382,
+    "release_ms": 166.96321,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 11.296294,
+    "decay_ms": 193.78607,
+    "sustain": 0.12,
+    "release_ms": 166.96321,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 1.4500002,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 16.814924,
+    "amp_tremolo": 0.37274113,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 10.0,
+    "bias": -0.3,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 15500.0,
+    "per_voice": false,
+    "curve": [
+      -0.636395,
+      -0.7922116,
+      -0.92376006,
+      -0.55461395,
+      -0.53076416,
+      -0.56917566,
+      -0.48848125,
+      -0.26565185,
+      0.0018193512,
+      0.22678913,
+      0.45854688,
+      0.6184774,
+      0.6718121,
+      0.69589555,
+      1.0050402,
+      0.7253149,
+      0.78732544
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.112514615,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.2867968,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Kicks",
+    "role": "kicks",
+    "registers": [],
+    "desktop_categories": [
+      "Kicks"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "TH Dirty Base Drum",
+    "source_pack": "TREASURE TROVE!",
+    "source_sha256": "15c41121a740f2fa61e37d218d8d769f8e882b069e11b21321fa8fb0a0973717",
+    "acoustic_fingerprint": "afp1:e4a4dcf7f23a2edd:e0c6b79e9379867b73695e5f5c585655:00449c15"
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "name": "Floating In A Rhythm",
+  "category": "Rhythms",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.17898506,
+  "amp_vel_sens": 0.08577794,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.6626378,
+    "osc1_pulse_width": 0.26720703,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.75370425,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 9.138822,
+    "sub_level": 0.14301658,
+    "unison_voices": 1,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.093407445,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.14,
+    "attack_burst_ms": 14.0,
+    "bandpass_hz": 2800.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 448.92026,
+    "resonance": 0.045968592,
+    "svf_morph": 0.0,
+    "drive": 1.5289655,
+    "keytrack": 0.4533609,
+    "env_mod_octaves": 0.2518754,
+    "vel_mod_octaves": 0.22417453,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.29223537
+  },
+  "amp_env": {
+    "attack_ms": 15.786344,
+    "decay_ms": 43.680374,
+    "sustain": 0.06467947,
+    "release_ms": 771.474,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 15.786344,
+    "decay_ms": 204.48776,
+    "sustain": 0.089698836,
+    "release_ms": 771.474,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 8.0,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": true,
+    "sync_division": "1/16"
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 28.0,
+    "bias": 0.35,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -1.2211634,
+      -0.92175454,
+      -0.9272312,
+      -0.6473238,
+      -0.5700454,
+      -0.45455724,
+      -0.28333238,
+      -0.10483814,
+      0.03932368,
+      0.24925387,
+      0.4591746,
+      0.57800764,
+      0.5999468,
+      0.6572858,
+      1.068863,
+      0.7781562,
+      1.0687337
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.0,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.26021096,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Rhythms",
+    "role": "perc",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Rhythms-Low",
+      "Rhythms-Hi"
+    ],
+    "source_synth_id": "surge-xt",
+    "source_synth_name": "Surge XT",
+    "source_patch_name": "Floating In A Rhythm",
+    "source_pack": "Hi",
+    "source_sha256": "214486e4def1ec7fd4f9fdd6d663b482bd53f7f7cbf6b7ddbac9a4763aa903e4",
+    "acoustic_fingerprint": "afp1:e6a0fcd77c3a2edd:a9b2baa69d917d746d68656463626262:00657a17"
+  }
+}

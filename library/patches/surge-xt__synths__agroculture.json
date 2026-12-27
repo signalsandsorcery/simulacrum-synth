@@ -1,0 +1,130 @@
+{
+  "name": "Agroculture",
+  "category": "Synths",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 15.887259,
+  "master_gain": 0.15001214,
+  "amp_vel_sens": 0.024107944,
+  "accent_gain_boost": 0.0268725,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.08093401,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 9298.9375,
+    "resonance": 0.10557087,
+    "svf_morph": 0.0,
+    "drive": 2.990355,
+    "keytrack": 0.58168805,
+    "env_mod_octaves": 0.6492672,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.24997474,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 4.775736,
+    "decay_ms": 140.71918,
+    "sustain": 0.6622002,
+    "release_ms": 9.018138,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 4.775736,
+    "decay_ms": 36.188633,
+    "sustain": 0.0,
+    "release_ms": 9.018138,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.6812787,
+    "pre_gain": 6.0052176,
+    "bias": 0.17247301,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 15223.312,
+    "per_voice": false,
+    "curve": [
+      -0.9998599,
+      -0.99835676,
+      -0.99115014,
+      -0.97214955,
+      -0.92790216,
+      -0.8309031,
+      -0.63849455,
+      -0.33500493,
+      0.0,
+      0.3760847,
+      0.68762624,
+      0.8625457,
+      0.94327843,
+      0.9784207,
+      0.993188,
+      0.9987383,
+      0.9998925
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 4.073466,
+    "mid_peak_db": 0.04561069,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": 0.19546029,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.30741662,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.12166705,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Synths",
+    "role": "lead",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Synths-Low",
+      "Synths-Hi"
+    ],
+    "source_synth_id": "surge-xt",
+    "source_synth_name": "Surge XT",
+    "source_patch_name": "Agroculture",
+    "source_pack": "Hi",
+    "source_sha256": "5c2bfaa0376866cf5ce3c4606a59828fc2e06f7bfde0dcb7d415c37526391333",
+    "acoustic_fingerprint": "afp1:fd87d4bbc75b0548:c4c4bb948a7f807e7b766f675f585350:816e56d9"
+  }
+}

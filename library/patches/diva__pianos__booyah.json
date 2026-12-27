@@ -1,0 +1,130 @@
+{
+  "name": "Booyah",
+  "category": "Pianos",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.2037086,
+  "amp_vel_sens": 0.20843582,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.34932953,
+    "osc1_pulse_width": 0.20602986,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.6438248,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 3.4540908,
+    "sub_level": 0.4410359,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.45141202,
+    "analog_drift_cents": 4.0,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 825.3174,
+    "resonance": 0.1531493,
+    "svf_morph": 0.0,
+    "drive": 2.666605,
+    "keytrack": 0.64073825,
+    "env_mod_octaves": -0.41928256,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.2798379
+  },
+  "amp_env": {
+    "attack_ms": 1.3753796,
+    "decay_ms": 316.8757,
+    "sustain": 0.9942485,
+    "release_ms": 55.362164,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 1.3753796,
+    "decay_ms": 682.35254,
+    "sustain": 0.12,
+    "release_ms": 55.362164,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 1.2500001,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.8721156,
+    "pre_gain": 15.213989,
+    "bias": -0.037650377,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": true,
+    "curve": [
+      -0.9999556,
+      -0.9994787,
+      -0.99717164,
+      -0.99092203,
+      -0.9753762,
+      -0.935756,
+      -0.82756233,
+      -0.53411967,
+      0.0,
+      0.51987725,
+      0.8176112,
+      0.93126684,
+      0.973538,
+      0.9902269,
+      0.99695283,
+      0.9994382,
+      0.9999522
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 1.0,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.0,
+    "chorus_mix": 0.3882987,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.14555968,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Pianos",
+    "role": "keys",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Pianos-Low",
+      "Pianos-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "Booyah",
+    "source_pack": "4 Polysynths & Voices",
+    "source_sha256": "60c0b677a4829dcf73c997733b4a6d402328ac9e4b83aa0c952946400789aede",
+    "acoustic_fingerprint": "afp1:6da4dcffe26747cd:ccc6c6a38c848477777268615752504e:0044baa7"
+  }
+}

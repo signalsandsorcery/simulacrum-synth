@@ -1,0 +1,129 @@
+{
+  "name": "Mono Monsta",
+  "category": "Synths",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 33.043743,
+  "master_gain": 0.86700124,
+  "amp_vel_sens": 0.2542597,
+  "accent_gain_boost": 0.030238768,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.54314876,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 8012.14,
+    "resonance": 0.40304998,
+    "svf_morph": 0.0,
+    "drive": 2.1956158,
+    "keytrack": 0.4160823,
+    "env_mod_octaves": 0.56257486,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.45565587,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 5.4973974,
+    "decay_ms": 149.5709,
+    "sustain": 0.5105474,
+    "release_ms": 14.385444,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 5.4973974,
+    "decay_ms": 353.0341,
+    "sustain": 0.0,
+    "release_ms": 14.385444,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 6.349996,
+    "shape": 0.5,
+    "pitch_vibrato_cents": 6.829138,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.56020796,
+    "pre_gain": 1.8187757,
+    "bias": 0.03629732,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 14881.744,
+    "per_voice": false,
+    "curve": [
+      -0.99969167,
+      -0.99639314,
+      -0.980822,
+      -0.9415788,
+      -0.8589488,
+      -0.7093797,
+      -0.48803475,
+      -0.23303579,
+      0.0,
+      0.23913218,
+      0.49824134,
+      0.71894896,
+      0.86500645,
+      0.9444342,
+      0.9818152,
+      0.9965842,
+      0.999708
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.75,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Synths",
+    "role": "lead",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Synths-Low",
+      "Synths-Hi"
+    ],
+    "source_synth_id": "ob-xf",
+    "source_synth_name": "OB-Xf",
+    "source_patch_name": "Mono Monsta",
+    "source_sha256": "fe9dc77076ed8cc2377ba457ce220670bbe856c79c059db777095f7b82073075",
+    "acoustic_fingerprint": "afp1:f9c7d4ff745a01ce:b3a3b39c9587847d76746d6f73715342:81d4818c"
+  }
+}

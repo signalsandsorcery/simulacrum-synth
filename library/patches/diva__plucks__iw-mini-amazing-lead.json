@@ -1,0 +1,130 @@
+{
+  "name": "IW Mini Amazing Lead",
+  "category": "Plucks",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 27.779495,
+  "master_gain": 1.6707063,
+  "amp_vel_sens": 0.051816978,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.08661918,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 1352.0442,
+    "resonance": 0.29601836,
+    "svf_morph": 0.0,
+    "drive": 2.4358945,
+    "keytrack": 0.5220492,
+    "env_mod_octaves": 2.4080563,
+    "vel_mod_octaves": 0.043137453,
+    "accent_sweep_octaves": 0.4383912,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 0.95637107,
+    "decay_ms": 36.83336,
+    "sustain": 0.748032,
+    "release_ms": 9.644955,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 0.95637107,
+    "decay_ms": 249.38951,
+    "sustain": 0.0,
+    "release_ms": 9.644955,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.4099847,
+    "pre_gain": 1.0322882,
+    "bias": 0.2657107,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 17420.47,
+    "per_voice": false,
+    "curve": [
+      -0.9992341,
+      -0.99110657,
+      -0.9542666,
+      -0.8710496,
+      -0.72868115,
+      -0.53809524,
+      -0.33426479,
+      -0.15027343,
+      0.0,
+      0.18374841,
+      0.3997976,
+      0.61752826,
+      0.79454297,
+      0.90899575,
+      0.96905184,
+      0.9940931,
+      0.9994934
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.0027228473,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Plucks",
+    "role": "plucked",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Plucks-Low",
+      "Plucks-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "IW Mini Amazing Lead",
+    "source_pack": "Ingo Weidner",
+    "source_sha256": "6ed34be2e061ae26430622cd690166bc45b6e1728aa2fa8cbace6009975a2a97",
+    "acoustic_fingerprint": "afp1:ddc5d43b455b15c8:cec2d1c6bfa5a17f62635046443e3c3b:816e64ef"
+  }
+}

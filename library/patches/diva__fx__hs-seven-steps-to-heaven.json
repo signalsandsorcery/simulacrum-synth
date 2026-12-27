@@ -1,0 +1,130 @@
+{
+  "name": "HS Seven Steps To Heaven",
+  "category": "FX",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.3743707,
+  "amp_vel_sens": 0.010775439,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.51426715,
+    "osc1_pulse_width": 0.23793954,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.8954288,
+    "osc2_shape": 0.624,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 9.149823,
+    "sub_level": 0.36353025,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.70628065,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 658.34937,
+    "resonance": 0.049609095,
+    "svf_morph": 0.0,
+    "drive": 1.2211764,
+    "keytrack": 0.7564927,
+    "env_mod_octaves": -0.834655,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.36724493
+  },
+  "amp_env": {
+    "attack_ms": 58.535576,
+    "decay_ms": 78.32083,
+    "sustain": 0.8371161,
+    "release_ms": 1609.883,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 144.00766,
+    "sustain": 0.5429918,
+    "release_ms": 1609.883,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 3.349999,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 36.78651,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.5538803,
+    "pre_gain": 11.742331,
+    "bias": -0.0063263453,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 4200.0,
+    "per_voice": false,
+    "curve": [
+      -0.9544794,
+      -0.93697214,
+      -0.92680085,
+      -0.92477876,
+      -0.9197866,
+      -0.88471085,
+      -0.7636389,
+      -0.4622016,
+      0.00084903056,
+      0.4639327,
+      0.77348477,
+      0.90967554,
+      0.9639778,
+      0.9860492,
+      0.9950517,
+      0.99839425,
+      0.99908656
+    ]
+  },
+  "fx": {
+    "low_shelf_db": -0.88862365,
+    "mid_peak_db": -0.6447244,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": -0.15516052,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.3559744,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.30098215,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "FX",
+    "role": "fx",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "FX-Low",
+      "FX-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "HS Seven Steps To Heaven",
+    "source_pack": "7 EFFECTS",
+    "source_sha256": "5abf23864b994db673457c4cdf263286d36c73b3c6a3edbd027dcaded3a1a85b",
+    "acoustic_fingerprint": "afp1:cc86d4ff741a2fcd:e5dccfb8a4948775685b514a4a494949:00dd5b8a"
+  }
+}

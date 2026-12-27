@@ -1,0 +1,129 @@
+{
+  "name": "Tambourine",
+  "category": "Percussion",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 47.22876,
+  "master_gain": 0.07592548,
+  "amp_vel_sens": 0.54118717,
+  "accent_gain_boost": 0.14388792,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.30831042,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 3984.9626,
+    "resonance": 0.7973418,
+    "svf_morph": 0.0,
+    "drive": 0.8,
+    "keytrack": 0.24350588,
+    "env_mod_octaves": 2.5223684,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 1.3077447,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 6.7077174,
+    "decay_ms": 162.8145,
+    "sustain": 0.0,
+    "release_ms": 10.286868,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 6.7077174,
+    "decay_ms": 152.17744,
+    "sustain": 0.0,
+    "release_ms": 10.286868,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 0.35,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.25381425,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 10.0,
+    "bias": 0.0,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 15500.0,
+    "per_voice": false,
+    "curve": [
+      -0.99973214,
+      -0.9968654,
+      -0.98328197,
+      -0.94868326,
+      -0.8741573,
+      -0.7337607,
+      -0.5144958,
+      -0.24904105,
+      0.0,
+      0.24904105,
+      0.5144958,
+      0.7337607,
+      0.8741573,
+      0.94868326,
+      0.98328197,
+      0.9968654,
+      0.99973214
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.0,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Percussion",
+    "role": "perc",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Percussion-Low",
+      "Percussion-Hi"
+    ],
+    "source_synth_id": "ob-xf",
+    "source_synth_name": "OB-Xf",
+    "source_patch_name": "Tambourine",
+    "source_sha256": "b1a6824ac666e66bca173785fdbc4954ec95027f4f4cd80e7d5f8c1a29cedc9c",
+    "acoustic_fingerprint": "afp1:62b03a57fa24eed5:7e7d7d7d7d7e7d7e7e7f7f8182858f80:006e9400"
+  }
+}

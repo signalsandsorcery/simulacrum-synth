@@ -1,0 +1,130 @@
+{
+  "name": "Cinematic Arp",
+  "category": "Synths",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.6474942,
+  "amp_vel_sens": 0.98217463,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.41160393,
+    "osc1_pulse_width": 0.31935883,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.68512243,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 4.4978294,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.09377247,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 1462.902,
+    "resonance": 0.15675357,
+    "svf_morph": 0.0,
+    "drive": 1.6649194,
+    "keytrack": 0.42485285,
+    "env_mod_octaves": -0.5500176,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 39.422905,
+    "decay_ms": 693.8217,
+    "sustain": 0.8596288,
+    "release_ms": 334.34946,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 39.422905,
+    "decay_ms": 35.88949,
+    "sustain": 0.12,
+    "release_ms": 334.34946,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.65,
+    "pre_gain": 3.0,
+    "bias": 0.0,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 4200.0,
+    "per_voice": false,
+    "curve": [
+      -0.89583045,
+      -0.8545099,
+      -0.8252227,
+      -0.80632776,
+      -0.7702556,
+      -0.6725571,
+      -0.4857972,
+      -0.23888987,
+      0.0019406412,
+      0.24811369,
+      0.5127703,
+      0.7318572,
+      0.8722219,
+      0.9467432,
+      0.98134136,
+      0.9949247,
+      0.99779147
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.048617944,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.40798432,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Synths",
+    "role": "lead",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Synths-Low",
+      "Synths-Hi"
+    ],
+    "source_synth_id": "surge-xt",
+    "source_synth_name": "Surge XT",
+    "source_patch_name": "Cinematic Arp",
+    "source_pack": "Low",
+    "source_sha256": "9bcd255141f55a9511cc33e28315921f44e30d1d4af299d79d14d07aae317539",
+    "acoustic_fingerprint": "afp1:c9a4d4ff740823cc:c4c5c5c5beaeb3826c574a433f3f3f3e:00b0a787"
+  }
+}

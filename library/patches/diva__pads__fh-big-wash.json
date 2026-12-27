@@ -1,0 +1,130 @@
+{
+  "name": "FH Big Wash",
+  "category": "Pads",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.21521565,
+  "amp_vel_sens": 0.093901746,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.6610315,
+    "osc1_pulse_width": 0.35157934,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.7209237,
+    "osc2_shape": 0.624,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 5.4546256,
+    "sub_level": 0.20335484,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.85,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 169.63255,
+    "resonance": 0.08337164,
+    "svf_morph": 0.0,
+    "drive": 1.7302577,
+    "keytrack": 1.0001291,
+    "env_mod_octaves": 0.5687671,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 68.03215,
+    "decay_ms": 50.7641,
+    "sustain": 0.974911,
+    "release_ms": 712.362,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 47.69116,
+    "sustain": 0.12,
+    "release_ms": 712.362,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 2.25,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 6.8962803,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.593086,
+    "pre_gain": 12.170029,
+    "bias": 0.15790354,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9999231,
+      -0.99909776,
+      -0.99511725,
+      -0.9844345,
+      -0.9584698,
+      -0.8958848,
+      -0.74601287,
+      -0.43281096,
+      0.0,
+      0.4918078,
+      0.796642,
+      0.92147887,
+      0.9694736,
+      0.9886811,
+      0.99646515,
+      0.9993479,
+      0.9999445
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.72657424,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.4323241,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Pads",
+    "role": "pads",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Pads-Low",
+      "Pads-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "FH Big Wash",
+    "source_pack": "TREASURE TROVE!",
+    "source_sha256": "578b18dc5a1747b34770f82c91e9079315eddcac2620d23d34e60b507252eef6",
+    "acoustic_fingerprint": "afp1:1c87d46f66182fcd:d1c9c6a7997f70686462616160606060:00d356cf"
+  }
+}

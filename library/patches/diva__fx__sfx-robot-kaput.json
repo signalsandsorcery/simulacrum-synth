@@ -1,0 +1,130 @@
+{
+  "name": "SFX Robot Kaput",
+  "category": "FX",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.3333436,
+  "amp_vel_sens": 0.31072104,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.36131185,
+    "osc1_pulse_width": 0.43822172,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.56970996,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 3.737537,
+    "sub_level": 0.030231865,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.85,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 662.99866,
+    "resonance": 0.3513052,
+    "svf_morph": 0.0,
+    "drive": 1.5711663,
+    "keytrack": 0.7174931,
+    "env_mod_octaves": -0.29092312,
+    "vel_mod_octaves": 0.34515724,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 114.56797,
+    "decay_ms": 28.64975,
+    "sustain": 0.47989014,
+    "release_ms": 25.378511,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 99.871155,
+    "sustain": 0.42836532,
+    "release_ms": 25.378511,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 2.15,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 79.27927,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 320.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 28.0,
+    "bias": 0.0,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9419247,
+      -0.7304189,
+      -1.0770149,
+      -0.7108262,
+      -0.6733989,
+      -0.6327057,
+      -0.48286638,
+      -0.24384853,
+      -0.0018193512,
+      0.23252995,
+      0.44603318,
+      0.5494025,
+      0.5287631,
+      0.5109197,
+      0.854535,
+      0.5305132,
+      0.7972964
+    ]
+  },
+  "fx": {
+    "low_shelf_db": -5.671652,
+    "mid_peak_db": -0.80352753,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": -0.40917072,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.72016716,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.2620618,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "FX",
+    "role": "fx",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "FX-Low",
+      "FX-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "SFX Robot Kaput",
+    "source_pack": "Tasmodia",
+    "source_sha256": "3c72483db2cab1f0de130dc1b54998e02e24a9b9bcafb201bdd9778fdcb5cb1f",
+    "acoustic_fingerprint": "afp1:86a2f07f742803cc:8e8486afb19f9086a283805d59545452:00b76b6d"
+  }
+}

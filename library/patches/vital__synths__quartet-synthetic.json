@@ -1,0 +1,130 @@
+{
+  "name": "Quartet synthetic",
+  "category": "Synths",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 52.32267,
+  "master_gain": 0.44887465,
+  "amp_vel_sens": 0.016706727,
+  "accent_gain_boost": 0.22988622,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.1753391,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 2127.9697,
+    "resonance": 0.2515808,
+    "svf_morph": 0.0,
+    "drive": 2.2006211,
+    "keytrack": 0.583023,
+    "env_mod_octaves": 1.0633254,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.37214455,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 253.5028,
+    "decay_ms": 213.32811,
+    "sustain": 0.7981616,
+    "release_ms": 278.4966,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 426.90668,
+    "sustain": 0.0,
+    "release_ms": 278.4966,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.52014244,
+    "pre_gain": 4.410745,
+    "bias": 0.21031034,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 15014.602,
+    "per_voice": false,
+    "curve": [
+      -0.9998211,
+      -0.9979033,
+      -0.9887417,
+      -0.9648428,
+      -0.9105507,
+      -0.7974358,
+      -0.5918187,
+      -0.3001496,
+      0.0,
+      0.3471095,
+      0.6536119,
+      0.84101343,
+      0.9329205,
+      0.974217,
+      0.9918249,
+      0.99848324,
+      0.9998707
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.32480347,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.077983394,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Synths",
+    "role": "lead",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Synths-Low",
+      "Synths-Hi"
+    ],
+    "source_synth_id": "vital",
+    "source_synth_name": "Vital",
+    "source_patch_name": "Quartet synthetic",
+    "source_pack": "Pack 2",
+    "source_sha256": "d34eadc53a1a3acc20d587aee25ec7ba171e494d17ad4c77bdcc889f5f515f4e",
+    "acoustic_fingerprint": "afp1:f9c4d4bf405b01ce:bfb5c3bbb5a89d7f786659534b45403e:87b6a3a7"
+  }
+}

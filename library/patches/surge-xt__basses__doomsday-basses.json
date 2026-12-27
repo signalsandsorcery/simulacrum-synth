@@ -1,0 +1,130 @@
+{
+  "name": "Doomsday (Basses)",
+  "category": "Basses",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 37.96389,
+  "master_gain": 0.8229106,
+  "amp_vel_sens": 0.29175502,
+  "accent_gain_boost": 0.08459311,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.6498696,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 1357.7021,
+    "resonance": 0.26088196,
+    "svf_morph": 0.0,
+    "drive": 0.9268948,
+    "keytrack": 0.362806,
+    "env_mod_octaves": 0.29865718,
+    "vel_mod_octaves": 0.29632714,
+    "accent_sweep_octaves": 0.3319626,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 52.000664,
+    "decay_ms": 27.223743,
+    "sustain": 0.90230185,
+    "release_ms": 375.66458,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 39.905647,
+    "sustain": 0.0,
+    "release_ms": 375.66458,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.3580373,
+    "pre_gain": 1.6616949,
+    "bias": 0.35338187,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 15402.197,
+    "per_voice": false,
+    "curve": [
+      -0.9995193,
+      -0.99439305,
+      -0.9705672,
+      -0.91306585,
+      -0.8021507,
+      -0.6275477,
+      -0.40868473,
+      -0.18846974,
+      0.0,
+      0.24589819,
+      0.5093851,
+      0.72915965,
+      0.8713437,
+      0.947385,
+      0.9828352,
+      0.9967798,
+      0.99972486
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.070561856,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.08745675,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Basses",
+    "role": "bass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Basses-Low",
+      "Basses-Hi"
+    ],
+    "source_synth_id": "surge-xt",
+    "source_synth_name": "Surge XT",
+    "source_patch_name": "Doomsday",
+    "source_pack": "Basses",
+    "source_sha256": "4d02014793ddc01174ca12f0267396fc0735f47c6d13778ad04d3d98a2c1bc6a",
+    "acoustic_fingerprint": "afp1:cdc5d4ba635b01c8:d7dac496a6a9a99373574a4645444444:848756ba"
+  }
+}

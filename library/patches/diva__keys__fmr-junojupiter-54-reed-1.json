@@ -1,0 +1,130 @@
+{
+  "name": "FMR JunoJupiter 54 Reed 1",
+  "category": "Keys",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.13608034,
+  "amp_vel_sens": 0.123931035,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.5960361,
+    "osc1_pulse_width": 0.30696398,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.4356882,
+    "osc2_shape": 0.624,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 8.300801,
+    "sub_level": 0.40391517,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.85,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 4416.0444,
+    "resonance": 0.4312122,
+    "svf_morph": 0.0,
+    "drive": 2.7666323,
+    "keytrack": 1.0433936,
+    "env_mod_octaves": -0.8667243,
+    "vel_mod_octaves": 0.48642838,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 126.002846,
+    "decay_ms": 20.522451,
+    "sustain": 0.76041836,
+    "release_ms": 14.092064,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 46.18303,
+    "sustain": 0.5736888,
+    "release_ms": 14.092064,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 3.0499992,
+    "shape": 0.5,
+    "pitch_vibrato_cents": 7.233834,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 140.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.95,
+    "pre_gain": 19.5,
+    "bias": -0.099071965,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9999707,
+      -0.999655,
+      -0.9981258,
+      -0.9939656,
+      -0.9835023,
+      -0.95608544,
+      -0.8755531,
+      -0.6134063,
+      0.0,
+      0.5759348,
+      0.8543393,
+      0.94736075,
+      0.9800542,
+      0.99268,
+      0.99772346,
+      0.9995807,
+      0.9999643
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.6474007,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.38895687,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Keys",
+    "role": "keys",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Keys-Low",
+      "Keys-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "FMR JunoJupiter 54 Reed 1",
+    "source_pack": "Fernando's hardware factory",
+    "source_sha256": "10e61ca826ca8299c43003ec530b19a9c6eb0c329e56fea8b437e836d836e7ad",
+    "acoustic_fingerprint": "afp1:0e86f46f74082fcd:b3b5b99c938d7a7e71746f686a62574c:00b75692"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "name": "Above It All 1",
+  "category": "FX",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.19743408,
+  "amp_vel_sens": 0.048606224,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.044710048,
+    "osc1_pulse_width": 0.19942833,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.78110045,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 25.06639,
+    "sub_level": 0.26120916,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.85,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 826.5995,
+    "resonance": 0.19987887,
+    "svf_morph": 0.0,
+    "drive": 2.2141418,
+    "keytrack": 0.80861276,
+    "env_mod_octaves": -1.5,
+    "vel_mod_octaves": 0.2795447,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.2261578
+  },
+  "amp_env": {
+    "attack_ms": 636.3709,
+    "decay_ms": 31.64138,
+    "sustain": 0.920113,
+    "release_ms": 8.137927,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 170.10115,
+    "sustain": 0.43221995,
+    "release_ms": 8.137927,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 1.9500003,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 69.42819,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.21063884,
+    "pre_gain": 7.997878,
+    "bias": -0.2619253,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9999297,
+      -0.9991745,
+      -0.99553,
+      -0.985731,
+      -0.96180457,
+      -0.90350616,
+      -0.76050246,
+      -0.44860274,
+      0.0,
+      0.36335844,
+      0.67305624,
+      0.85352325,
+      0.938992,
+      0.97669137,
+      0.99262875,
+      0.99863374,
+      0.9998836
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.75,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.00091764255,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "FX",
+    "role": "fx",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "FX-Low",
+      "FX-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "Above It All 1",
+    "source_pack": "1 Experimental FX (A-H)",
+    "source_sha256": "fd1ca193b21753a0f48ceea1b4c2e9d4af3ac786dfbdd9528018a958d128d9ec",
+    "acoustic_fingerprint": "afp1:0ea2f4ff74182fcd:acb0b0a69d8d81746e6a676564636261:00ca5b6e"
+  }
+}

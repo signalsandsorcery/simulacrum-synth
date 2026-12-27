@@ -1,0 +1,130 @@
+{
+  "name": "FMR Juno 63 Effect Sound Two",
+  "category": "Brass",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.1653546,
+  "amp_vel_sens": 0.0070475116,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.32660586,
+    "osc1_pulse_width": 0.1,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.63585323,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 5.138509,
+    "sub_level": 0.4006579,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.85,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 6733.176,
+    "resonance": 0.046941802,
+    "svf_morph": 0.0,
+    "drive": 1.9720867,
+    "keytrack": 0.7415652,
+    "env_mod_octaves": 0.43146837,
+    "vel_mod_octaves": 0.053478494,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.18941192
+  },
+  "amp_env": {
+    "attack_ms": 80.80577,
+    "decay_ms": 38.807724,
+    "sustain": 0.95872426,
+    "release_ms": 8.0,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 563.5251,
+    "sustain": 0.6682009,
+    "release_ms": 8.0,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 3.0499992,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 15.101413,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.49331692,
+    "pre_gain": 11.081638,
+    "bias": 0.15107563,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9999151,
+      -0.999004,
+      -0.9946131,
+      -0.98285574,
+      -0.954438,
+      -0.8868207,
+      -0.7293687,
+      -0.41559002,
+      0.0,
+      0.4708245,
+      0.77970606,
+      0.91323566,
+      0.9659897,
+      0.9873464,
+      0.99604285,
+      0.9992696,
+      0.9999378
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.7446635,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0006106534,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Brass",
+    "role": "brass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Brass-Low",
+      "Brass-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "FMR Juno 63 Effect Sound Two",
+    "source_pack": "Fernando's hardware factory",
+    "source_sha256": "8a96abdd38beec19114b896e0576631db74348f93e501578ba77788815eb84e2",
+    "acoustic_fingerprint": "afp1:1c86d4ff74482fcd:caaab1a39889877d76706a645f5a5552:00cf8eaa"
+  }
+}

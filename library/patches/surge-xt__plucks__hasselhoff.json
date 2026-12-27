@@ -1,0 +1,130 @@
+{
+  "name": "Hasselhoff",
+  "category": "Plucks",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.082407705,
+  "amp_vel_sens": 1.0,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.33209258,
+    "osc1_pulse_width": 0.6352337,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.8990685,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 7.1944633,
+    "sub_level": 0.13158444,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.26590928,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 6064.693,
+    "resonance": 0.39988807,
+    "svf_morph": 0.0,
+    "drive": 1.1215382,
+    "keytrack": 0.4084574,
+    "env_mod_octaves": 1.1270537,
+    "vel_mod_octaves": 0.25533175,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 78.90078,
+    "decay_ms": 194.14706,
+    "sustain": 0.8109604,
+    "release_ms": 481.6775,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 63.080994,
+    "sustain": 0.57868195,
+    "release_ms": 481.6775,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 5.549997,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 5.0170155,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.8305437,
+    "pre_gain": 14.760477,
+    "bias": 0.08848123,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9999452,
+      -0.9993569,
+      -0.9965138,
+      -0.98883504,
+      -0.9698768,
+      -0.9224419,
+      -0.7986625,
+      -0.4944068,
+      0.0,
+      0.52833015,
+      0.82357085,
+      0.9339671,
+      0.9746456,
+      0.99064606,
+      0.99708474,
+      0.99946266,
+      0.9999542
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.45894405,
+    "mid_peak_db": -0.5402469,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": 3.037022,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.10739869,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.31575885,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Plucks",
+    "role": "plucked",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Plucks-Low",
+      "Plucks-Hi"
+    ],
+    "source_synth_id": "surge-xt",
+    "source_synth_name": "Surge XT",
+    "source_patch_name": "Hasselhoff",
+    "source_pack": "Plucks",
+    "source_sha256": "6c79fbf75840b46eb91122d814ca783a9f5c745fb38bdb5bc30915973451ceb2",
+    "acoustic_fingerprint": "afp1:4ea6d06776646edd:a09da5917d748083828786786f6a6357:00769294"
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "name": "Kolibry",
+  "category": "Keys",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 1.3211241,
+  "amp_vel_sens": 0.28693765,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.1569053,
+    "osc1_pulse_width": 0.50883883,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.7413579,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 6.732976,
+    "sub_level": 0.080064446,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.5210049,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 615.93854,
+    "resonance": 0.1252784,
+    "svf_morph": 0.0,
+    "drive": 1.1663215,
+    "keytrack": 0.923674,
+    "env_mod_octaves": 1.5376172,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 2.794479,
+    "decay_ms": 1177.574,
+    "sustain": 0.48089537,
+    "release_ms": 1168.9011,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 2.794479,
+    "decay_ms": 383.04227,
+    "sustain": 0.4191678,
+    "release_ms": 1168.9011,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 8.0,
+    "shape": 0.5,
+    "pitch_vibrato_cents": 6.122984,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 140.0,
+    "tempo_sync": true,
+    "sync_division": "1/16"
+  },
+  "waveshaper": {
+    "mix": 0.0,
+    "pre_gain": 1.0,
+    "bias": 0.0,
+    "pre_hpf_hz": 30.0,
+    "post_lpf_hz": 16000.0,
+    "per_voice": false,
+    "curve": [
+      -1.0,
+      -0.875,
+      -0.75,
+      -0.625,
+      -0.5,
+      -0.375,
+      -0.25,
+      -0.125,
+      0.0,
+      0.125,
+      0.25,
+      0.375,
+      0.5,
+      0.625,
+      0.75,
+      0.875,
+      1.0
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.26282775,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.36468452,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Keys",
+    "role": "keys",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Keys-Low",
+      "Keys-Hi"
+    ],
+    "source_synth_id": "vital",
+    "source_synth_name": "Vital",
+    "source_patch_name": "Kolibry",
+    "source_pack": "Pack 4",
+    "source_sha256": "8e3d59b113f16e0c4790fae7129de11ae6bbdd4ff728ba419bf2025ee7ffc2e2",
+    "acoustic_fingerprint": "afp1:eda4dcffe00a06cd:cec9c3c3b8929b6d5b5c534f4e4e4e4e:0044ae6b"
+  }
+}

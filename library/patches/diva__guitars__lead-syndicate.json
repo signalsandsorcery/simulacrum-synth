@@ -1,0 +1,130 @@
+{
+  "name": "LEAD Syndicate",
+  "category": "Guitars",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 113.120155,
+  "master_gain": 0.34691763,
+  "amp_vel_sens": 0.0,
+  "accent_gain_boost": 0.12975857,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.7613474,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 1793.522,
+    "resonance": 0.71387744,
+    "svf_morph": 0.0,
+    "drive": 1.2439228,
+    "keytrack": 0.8279167,
+    "env_mod_octaves": 1.8470986,
+    "vel_mod_octaves": 0.2910362,
+    "accent_sweep_octaves": 0.4552543,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 3.0811367,
+    "decay_ms": 43.35385,
+    "sustain": 0.5071967,
+    "release_ms": 11.183758,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 3.0811367,
+    "decay_ms": 43.866543,
+    "sustain": 0.0,
+    "release_ms": 11.183758,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 2.15,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 3.3375025,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.823043,
+    "pre_gain": 36.78148,
+    "bias": 0.39536357,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 8682.539,
+    "per_voice": false,
+    "curve": [
+      -0.9961658,
+      -0.9953694,
+      -0.99152726,
+      -0.98120886,
+      -0.95608693,
+      -0.8952948,
+      -0.74843085,
+      -0.43680933,
+      -0.0018193512,
+      0.54264385,
+      0.80189496,
+      0.8551648,
+      0.8295884,
+      0.7882355,
+      0.7712393,
+      0.7958699,
+      0.8515721
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 4.771536,
+    "mid_peak_db": 1.7120931,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": -2.3261347,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.4861328,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Guitars",
+    "role": "plucked",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Guitars-Low",
+      "Guitars-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "LEAD Syndicate",
+    "source_pack": "Tasmodia",
+    "source_sha256": "3bec938534e2509f303b5d465cb37ba4122769ed7c823fbb2287dd5e08eff3a6",
+    "acoustic_fingerprint": "afp1:ed85dcbbc1cb1188:bcb3a8a6a69991827e7c6d5f5d4f433c:b65864a7"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "name": "Diver",
+  "category": "Mallets",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.27356175,
+  "amp_vel_sens": 0.14266273,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.31593505,
+    "osc1_pulse_width": 0.50585335,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.43494037,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 14.2137785,
+    "sub_level": 0.008170344,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.5757386,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 960.13776,
+    "resonance": 0.12895752,
+    "svf_morph": 0.0,
+    "drive": 1.4703151,
+    "keytrack": 0.39631256,
+    "env_mod_octaves": -0.7586817,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 2.1028144,
+    "decay_ms": 39.61052,
+    "sustain": 0.056171037,
+    "release_ms": 132.87665,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 2.1028144,
+    "decay_ms": 43.204205,
+    "sustain": 0.07828354,
+    "release_ms": 132.87665,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 28.0,
+    "bias": 0.35,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9999447,
+      -0.99935,
+      -0.996476,
+      -0.9887155,
+      -0.96956366,
+      -0.9216938,
+      -0.7970922,
+      -0.49238506,
+      0.0,
+      0.597799,
+      0.867014,
+      0.9526217,
+      0.98214036,
+      0.99345887,
+      0.99796736,
+      0.99962574,
+      0.9999682
+    ]
+  },
+  "fx": {
+    "low_shelf_db": -2.7810898,
+    "mid_peak_db": -0.80283725,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": 0.06312157,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.3890359,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.43599096,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Mallets",
+    "role": "bells",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Mallets-Low",
+      "Mallets-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "Diver",
+    "source_pack": "2 Keys & Leads",
+    "source_sha256": "8bd5419da54f189398f1780ed498e7438047da47fc3b75b75589a05e0d1cac30",
+    "acoustic_fingerprint": "afp1:e6a0b877f8aa2edd:a2a897b2a392967b7269666361616161:00448a14"
+  }
+}

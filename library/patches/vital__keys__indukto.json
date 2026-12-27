@@ -1,0 +1,130 @@
+{
+  "name": "Indukto",
+  "category": "Keys",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.35008204,
+  "amp_vel_sens": 0.28928432,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.91397053,
+    "osc1_pulse_width": 0.23284566,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.65452856,
+    "osc2_shape": 0.624,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 5.8705435,
+    "sub_level": 0.32866946,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.85,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 539.70447,
+    "resonance": 0.11160721,
+    "svf_morph": 0.0,
+    "drive": 2.852855,
+    "keytrack": 0.4402768,
+    "env_mod_octaves": -1.5,
+    "vel_mod_octaves": 0.39169618,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 166.76253,
+    "decay_ms": 54.91366,
+    "sustain": 0.7527679,
+    "release_ms": 408.56876,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 147.38214,
+    "sustain": 0.4436599,
+    "release_ms": 408.56876,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 9.249999,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 10.346376,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 28.0,
+    "bias": -0.3,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 4200.0,
+    "per_voice": false,
+    "curve": [
+      -0.95434046,
+      -0.9353465,
+      -0.9181304,
+      -0.8981858,
+      -0.85497713,
+      -0.75213045,
+      -0.5553696,
+      -0.27913406,
+      0.00084903056,
+      0.23099563,
+      0.4845168,
+      0.7059203,
+      0.85641897,
+      0.93993056,
+      0.9796939,
+      0.9954903,
+      0.99883795
+    ]
+  },
+  "fx": {
+    "low_shelf_db": -0.87791556,
+    "mid_peak_db": -0.4435482,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": -0.21011712,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.7094615,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.29858124,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Keys",
+    "role": "keys",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Keys-Low",
+      "Keys-Hi"
+    ],
+    "source_synth_id": "vital",
+    "source_synth_name": "Vital",
+    "source_patch_name": "Indukto",
+    "source_pack": "Pack 2",
+    "source_sha256": "b38ff12d19ab243ea1ee9cdfbc77cd98f056bbcaeac7120c5e94440bffcf753b",
+    "acoustic_fingerprint": "afp1:cda6d4ff741a23cd:cfd2d7bbb0a1907d6f5a4f4945444343:00c87671"
+  }
+}

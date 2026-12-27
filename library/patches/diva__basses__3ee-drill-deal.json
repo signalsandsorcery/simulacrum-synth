@@ -1,0 +1,130 @@
+{
+  "name": "3EE Drill Deal",
+  "category": "Basses",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 14.690435,
+  "master_gain": 0.27930358,
+  "amp_vel_sens": 0.0,
+  "accent_gain_boost": 0.0031287,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.5155251,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 1056.3619,
+    "resonance": 0.47168812,
+    "svf_morph": 0.0,
+    "drive": 5.51206,
+    "keytrack": 0.5193814,
+    "env_mod_octaves": 0.269966,
+    "vel_mod_octaves": 0.1145435,
+    "accent_sweep_octaves": 1.5669643,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 4.1352825,
+    "decay_ms": 131.44669,
+    "sustain": 0.792401,
+    "release_ms": 8.0,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 4.1352825,
+    "decay_ms": 52.411137,
+    "sustain": 0.0,
+    "release_ms": 8.0,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.47681364,
+    "pre_gain": 5.808709,
+    "bias": 0.32431346,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 11682.921,
+    "per_voice": false,
+    "curve": [
+      -0.9998298,
+      -0.99800533,
+      -0.9892821,
+      -0.96647227,
+      -0.9143695,
+      -0.80461234,
+      -0.6014254,
+      -0.3070402,
+      0.0,
+      0.38431546,
+      0.6967503,
+      0.8680474,
+      0.9458548,
+      0.9794531,
+      0.9935209,
+      0.99880046,
+      0.9998978
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 5.417482,
+    "mid_peak_db": -1.0719002,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": 0.8729784,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.37091473,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Basses",
+    "role": "bass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Basses-Low",
+      "Basses-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "3EE Drill Deal",
+    "source_pack": "TREASURE TROVE!",
+    "source_sha256": "1f9720152832a8e1d000259566f75a4f7fdff24063e22115f977d27e4519200f",
+    "acoustic_fingerprint": "afp1:ed85dcbfe15b07c9:d9c4bdab948f8175726c626059524e4a:84875695"
+  }
+}

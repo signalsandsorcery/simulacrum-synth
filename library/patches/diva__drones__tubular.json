@@ -1,0 +1,130 @@
+{
+  "name": "Tubular",
+  "category": "Drones",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.2625559,
+  "amp_vel_sens": 0.197105,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.21771628,
+    "osc1_pulse_width": 0.6030214,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.6676803,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 3.5463655,
+    "sub_level": 0.3945985,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.48534045,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 1817.8712,
+    "resonance": 0.27976412,
+    "svf_morph": 0.0,
+    "drive": 2.0861402,
+    "keytrack": 0.8326455,
+    "env_mod_octaves": -1.5,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.1637465
+  },
+  "amp_env": {
+    "attack_ms": 145.3734,
+    "decay_ms": 81.23674,
+    "sustain": 0.7675925,
+    "release_ms": 251.39699,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 49.511147,
+    "sustain": 0.53616697,
+    "release_ms": 251.39699,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 12.850013,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 35.080887,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 28.0,
+    "bias": 0.0,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.7972964,
+      -0.5305132,
+      -0.854535,
+      -0.5109197,
+      -0.5287631,
+      -0.5494025,
+      -0.44603318,
+      -0.23252995,
+      0.0018193512,
+      0.24384853,
+      0.48286638,
+      0.6327057,
+      0.6733989,
+      0.7108262,
+      1.0770149,
+      0.7304189,
+      0.9419247
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.18997063,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.237667,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Drones",
+    "role": "pads",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Drones-Low",
+      "Drones-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "Tubular",
+    "source_pack": "TREASURE TROVE!",
+    "source_sha256": "58a94c381b14d0167002768d8fccb7f12b67fff31cb25d4494c9b1a74dd555c2",
+    "acoustic_fingerprint": "afp1:0ca6f0fff44a27cd:ccc4b2a2958b8e84857e8174503b3431:00aa5689"
+  }
+}

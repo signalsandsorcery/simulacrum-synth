@@ -1,0 +1,130 @@
+{
+  "name": "Walking On Air",
+  "category": "Pianos",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.102981865,
+  "amp_vel_sens": 0.7548947,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.27343148,
+    "osc1_pulse_width": 0.7406765,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.74896955,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 7.1940703,
+    "sub_level": 0.10298226,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.5516991,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 1909.6506,
+    "resonance": 0.08508186,
+    "svf_morph": 0.0,
+    "drive": 1.4428566,
+    "keytrack": 1.0451025,
+    "env_mod_octaves": 0.40444398,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.1828644
+  },
+  "amp_env": {
+    "attack_ms": 12.319373,
+    "decay_ms": 89.25735,
+    "sustain": 0.7621031,
+    "release_ms": 399.61646,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 12.319373,
+    "decay_ms": 1161.0201,
+    "sustain": 0.12,
+    "release_ms": 399.61646,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 1.4500002,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 2.9830966,
+    "amp_tremolo": 0.31457394,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 10.0,
+    "bias": 0.0,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 15500.0,
+    "per_voice": false,
+    "curve": [
+      -0.8436024,
+      -0.59364283,
+      -0.924535,
+      -0.57404906,
+      -0.57506686,
+      -0.5770118,
+      -0.45934373,
+      -0.23737681,
+      0.0018193512,
+      0.24869539,
+      0.49617693,
+      0.66031504,
+      0.71970266,
+      0.7739556,
+      1.147015,
+      0.7935485,
+      0.9882307
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.10245162,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.31944555,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Pianos",
+    "role": "keys",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Pianos-Low",
+      "Pianos-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "Walking On Air",
+    "source_pack": "3 Synths",
+    "source_sha256": "75381fb6ef53a765826b2aa610b8b0bf62430f57956986b25df95a860827ff96",
+    "acoustic_fingerprint": "afp1:cda6d47f762027cd:b4a7bba8a5929b897c73645b534f4d4c:00768189"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "name": "Repubblica",
+  "category": "Plucks",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.1172629,
+  "amp_vel_sens": 0.3465198,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.36235967,
+    "osc1_pulse_width": 0.29702663,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.8093121,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 5.137523,
+    "sub_level": 0.0,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.20560879,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.14,
+    "attack_burst_ms": 14.0,
+    "bandpass_hz": 2800.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 8153.212,
+    "resonance": 0.23638363,
+    "svf_morph": 0.0,
+    "drive": 1.1836107,
+    "keytrack": 0.16087231,
+    "env_mod_octaves": -0.20667386,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 7.481169,
+    "decay_ms": 240.13031,
+    "sustain": 0.11121625,
+    "release_ms": 835.3341,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 7.481169,
+    "decay_ms": 50.916897,
+    "sustain": 0.04476649,
+    "release_ms": 835.3341,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.64280087,
+    "pre_gain": 12.712373,
+    "bias": -0.43874997,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9999651,
+      -0.9995893,
+      -0.9977704,
+      -0.9928297,
+      -0.98045456,
+      -0.9483662,
+      -0.856735,
+      -0.5799556,
+      0.0,
+      0.42554322,
+      0.7390982,
+      0.8921601,
+      0.95682174,
+      0.98379064,
+      0.9949119,
+      0.9990596,
+      0.99991995
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.09949553,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.23654057,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Plucks",
+    "role": "plucked",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Plucks-Low",
+      "Plucks-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "Repubblica",
+    "source_pack": "3 Synths",
+    "source_sha256": "6c465c2be453605b809eb451ca3d5da265106416f9c4ef21af975a6bc553a5d4",
+    "acoustic_fingerprint": "afp1:e6a0fb77f8a6eadf:7d959f9b948c88817c7975726f6d6b6a:0044a60b"
+  }
+}

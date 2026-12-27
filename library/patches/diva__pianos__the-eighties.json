@@ -1,0 +1,130 @@
+{
+  "name": "The Eighties",
+  "category": "Pianos",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.13944447,
+  "amp_vel_sens": 0.19686449,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.21710837,
+    "osc1_pulse_width": 0.6588718,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.8498314,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 6.55856,
+    "sub_level": 0.13175267,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.85,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 717.15485,
+    "resonance": 0.20203692,
+    "svf_morph": 0.0,
+    "drive": 1.7800437,
+    "keytrack": 0.79918385,
+    "env_mod_octaves": 2.4977934,
+    "vel_mod_octaves": 0.08153496,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.34394524
+  },
+  "amp_env": {
+    "attack_ms": 26.397392,
+    "decay_ms": 77.50832,
+    "sustain": 0.78002864,
+    "release_ms": 331.7785,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 26.397392,
+    "decay_ms": 172.33282,
+    "sustain": 0.72535,
+    "release_ms": 331.7785,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 1.5500002,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 10.551124,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.6967953,
+    "pre_gain": 13.301403,
+    "bias": -0.17880984,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.89158285,
+      -0.8742977,
+      -0.8652116,
+      -0.86625737,
+      -0.8691811,
+      -0.8534467,
+      -0.7726373,
+      -0.5130652,
+      -0.0201236,
+      0.40569687,
+      0.6852602,
+      0.8190586,
+      0.9010995,
+      0.96546906,
+      1.012958,
+      1.0415837,
+      1.0549765
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.671878,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.4112889,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Pianos",
+    "role": "keys",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Pianos-Low",
+      "Pianos-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "The Eighties",
+    "source_pack": "Mr Wobble",
+    "source_sha256": "24a97fd52fdb9c37ff5402534f9897238bf7a4fa8e5df2ed513b771f2606e163",
+    "acoustic_fingerprint": "afp1:cda6d43f764546cd:c6afad9793989c8579716d5b5a554d4b:005876b9"
+  }
+}

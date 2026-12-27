@@ -1,0 +1,130 @@
+{
+  "name": "SAW Nirvana [AF]",
+  "category": "Synths",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.46724713,
+  "amp_vel_sens": 0.04357238,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.25268954,
+    "osc1_pulse_width": 0.41504344,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.6187984,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 4.8537374,
+    "sub_level": 0.25027528,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.82938695,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 14895.574,
+    "resonance": 0.5295493,
+    "svf_morph": 0.0,
+    "drive": 1.6175513,
+    "keytrack": 0.80718267,
+    "env_mod_octaves": 0.34511185,
+    "vel_mod_octaves": 0.11922849,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 11.547671,
+    "decay_ms": 38.988987,
+    "sustain": 0.8970577,
+    "release_ms": 104.26036,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 11.547671,
+    "decay_ms": 38.86897,
+    "sustain": 0.55477774,
+    "release_ms": 104.26036,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 14.3500185,
+    "shape": 0.5,
+    "pitch_vibrato_cents": 15.694973,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 28.0,
+    "bias": -0.3,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.6808816,
+      -0.8535218,
+      -0.9919407,
+      -0.6159242,
+      -0.5752508,
+      -0.5949819,
+      -0.5000666,
+      -0.2691227,
+      0.0019406412,
+      0.22816518,
+      0.4602721,
+      0.6202805,
+      0.6736292,
+      0.6977147,
+      1.0068595,
+      0.7271343,
+      0.7891448
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.07183513,
+    "mid_peak_db": -2.7416797,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": 1.5749099,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.6831848,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.22133663,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Synths",
+    "role": "lead",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Synths-Low",
+      "Synths-Hi"
+    ],
+    "source_synth_id": "serum",
+    "source_synth_name": "Serum",
+    "source_patch_name": "SAW Nirvana [AF]",
+    "source_pack": "Misc",
+    "source_sha256": "51a7a292c690789d0d292318c5a3738827bdc7c75ed3ace5718076e453563f81",
+    "acoustic_fingerprint": "afp1:c4a6d47ff60a6ecd:cfaa9c988a847f787a7b78716960584e:00655b8d"
+  }
+}

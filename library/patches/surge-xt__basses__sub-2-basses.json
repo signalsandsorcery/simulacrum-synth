@@ -1,0 +1,130 @@
+{
+  "name": "Sub 2 (Basses)",
+  "category": "Basses",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.8357648,
+  "amp_vel_sens": 0.05755037,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.4019765,
+    "osc1_pulse_width": 0.27267757,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.79491144,
+    "osc2_shape": 0.624,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 19.80902,
+    "sub_level": 0.2899111,
+    "unison_voices": 1,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 186.81975,
+    "resonance": 0.088238135,
+    "svf_morph": 0.0,
+    "drive": 1.4614735,
+    "keytrack": 0.8937307,
+    "env_mod_octaves": -0.29055429,
+    "vel_mod_octaves": 0.033570874,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 7.153468,
+    "decay_ms": 32.60923,
+    "sustain": 0.91456586,
+    "release_ms": 27.067703,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 7.153468,
+    "decay_ms": 270.8353,
+    "sustain": 0.9205779,
+    "release_ms": 27.067703,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.38343057,
+    "pre_gain": 9.882879,
+    "bias": 0.002890303,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.99992174,
+      -0.99908125,
+      -0.99502856,
+      -0.98415637,
+      -0.95775735,
+      -0.8942713,
+      -0.7430044,
+      -0.42962846,
+      0.0,
+      0.43064213,
+      0.7439659,
+      0.8947882,
+      0.9579858,
+      0.98424566,
+      0.9950571,
+      0.99908656,
+      0.9999223
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.0,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Basses",
+    "role": "bass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Basses-Low",
+      "Basses-Hi"
+    ],
+    "source_synth_id": "surge-xt",
+    "source_synth_name": "Surge XT",
+    "source_patch_name": "Sub 2",
+    "source_pack": "Basses",
+    "source_sha256": "983111fc9c4cfda2327b94ab185b61117de29902f19ac513ae8e5ae48db056dc",
+    "acoustic_fingerprint": "afp1:cd86d43b670b66c9:f2eee1af8c98715f5a55535252525252:004456eb"
+  }
+}

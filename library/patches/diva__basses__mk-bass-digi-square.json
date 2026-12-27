@@ -1,0 +1,130 @@
+{
+  "name": "MK Bass Digi Square",
+  "category": "Basses",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 45.537354,
+  "master_gain": 1.3938894,
+  "amp_vel_sens": 0.105516315,
+  "accent_gain_boost": 0.18843022,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.8263007,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 1974.3943,
+    "resonance": 0.3429654,
+    "svf_morph": 0.0,
+    "drive": 0.8,
+    "keytrack": 0.5027725,
+    "env_mod_octaves": 1.3110774,
+    "vel_mod_octaves": 0.33620742,
+    "accent_sweep_octaves": 0.50933045,
+    "lfo_mod_octaves": 0.12955868
+  },
+  "amp_env": {
+    "attack_ms": 11.307217,
+    "decay_ms": 53.261314,
+    "sustain": 0.69153327,
+    "release_ms": 24.765303,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 11.307217,
+    "decay_ms": 345.88034,
+    "sustain": 0.0,
+    "release_ms": 24.765303,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 1.2500001,
+    "shape": 0.5,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.01123542,
+    "pre_gain": 2.608719,
+    "bias": 0.11319262,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 10320.181,
+    "per_voice": false,
+    "curve": [
+      -0.99975985,
+      -0.9971882,
+      -0.9849723,
+      -0.9536276,
+      -0.8850179,
+      -0.75192887,
+      -0.5352504,
+      -0.2620774,
+      0.0,
+      0.2838337,
+      0.5683065,
+      0.7792105,
+      0.9006029,
+      0.96054006,
+      0.9873061,
+      0.9976317,
+      0.99979794
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.02375402,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Basses",
+    "role": "bass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Basses-Low",
+      "Basses-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "MK Bass Digi Square",
+    "source_pack": "2 LEAD",
+    "source_sha256": "561faa3d38a559fb6220301641961d92c6be0e2bfd79619b2b6c4eac7a93665c",
+    "acoustic_fingerprint": "afp1:ddc7d4ba44590168:cfafc3a4a096939c8179665248403e3e:81d356f6"
+  }
+}

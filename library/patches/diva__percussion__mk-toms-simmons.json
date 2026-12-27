@@ -1,0 +1,130 @@
+{
+  "name": "MK Toms Simmons",
+  "category": "Percussion",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.22696184,
+  "amp_vel_sens": 0.68989146,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.57037246,
+    "osc1_pulse_width": 0.101051316,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.548259,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 2.3756804,
+    "sub_level": 0.26116365,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.25531238,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.14,
+    "attack_burst_ms": 14.0,
+    "bandpass_hz": 2800.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 317.30093,
+    "resonance": 0.15805478,
+    "svf_morph": 0.0,
+    "drive": 1.9633372,
+    "keytrack": 0.8371922,
+    "env_mod_octaves": 3.5482817,
+    "vel_mod_octaves": 0.37941962,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 2.675143,
+    "decay_ms": 310.4413,
+    "sustain": 0.047654163,
+    "release_ms": 14.721084,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 2.675143,
+    "decay_ms": 477.8489,
+    "sustain": 0.12,
+    "release_ms": 14.721084,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 0.35,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.29419014,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.6301435,
+    "pre_gain": 12.574292,
+    "bias": 0.0566979,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9999361,
+      -0.99924964,
+      -0.99593484,
+      -0.98700583,
+      -0.9651046,
+      -0.9111624,
+      -0.7755447,
+      -0.46587485,
+      0.0,
+      0.48695704,
+      0.7928261,
+      0.9196484,
+      0.9687048,
+      0.9883874,
+      0.9963723,
+      0.9993307,
+      0.9999431
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.21322753,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.18904541,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Percussion",
+    "role": "perc",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Percussion-Low",
+      "Percussion-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "MK Toms Simmons",
+    "source_pack": "5 PERCUSSIVE",
+    "source_sha256": "99e83faef04e02ad2d1354da4724d6021394a15ff7080dffeb685fa72376ee35",
+    "acoustic_fingerprint": "afp1:e4a4f8d7f82a2edd:c7baa7a092868179736d6863615f5e5e:00449902"
+  }
+}

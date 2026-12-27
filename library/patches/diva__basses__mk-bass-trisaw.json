@@ -1,0 +1,130 @@
+{
+  "name": "MK Bass TriSaw",
+  "category": "Basses",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.6081043,
+  "amp_vel_sens": 0.09677257,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.40203503,
+    "osc1_pulse_width": 0.18467075,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.6522585,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 4.484286,
+    "sub_level": 0.088831045,
+    "unison_voices": 1,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.10280519,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 155.68402,
+    "resonance": 0.027673788,
+    "svf_morph": 0.0,
+    "drive": 2.3296585,
+    "keytrack": 0.5878263,
+    "env_mod_octaves": 2.2476492,
+    "vel_mod_octaves": 0.29921263,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 389.2307,
+    "decay_ms": 26.0553,
+    "sustain": 0.82873726,
+    "release_ms": 206.88509,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 404.3462,
+    "sustain": 0.12,
+    "release_ms": 206.88509,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.54957783,
+    "pre_gain": 11.6953945,
+    "bias": 0.06426576,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.99992967,
+      -0.9991737,
+      -0.99552584,
+      -0.98571783,
+      -0.96177065,
+      -0.9034282,
+      -0.7603518,
+      -0.44843435,
+      0.0,
+      0.4720018,
+      0.7806864,
+      0.91372126,
+      0.96619654,
+      0.9874259,
+      0.99606794,
+      0.99927425,
+      0.9999382
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.13734078,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.056881048,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Basses",
+    "role": "bass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Basses-Low",
+      "Basses-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "MK Bass TriSaw",
+    "source_pack": "1 BASS",
+    "source_sha256": "6ffa20b3f2652e2bbd45154821965aaeec2fce7e30d20a5af98d367180549b1d",
+    "acoustic_fingerprint": "afp1:8d87d43f674a27c9:e9dddeb8ab958c7363574d4846454545:009256ff"
+  }
+}

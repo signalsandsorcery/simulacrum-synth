@@ -1,0 +1,130 @@
+{
+  "name": "VT - Analog Mutations Keys 9",
+  "category": "Keys",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.29608452,
+  "amp_vel_sens": 0.037340783,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.32100806,
+    "osc1_pulse_width": 0.2192595,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.7289005,
+    "osc2_shape": 0.624,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 13.160791,
+    "sub_level": 0.23859076,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.4227188,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 444.56238,
+    "resonance": 0.17119363,
+    "svf_morph": 0.0,
+    "drive": 1.7273012,
+    "keytrack": 0.7929586,
+    "env_mod_octaves": -0.82323825,
+    "vel_mod_octaves": 0.035947,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 4.804149,
+    "decay_ms": 31.612137,
+    "sustain": 0.9493992,
+    "release_ms": 62.92316,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 4.804149,
+    "decay_ms": 1281.4663,
+    "sustain": 0.7551566,
+    "release_ms": 62.92316,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.65,
+    "pre_gain": 3.0,
+    "bias": 0.0,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 15500.0,
+    "per_voice": false,
+    "curve": [
+      -1.1386564,
+      -0.9574341,
+      -0.9795592,
+      -1.15,
+      -0.97318643,
+      -0.70604867,
+      -0.6743547,
+      -0.52692306,
+      0.0,
+      0.52692306,
+      0.6743547,
+      0.70604867,
+      0.97318643,
+      1.15,
+      0.9795592,
+      0.9574341,
+      1.1386564
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.26984555,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Keys",
+    "role": "keys",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Keys-Low",
+      "Keys-Hi"
+    ],
+    "source_synth_id": "vital",
+    "source_synth_name": "Vital",
+    "source_patch_name": "VT - Analog Mutations Keys 9",
+    "source_pack": "Presets",
+    "source_sha256": "d1011841f998058b13ebd3074ee60df988fce2fe2afbcdb53e2ee4744ab88372",
+    "acoustic_fingerprint": "afp1:cd86d43f670a26c9:ded4ceb49b867b625f59595959595959:004456c1"
+  }
+}

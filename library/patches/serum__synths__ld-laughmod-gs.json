@@ -1,0 +1,130 @@
+{
+  "name": "LD LaughMod [GS]",
+  "category": "Synths",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.5047091,
+  "amp_vel_sens": 0.070066474,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.23816447,
+    "osc1_pulse_width": 0.5333535,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.810182,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 3.795616,
+    "sub_level": 0.47513995,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.63046896,
+    "analog_drift_cents": 4.0,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 11971.26,
+    "resonance": 0.07128362,
+    "svf_morph": 0.0,
+    "drive": 2.1510842,
+    "keytrack": 0.6552508,
+    "env_mod_octaves": -1.2467331,
+    "vel_mod_octaves": 0.35657004,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 24.110237,
+    "decay_ms": 118.90731,
+    "sustain": 0.96677935,
+    "release_ms": 8.0,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 24.110237,
+    "decay_ms": 937.2849,
+    "sustain": 0.7652343,
+    "release_ms": 8.0,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 10.0,
+    "bias": 0.0,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 15500.0,
+    "per_voice": false,
+    "curve": [
+      -0.99996233,
+      -0.99955744,
+      -0.99759746,
+      -0.99227786,
+      -0.9789804,
+      -0.94467366,
+      -0.8479983,
+      -0.5655284,
+      0.0,
+      0.5655284,
+      0.8479983,
+      0.94467366,
+      0.9789804,
+      0.99227786,
+      0.99759746,
+      0.99955744,
+      0.99996233
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.1841966,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Synths",
+    "role": "lead",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Synths-Low",
+      "Synths-Hi"
+    ],
+    "source_synth_id": "serum",
+    "source_synth_name": "Serum",
+    "source_patch_name": "LD LaughMod [GS]",
+    "source_pack": "Leads",
+    "source_sha256": "1b3a223f94b433df7a7d1da6fc5e3502f1e879d42a5eea94a5dc0732d8b4fbcb",
+    "acoustic_fingerprint": "afp1:4da6d47f664a27cd:cec8c49c9a8d80797476686262504341:006e56c3"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "name": "PD Spacey maj7th Pad II [SW]",
+  "category": "Pads",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.31489193,
+  "amp_vel_sens": 0.0537954,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.43864518,
+    "osc1_pulse_width": 0.194109,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.6877802,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 2.3876538,
+    "sub_level": 0.37790745,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.8191743,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 12017.796,
+    "resonance": 0.34993204,
+    "svf_morph": 0.0,
+    "drive": 1.7102525,
+    "keytrack": 0.46354184,
+    "env_mod_octaves": 0.5192044,
+    "vel_mod_octaves": 0.05345264,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.2345134
+  },
+  "amp_env": {
+    "attack_ms": 800.0,
+    "decay_ms": 33.484844,
+    "sustain": 0.84288746,
+    "release_ms": 315.93588,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 61.730446,
+    "sustain": 0.6619805,
+    "release_ms": 315.93588,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 2.35,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 27.36964,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 140.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 28.0,
+    "bias": -0.3,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.85140914,
+      -0.79396135,
+      -0.7610414,
+      -0.75680065,
+      -0.7520458,
+      -0.6918972,
+      -0.5276414,
+      -0.2699532,
+      0.0018193512,
+      0.22909793,
+      0.481821,
+      0.7030464,
+      0.8535132,
+      0.9370201,
+      0.9767829,
+      0.9925793,
+      0.9959269
+    ]
+  },
+  "fx": {
+    "low_shelf_db": -0.5183105,
+    "mid_peak_db": -2.7728596,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": 0.026021875,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.5241794,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.36893633,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Pads",
+    "role": "pads",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Pads-Low",
+      "Pads-Hi"
+    ],
+    "source_synth_id": "serum",
+    "source_synth_name": "Serum",
+    "source_patch_name": "PD Spacey maj7th Pad II [SW]",
+    "source_pack": "Pads",
+    "source_sha256": "2059590c2022236358f8870897824eb28b72489640e85eca7d564a76ff4c9440",
+    "acoustic_fingerprint": "afp1:0c87d4ef74482fcd:c3bcb2a0959080767a706863605e554b:00ca71a9"
+  }
+}

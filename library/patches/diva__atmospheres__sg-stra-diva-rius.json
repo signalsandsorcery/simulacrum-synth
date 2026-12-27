@@ -1,0 +1,129 @@
+{
+  "name": "SG Stra Diva Rius",
+  "category": "Atmospheres",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.34568125,
+  "amp_vel_sens": 0.9501148,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.18087105,
+    "osc1_pulse_width": 0.5599304,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.7410351,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 4.9591613,
+    "sub_level": 0.2122995,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.7014925,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 55.13695,
+    "resonance": 0.30104232,
+    "svf_morph": 0.0,
+    "drive": 1.836359,
+    "keytrack": 1.0959631,
+    "env_mod_octaves": -0.6568568,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 798.8439,
+    "decay_ms": 46.887367,
+    "sustain": 0.87549484,
+    "release_ms": 249.225,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 93.34229,
+    "sustain": 0.88769186,
+    "release_ms": 249.225,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 5.549997,
+    "shape": 0.5,
+    "pitch_vibrato_cents": 8.070411,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 140.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.89547414,
+    "pre_gain": 15.468809,
+    "bias": 0.06656821,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.99995005,
+      -0.999413,
+      -0.9968164,
+      -0.98979414,
+      -0.9723968,
+      -0.92849964,
+      -0.81158406,
+      -0.5115517,
+      0.0,
+      0.53714734,
+      0.82962096,
+      0.93667257,
+      0.97574955,
+      0.99106294,
+      0.99721587,
+      0.99948686,
+      0.9999563
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.5519442,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.2883843,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Atmospheres",
+    "role": "atmospheres",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Atmospheres-Low",
+      "Atmospheres-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "SG Stra Diva Rius",
+    "source_sha256": "3e2a97325a16c6a01e2a9fe08f045cf778856bd605e65f4cccf8912443855f9e",
+    "acoustic_fingerprint": "afp1:1ec3f46f76446f4d:ab95978d83827c787775747473737373:00d56be2"
+  }
+}

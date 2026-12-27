@@ -1,0 +1,130 @@
+{
+  "name": "The Lovers",
+  "category": "Guitars",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.07346028,
+  "amp_vel_sens": 0.72192156,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.32646522,
+    "osc1_pulse_width": 0.5487402,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.80688655,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 8.16461,
+    "sub_level": 0.0,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.5657643,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 784.34985,
+    "resonance": 0.29398787,
+    "svf_morph": 0.0,
+    "drive": 1.3828275,
+    "keytrack": 0.903664,
+    "env_mod_octaves": 1.3468411,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 5.9857845,
+    "decay_ms": 83.68283,
+    "sustain": 0.57750696,
+    "release_ms": 230.14507,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 5.9857845,
+    "decay_ms": 37.787273,
+    "sustain": 0.7898351,
+    "release_ms": 230.14507,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.9499974,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 5.521542,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 320.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.95,
+    "pre_gain": 17.581575,
+    "bias": -0.016569352,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 4200.0,
+    "per_voice": false,
+    "curve": [
+      -0.99996233,
+      -0.9995576,
+      -0.9975981,
+      -0.99228024,
+      -0.9789866,
+      -0.94468933,
+      -0.84803504,
+      -0.5655877,
+      0.0,
+      0.55923396,
+      0.844062,
+      0.94298685,
+      0.9783035,
+      0.99202394,
+      0.99751776,
+      0.9995427,
+      0.9999611
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.29905558,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.4148506,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Guitars",
+    "role": "plucked",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Guitars-Low",
+      "Guitars-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "The Lovers",
+    "source_pack": "6 Instruments",
+    "source_sha256": "f696f69d225add1879d7e1c683ba05328978e52d8ab3c2dbd8b0708cab1eabf0",
+    "acoustic_fingerprint": "afp1:cda4d43fc727568d:acb5ab9e969aa372767466615a585756:001a90c9"
+  }
+}

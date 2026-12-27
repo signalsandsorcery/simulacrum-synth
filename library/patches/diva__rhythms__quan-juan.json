@@ -1,0 +1,130 @@
+{
+  "name": "Quan Juan",
+  "category": "Rhythms",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.18437488,
+  "amp_vel_sens": 0.0,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.5619061,
+    "osc1_pulse_width": 0.1,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.3871949,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.9276277,
+    "sub_level": 0.3553687,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.85,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 3342.6804,
+    "resonance": 0.24067149,
+    "svf_morph": 0.0,
+    "drive": 2.706645,
+    "keytrack": 0.5186029,
+    "env_mod_octaves": 2.3094168,
+    "vel_mod_octaves": 0.17388815,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.52435863
+  },
+  "amp_env": {
+    "attack_ms": 769.4943,
+    "decay_ms": 25.07483,
+    "sustain": 0.9024707,
+    "release_ms": 27.990072,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 517.41205,
+    "sustain": 0.12,
+    "release_ms": 27.990072,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 2.0500002,
+    "shape": 0.5,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.95,
+    "pre_gain": 19.5,
+    "bias": 0.053917788,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9999641,
+      -0.99957824,
+      -0.9977097,
+      -0.9926361,
+      -0.9799368,
+      -0.9470662,
+      -0.8536399,
+      -0.57477033,
+      0.0,
+      0.59570724,
+      0.8658381,
+      0.95213974,
+      0.9819501,
+      0.99338794,
+      0.9979452,
+      0.9996216,
+      0.9999678
+    ]
+  },
+  "fx": {
+    "low_shelf_db": -0.17637806,
+    "mid_peak_db": -1.4474846,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": -0.5653476,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.6952488,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.40486667,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Rhythms",
+    "role": "perc",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Rhythms-Low",
+      "Rhythms-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "Quan Juan",
+    "source_pack": "2 Experimental FX (I-Z)",
+    "source_sha256": "e0c7aeae453a6993dd2492fb10f3cc976753cd170e86da57fb001fb613ea0a45",
+    "acoustic_fingerprint": "afp1:0ea6f4ef76482ecd:c0b2ae9590868f8382776f665e57524e:00ad5b91"
+  }
+}

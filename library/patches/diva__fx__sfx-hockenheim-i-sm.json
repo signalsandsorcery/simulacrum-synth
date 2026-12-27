@@ -1,0 +1,130 @@
+{
+  "name": "SFX hockenheim I SM",
+  "category": "FX",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 14.047991,
+  "master_gain": 0.7724696,
+  "amp_vel_sens": 0.3240709,
+  "accent_gain_boost": 0.24497734,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.17551908,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 2163.5938,
+    "resonance": 0.039238237,
+    "svf_morph": 0.0,
+    "drive": 1.5749768,
+    "keytrack": 0.85483634,
+    "env_mod_octaves": 0.07111323,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.20734397,
+    "lfo_mod_octaves": 0.22794217
+  },
+  "amp_env": {
+    "attack_ms": 5.1570473,
+    "decay_ms": 117.75445,
+    "sustain": 0.9748311,
+    "release_ms": 1891.706,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 5.1570473,
+    "decay_ms": 113.63587,
+    "sustain": 0.0,
+    "release_ms": 1891.706,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 1.1500001,
+    "shape": 0.5,
+    "pitch_vibrato_cents": 39.639423,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.36818194,
+    "pre_gain": 7.1091905,
+    "bias": 0.35811853,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 10541.21,
+    "per_voice": false,
+    "curve": [
+      -0.99984336,
+      -0.9981632,
+      -0.9901208,
+      -0.9690131,
+      -0.92038137,
+      -0.81612223,
+      -0.617277,
+      -0.3187191,
+      0.0,
+      0.40752882,
+      0.72126305,
+      0.88228273,
+      0.95239234,
+      0.9820499,
+      0.99435514,
+      0.99895597,
+      0.99991107
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.61697835,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.45,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "FX",
+    "role": "fx",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "FX-Low",
+      "FX-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "SFX hockenheim I SM",
+    "source_pack": "TREASURE TROVE!",
+    "source_sha256": "f2d5fb9085d014882892a1923a87b44007058b97db191a842b5c619d7959d0ef",
+    "acoustic_fingerprint": "afp1:9dc7d4be545801ea:bba6d0b0c29ba0837b7061574b423b36:82d456c6"
+  }
+}

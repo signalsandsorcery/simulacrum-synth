@@ -1,0 +1,129 @@
+{
+  "name": "Power Chord Muted 2",
+  "category": "Guitars",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.39244297,
+  "amp_vel_sens": 0.38885844,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.21276282,
+    "osc1_pulse_width": 0.39219394,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.5867892,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 4.7781305,
+    "sub_level": 0.080069125,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.85,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.14,
+    "attack_burst_ms": 14.0,
+    "bandpass_hz": 2800.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 480.53622,
+    "resonance": 0.12458819,
+    "svf_morph": 0.0,
+    "drive": 0.9632939,
+    "keytrack": 0.34774193,
+    "env_mod_octaves": 0.5067744,
+    "vel_mod_octaves": 0.4911513,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 18.290352,
+    "decay_ms": 133.53232,
+    "sustain": 0.301123,
+    "release_ms": 17.353552,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 18.290352,
+    "decay_ms": 171.56995,
+    "sustain": 0.12,
+    "release_ms": 17.353552,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 2.15,
+    "shape": 0.5,
+    "pitch_vibrato_cents": 20.307589,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 140.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.75859714,
+    "pre_gain": 13.975605,
+    "bias": 0.22890499,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9999277,
+      -0.99915045,
+      -0.99540067,
+      -0.9853241,
+      -0.9607555,
+      -0.9010964,
+      -0.75587034,
+      -0.44346833,
+      0.0,
+      0.5320896,
+      0.826171,
+      0.93513423,
+      0.9751225,
+      0.9908263,
+      0.9971415,
+      0.9994731,
+      0.9999551
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.74761605,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Guitars",
+    "role": "plucked",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Guitars-Low",
+      "Guitars-Hi"
+    ],
+    "source_synth_id": "ob-xf",
+    "source_synth_name": "OB-Xf",
+    "source_patch_name": "Power Chord Muted 2",
+    "source_sha256": "1d9fa5b048c5abf14dbcee46bee706c52641c3e872a644c4cd5e542b645f7efa",
+    "acoustic_fingerprint": "afp1:eda4dc7f700a26cd:d3c8bdbfa298827569605a5652504f4e:00588156"
+  }
+}

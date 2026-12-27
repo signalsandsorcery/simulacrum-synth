@@ -1,0 +1,130 @@
+{
+  "name": "Pad 8",
+  "category": "Pads",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.26534784,
+  "amp_vel_sens": 0.09399253,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.021043334,
+    "osc1_pulse_width": 0.32169962,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.9215533,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 7.227952,
+    "sub_level": 0.19162732,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.85,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 3079.1758,
+    "resonance": 0.13104364,
+    "svf_morph": 0.0,
+    "drive": 1.6183724,
+    "keytrack": 0.81241363,
+    "env_mod_octaves": -1.5,
+    "vel_mod_octaves": 0.14759886,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 794.68005,
+    "decay_ms": 35.8547,
+    "sustain": 0.97549367,
+    "release_ms": 1315.3629,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 107.88228,
+    "sustain": 1.0,
+    "release_ms": 1315.3629,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 1.3500001,
+    "shape": 0.5,
+    "pitch_vibrato_cents": 5.545661,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.22613928,
+    "pre_gain": 8.166974,
+    "bias": 0.42900842,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 4200.0,
+    "per_voice": false,
+    "curve": [
+      -1.0181639,
+      -1.0161606,
+      -1.0065895,
+      -0.9815919,
+      -0.924771,
+      -0.8067013,
+      -0.5936384,
+      -0.2931942,
+      0.018351052,
+      0.47967255,
+      0.8048906,
+      0.95051897,
+      0.99769354,
+      1.0036002,
+      0.99677265,
+      0.98943627,
+      0.9846518
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.6641311,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.32712683,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Pads",
+    "role": "pads",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Pads-Low",
+      "Pads-Hi"
+    ],
+    "source_synth_id": "surge-xt",
+    "source_synth_name": "Surge XT",
+    "source_patch_name": "Pad 8",
+    "source_pack": "Pads",
+    "source_sha256": "f7e460b5c6bc5b89d3152144ed30a60da374533b29e094cb905b00f910452ab8",
+    "acoustic_fingerprint": "afp1:1dc7d46f764825ec:acb6bdaea5917d7a776d625c5a595959:00de56ff"
+  }
+}

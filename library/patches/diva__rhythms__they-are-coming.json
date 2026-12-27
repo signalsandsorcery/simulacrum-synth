@@ -1,0 +1,130 @@
+{
+  "name": "They Are Coming",
+  "category": "Rhythms",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.151613,
+  "amp_vel_sens": 0.027163738,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.25245258,
+    "osc1_pulse_width": 0.3909099,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.6087933,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 4.627672,
+    "sub_level": 0.06961847,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.7724556,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 509.97702,
+    "resonance": 0.08939394,
+    "svf_morph": 0.0,
+    "drive": 1.339576,
+    "keytrack": 0.32080153,
+    "env_mod_octaves": 1.2587757,
+    "vel_mod_octaves": 0.043400154,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.49554667
+  },
+  "amp_env": {
+    "attack_ms": 82.6706,
+    "decay_ms": 114.28394,
+    "sustain": 0.7415759,
+    "release_ms": 180.29298,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 48.577625,
+    "sustain": 0.12,
+    "release_ms": 180.29298,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 3.0499992,
+    "shape": 0.5,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.95,
+    "pre_gain": 18.467646,
+    "bias": 0.0019590748,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 4200.0,
+    "per_voice": false,
+    "curve": [
+      -0.9980232,
+      -0.99763536,
+      -0.99575764,
+      -0.9906592,
+      -0.9779032,
+      -0.9449164,
+      -0.8513307,
+      -0.57287425,
+      -0.0019406412,
+      0.5644048,
+      0.8248123,
+      0.88580817,
+      0.8760134,
+      0.85027236,
+      0.8396478,
+      0.85722214,
+      0.8960624
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.50415534,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0103454925,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Rhythms",
+    "role": "perc",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Rhythms-Low",
+      "Rhythms-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "They Are Coming",
+    "source_pack": "2 Experimental FX (I-Z)",
+    "source_sha256": "73cba9be65eaf5548c3789eaa3187e9dfe29ad4e5cd40f2685e35d2bff731f56",
+    "acoustic_fingerprint": "afp1:84a6d47f740827cd:c2adabbebf8d838073685f5854525151:00a45b80"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "name": "Aqua Nova 6",
+  "category": "Atmospheres",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.039303105,
+  "amp_vel_sens": 0.37642553,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.6121904,
+    "osc1_pulse_width": 0.43937507,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.43032452,
+    "osc2_shape": 0.624,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 11.08388,
+    "sub_level": 0.20502435,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.71228284,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.14,
+    "attack_burst_ms": 14.0,
+    "bandpass_hz": 2800.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 2678.8804,
+    "resonance": 0.02,
+    "svf_morph": 0.0,
+    "drive": 1.9654627,
+    "keytrack": 0.69012386,
+    "env_mod_octaves": 0.36937916,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.9872604
+  },
+  "amp_env": {
+    "attack_ms": 17.175869,
+    "decay_ms": 76.36479,
+    "sustain": 0.63919944,
+    "release_ms": 140.89896,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 17.175869,
+    "decay_ms": 106.63283,
+    "sustain": 0.12,
+    "release_ms": 140.89896,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.249998,
+    "shape": 0.5,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 28.0,
+    "bias": 0.0,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.990268,
+      -0.7537684,
+      -0.75331926,
+      -0.9463342,
+      -0.8247981,
+      -0.6190388,
+      -0.6340708,
+      -0.51330113,
+      0.0018193512,
+      0.5246196,
+      0.6709039,
+      0.70234203,
+      0.9694339,
+      1.1462408,
+      0.9757992,
+      0.9536741,
+      1.1348964
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.59573454,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.13745455,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Atmospheres",
+    "role": "atmospheres",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Atmospheres-Low",
+      "Atmospheres-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "Aqua Nova 6",
+    "source_pack": "3 Second Nature FX",
+    "source_sha256": "8811e7f9c2e497902cd5bb6f2fdfd9db6c1a4296b653b48108ab74178247142c",
+    "acoustic_fingerprint": "afp1:02a2f0e674382acf:89959f9e91847e7e787a74706e6f7270:00d46427"
+  }
+}

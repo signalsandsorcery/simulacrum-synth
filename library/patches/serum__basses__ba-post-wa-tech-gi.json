@@ -1,0 +1,130 @@
+{
+  "name": "BA Post wa tech [GI]",
+  "category": "Basses",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 172.68729,
+  "master_gain": 1.7105943,
+  "amp_vel_sens": 0.2973137,
+  "accent_gain_boost": 0.24639113,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.72849065,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 16000.0,
+    "resonance": 0.21295081,
+    "svf_morph": 0.0,
+    "drive": 0.98501194,
+    "keytrack": 0.91747576,
+    "env_mod_octaves": 0.70975375,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.39284936,
+    "lfo_mod_octaves": 0.14000435
+  },
+  "amp_env": {
+    "attack_ms": 21.473253,
+    "decay_ms": 35.373943,
+    "sustain": 0.44382992,
+    "release_ms": 49.94909,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 21.473253,
+    "decay_ms": 46.845608,
+    "sustain": 0.0,
+    "release_ms": 49.94909,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 1.5500002,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.13291754,
+    "pre_gain": 1.6483046,
+    "bias": 0.63785565,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 12908.953,
+    "per_voice": false,
+    "curve": [
+      -0.9992919,
+      -0.9917698,
+      -0.95750314,
+      -0.8790943,
+      -0.74193794,
+      -0.55313677,
+      -0.34607235,
+      -0.15614606,
+      0.0,
+      0.25987887,
+      0.5318003,
+      0.74896544,
+      0.88327324,
+      0.9528404,
+      0.9847044,
+      0.9971372,
+      0.99975544
+    ]
+  },
+  "fx": {
+    "low_shelf_db": -2.2008617,
+    "mid_peak_db": 1.3589195,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": 1.5799311,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.6566394,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Basses",
+    "role": "bass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Basses-Low",
+      "Basses-Hi"
+    ],
+    "source_synth_id": "serum",
+    "source_synth_name": "Serum",
+    "source_patch_name": "BA Post wa tech [GI]",
+    "source_pack": "Bass (Hard)",
+    "source_sha256": "e770493084bee5a01209f22616af6decca23c4e200f0f915229f09be488f172b",
+    "acoustic_fingerprint": "afp1:f985dcbae0db034a:d99c96908d7c828082817c73685e554d:b4925b7d"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "name": "FM Rock",
+  "category": "Synths",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.20069723,
+  "amp_vel_sens": 0.06291724,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.33333346,
+    "osc1_pulse_width": 0.46398696,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.55941474,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 8.844849,
+    "sub_level": 0.06548125,
+    "unison_voices": 1,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.045563083,
+    "analog_drift_cents": 4.0,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 927.12494,
+    "resonance": 0.17037103,
+    "svf_morph": 0.0,
+    "drive": 2.5037143,
+    "keytrack": 0.56835675,
+    "env_mod_octaves": -0.3634007,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 13.779691,
+    "decay_ms": 23.14083,
+    "sustain": 0.85168016,
+    "release_ms": 20.063107,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 13.779691,
+    "decay_ms": 604.6557,
+    "sustain": 0.9399854,
+    "release_ms": 20.063107,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 5.449997,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 37.33071,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 320.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.7972522,
+    "pre_gain": 14.397297,
+    "bias": -0.008485326,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9999505,
+      -0.9994187,
+      -0.99684757,
+      -0.98989296,
+      -0.9726573,
+      -0.92912996,
+      -0.81294984,
+      -0.5134193,
+      0.0,
+      0.51021856,
+      0.8106043,
+      0.92804635,
+      0.9722093,
+      0.9897229,
+      0.996794,
+      0.99940884,
+      0.9999497
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.075312674,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.081904076,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Synths",
+    "role": "lead",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Synths-Low",
+      "Synths-Hi"
+    ],
+    "source_synth_id": "surge-xt",
+    "source_synth_name": "Surge XT",
+    "source_patch_name": "FM Rock",
+    "source_pack": "Leads",
+    "source_sha256": "3142629b2633f0181f82cda1bca4c244030109043d752ad536ed488958dab49c",
+    "acoustic_fingerprint": "afp1:cda6d43f470747c9:abb3caccb7a29386806e5d4e44403e3e:001a56f0"
+  }
+}

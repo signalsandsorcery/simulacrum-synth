@@ -1,0 +1,130 @@
+{
+  "name": "Clipped Warehouse Riff",
+  "category": "Basses",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 49.57545,
+  "master_gain": 2.850553,
+  "amp_vel_sens": 0.13557279,
+  "accent_gain_boost": 0.5813871,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.61028355,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 1334.8386,
+    "resonance": 0.2826542,
+    "svf_morph": 0.0,
+    "drive": 1.4060209,
+    "keytrack": 0.48001274,
+    "env_mod_octaves": 2.3696046,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.820979,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 0.9672917,
+    "decay_ms": 93.20614,
+    "sustain": 0.907568,
+    "release_ms": 8.769006,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 0.9672917,
+    "decay_ms": 341.34747,
+    "sustain": 0.0,
+    "release_ms": 8.769006,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.29598755,
+    "pre_gain": 1.020843,
+    "bias": 0.06633866,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 13214.2295,
+    "per_voice": false,
+    "curve": [
+      -0.99937415,
+      -0.99271643,
+      -0.962168,
+      -0.8909415,
+      -0.7621237,
+      -0.5769053,
+      -0.3652702,
+      -0.16583575,
+      0.0,
+      0.17411724,
+      0.3813907,
+      0.5962097,
+      0.77784973,
+      0.89984554,
+      0.9655964,
+      0.9934051,
+      0.9994339
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.10473788,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Basses",
+    "role": "bass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Basses-Low",
+      "Basses-Hi"
+    ],
+    "source_synth_id": "open303",
+    "source_synth_name": "Open303",
+    "source_patch_name": "Clipped Warehouse Riff",
+    "source_pack": "overdriven-acid",
+    "source_sha256": "8a84e819fbb7953f6fffd790d13e0013c93e748c6922cb4808190a8a7d987b0a",
+    "acoustic_fingerprint": "afp1:eda4dcbfc04b1188:d6bbcfbdb8b5ab9d7e5d514135302e2d:8258a1b8"
+  }
+}

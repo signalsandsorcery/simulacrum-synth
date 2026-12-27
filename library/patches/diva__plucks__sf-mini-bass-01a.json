@@ -1,0 +1,130 @@
+{
+  "name": "SF Mini Bass 01a",
+  "category": "Plucks",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 15.348641,
+  "master_gain": 1.3712468,
+  "amp_vel_sens": 0.0,
+  "accent_gain_boost": 0.15093012,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.59262455,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.14,
+    "attack_burst_ms": 14.0,
+    "bandpass_hz": 2800.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 447.4215,
+    "resonance": 0.26453805,
+    "svf_morph": 0.0,
+    "drive": 2.6937637,
+    "keytrack": 0.0,
+    "env_mod_octaves": 2.448994,
+    "vel_mod_octaves": 0.077893384,
+    "accent_sweep_octaves": 0.3750492,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 1.0581073,
+    "decay_ms": 28.336466,
+    "sustain": 0.8672024,
+    "release_ms": 8.0,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 1.0581073,
+    "decay_ms": 197.18546,
+    "sustain": 0.0,
+    "release_ms": 8.0,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 5.0499973,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 11.892497,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.26121226,
+    "pre_gain": 1.2269158,
+    "bias": 0.43402135,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 14307.865,
+    "per_voice": false,
+    "curve": [
+      -0.99925065,
+      -0.9912964,
+      -0.95519036,
+      -0.87333125,
+      -0.7324054,
+      -0.54227775,
+      -0.33752275,
+      -0.15188746,
+      0.0,
+      0.21258381,
+      0.4526496,
+      0.6745487,
+      0.83589685,
+      0.9303935,
+      0.9768732,
+      0.995629,
+      0.99962586
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.0,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Plucks",
+    "role": "plucked",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Plucks-Low",
+      "Plucks-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "SF Mini Bass 01a",
+    "source_pack": "TREASURE TROVE!",
+    "source_sha256": "4c02d09c71308fcb71c3c249c8e6e22e4a1e1411039ac6e2976c7904e2eff039",
+    "acoustic_fingerprint": "afp1:e984dcdfe91a23cf:e7f1e6bba78878665b54504d4c4c4b4b:82768a5c"
+  }
+}

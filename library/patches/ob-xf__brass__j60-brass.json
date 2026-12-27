@@ -1,0 +1,129 @@
+{
+  "name": "J60 Brass",
+  "category": "Brass",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.37936354,
+  "amp_vel_sens": 0.06489955,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.24120347,
+    "osc1_pulse_width": 0.3403132,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.6600846,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 4.733532,
+    "sub_level": 0.25735205,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.85,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 461.43863,
+    "resonance": 0.05183503,
+    "svf_morph": 0.0,
+    "drive": 2.3164163,
+    "keytrack": 1.0957011,
+    "env_mod_octaves": 0.27006996,
+    "vel_mod_octaves": 0.8743191,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 104.47355,
+    "decay_ms": 36.73425,
+    "sustain": 0.8044527,
+    "release_ms": 162.58194,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 71.83476,
+    "sustain": 0.6672827,
+    "release_ms": 162.58194,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.41369024,
+    "pre_gain": 10.212984,
+    "bias": -0.002928737,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.99992514,
+      -0.99912053,
+      -0.9952397,
+      -0.9848186,
+      -0.9594555,
+      -0.8981258,
+      -0.750225,
+      -0.4373212,
+      0.0,
+      0.43628645,
+      0.74926394,
+      0.8976164,
+      0.9592318,
+      0.98473144,
+      0.99521196,
+      0.99911535,
+      0.9999246
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.6017184,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.09457654,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Brass",
+    "role": "brass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Brass-Low",
+      "Brass-Hi"
+    ],
+    "source_synth_id": "ob-xf",
+    "source_synth_name": "OB-Xf",
+    "source_patch_name": "J60 Brass",
+    "source_sha256": "3a0c47d40992ff3965e9c84e9ec274234f5f1cec63829625e3eae589f7b50bab",
+    "acoustic_fingerprint": "afp1:cda6d47f660a26cd:d1cfc1a19f958579736b6058524e4c4b:006e56aa"
+  }
+}

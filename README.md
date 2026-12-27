@@ -21,7 +21,8 @@ Instead of forcing every external preset into a monolithic 500-parameter synthes
 | :--- | :--- |
 | `crates/simulacrum-core` | `#![forbid(unsafe_code)]`, realtime-safe composable synth engine (mip-mapped 2D harmonic wavetables, dual PolyBLEP VA oscillators, 4-operator FM with feedback, nonlinear ZDF SVF/Ladder/Acid-Diode filters with feedback HPF, 2x-oversampled 17-knot `NonlinearWaveshaper`, curved envelopes, mono-legato slide/accent circuits, 3-band `BodyEq`, `Overdrive`, stereo BBD `Chorus`, `Delay`, 4-ch Householder FDN `Reverb`, 8 MIDI CC Macros, and Signals & Sorcery 24/44 category taxonomy + SHA-256 provenance). |
 | `crates/simulacrum-abi` | Exports Signals & Sorcery `WEB_INSTRUMENT_ABI_V1` (`0x46574901`) as both a native shared library (`.so`/`.dylib`) and a `wasm32-unknown-unknown` WebAssembly module (`web/simulacrum_headless.worklet.mjs`). |
-| `crates/simulacrum-foundry` | Cross-platform `TargetOracle` loader, Diagnostic MIDI Probe Suite (with LFO/vibrato/tempo-sync extraction), Log-ERB / Multi-Resolution STFT perceptual analyzer, Bi-Level Inverse Compiler, two-tier deduplicating batch crawler (`simulacrum crawl`), and held-out musical sequence validator (`simulacrum` CLI). |
+| `crates/simulacrum-foundry` | Cross-platform `TargetOracle` loader, persistent native macOS VST3 host daemon (`simulacrum-vst3-daemon` supporting `.fxp`, `.h2p`, `.vital`, `.nksf`, `.vstpreset`), Diagnostic MIDI Probe Suite (with LFO/vibrato/tempo-sync extraction), Log-ERB / Multi-Resolution STFT perceptual analyzer, Bi-Level Inverse Compiler, two-tier deduplicating batch crawler (`simulacrum crawl` + `simulacrum merge-libraries`), and held-out musical sequence validator (`simulacrum` CLI). |
+| `library/` | Unified **3,369-preset** QA-verified Simulacrum library (`preset-manifest.json` + `desktop-category-manifest.json` + `patches/*.json`, 28 MB total) inverse-compiled across **Xfer Serum**, **Surge XT** (S&S curated + Factory), **u-he Diva** (Factory + Expansions), **Vital**, **OB-Xf**, **MSFA DX7**, and **Open303**, covering **24/24** official S&S preset categories and **44/44** Desktop `-Low`/`-Hi` register buckets (`1.68 dB` mean held-out MR-STFT, `0.960` mean timbre cosine similarity, `3,369/3,369` verified through `simulacrum_abi.wasm`). |
 
 ---
 
@@ -42,16 +43,22 @@ Outputs:
 - Held-out A/B WAV renders in `target/validation/audio/`
 - Full objective perceptual metrics table in `target/validation/VALIDATION_REPORT.md`
 
-### 2. Batch-Import & Deduplicate External Preset Banks (`simulacrum crawl`)
-Crawl an entire preset folder (`.fxp`, `.dx7`, `.syx`, `.vstpreset`, `.vital`, `.h2p`, `.json`), automatically mapping presets to Signals & Sorcery's 24 `OFFICIAL_PRESET_CATEGORIES` + 44 `-Low`/`-Hi` Desktop register buckets + Web `InstrumentType` track roles, gating on held-out musical sequences, and deduplicating incremental re-imports via two-tier signatures (`source_sha256` pre-probe + `afp1` acoustic fingerprint post-probe):
+### 2. Batch-Import & Deduplicate External Preset Banks (`simulacrum crawl` & `merge-libraries`)
+Crawl an entire preset folder (`.fxp`, `.h2p`, `.vital`, `.nksf`, `.vstpreset`, `.dx7`, `.syx`, `.json`) directly against a native macOS `.vst3` instrument via `simulacrum-vst3-daemon` (`./scripts/build-vst3-daemon.sh`), automatically mapping presets to Signals & Sorcery's 24 `OFFICIAL_PRESET_CATEGORIES` + 44 `-Low`/`-Hi` Desktop register buckets + Web `InstrumentType` track roles, gating on held-out musical sequences, and deduplicating incremental re-imports via two-tier signatures (`source_sha256` pre-probe + `afp1` acoustic fingerprint post-probe):
 
 ```bash
-cargo run --release -p simulacrum-foundry -- crawl \
+./scripts/build-vst3-daemon.sh
+
+./target/release/simulacrum crawl \
   --synth "Serum" \
-  --oracle-cmd ./scripts/pedalboard_vst_oracle.py \
-  --plugin "/Library/Audio/Plug-Ins/VST3/Serum.vst3" \
-  --bank-dir "/path/to/Serum Presets" \
-  --out-library target/serum_library
+  --vst3 "/Library/Audio/Plug-Ins/VST3/Serum.vst3" \
+  --bank-dir "/Library/Audio/Presets/Xfer Records/Serum Presets/Presets" \
+  --out-library library
+
+# Or merge multiple parallel per-synth/per-shard staging crawls deterministically:
+./target/release/simulacrum merge-libraries \
+  --inputs target/stage_surge,target/stage_serum,target/stage_diva,target/stage_vital \
+  --out-library library
 ```
 
 Or compile a single patch directly (`simulacrum compile`):

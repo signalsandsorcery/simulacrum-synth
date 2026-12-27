@@ -1,0 +1,130 @@
+{
+  "name": "HS Early Riser",
+  "category": "Plucks",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 52.28209,
+  "master_gain": 0.52750623,
+  "amp_vel_sens": 0.026180062,
+  "accent_gain_boost": 0.06725739,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.6842673,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 1111.8785,
+    "resonance": 0.33436227,
+    "svf_morph": 0.0,
+    "drive": 1.4388611,
+    "keytrack": 0.71408665,
+    "env_mod_octaves": 1.0225766,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.25240162,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 6.934435,
+    "decay_ms": 82.4438,
+    "sustain": 0.48669335,
+    "release_ms": 94.26974,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 6.934435,
+    "decay_ms": 217.59238,
+    "sustain": 0.0,
+    "release_ms": 94.26974,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 6.0499964,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 6.1663785,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.42463803,
+    "pre_gain": 3.527078,
+    "bias": 0.12360209,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 11387.332,
+    "per_voice": false,
+    "curve": [
+      -0.99980897,
+      -0.9977606,
+      -0.98798645,
+      -0.9625745,
+      -0.9052822,
+      -0.7877008,
+      -0.579107,
+      -0.2912354,
+      0.0,
+      0.31723395,
+      0.615291,
+      0.81470245,
+      0.9196473,
+      0.9687044,
+      0.99001914,
+      0.99814415,
+      0.99984175
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 5.85,
+    "mid_peak_db": 0.0017739297,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": 0.6636429,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.0,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Plucks",
+    "role": "plucked",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Plucks-Low",
+      "Plucks-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "HS Early Riser",
+    "source_pack": "2 LEAD",
+    "source_sha256": "0b9f87e64d27fa42bfc480cad68b29fcf02e374d9c3163964b90a0a115ed09bb",
+    "acoustic_fingerprint": "afp1:d9c5d4be655a214a:d4d0cfb2a69a897a6c5f5a524d494745:a8d356a8"
+  }
+}

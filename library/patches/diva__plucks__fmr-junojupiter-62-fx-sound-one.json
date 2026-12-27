@@ -1,0 +1,130 @@
+{
+  "name": "FMR JunoJupiter 62 FX Sound One",
+  "category": "Plucks",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.2761315,
+  "amp_vel_sens": 0.0,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.47456312,
+    "osc1_pulse_width": 0.1969873,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.74509835,
+    "osc2_shape": 0.624,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 10.924661,
+    "sub_level": 0.36720133,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.85,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 1102.9169,
+    "resonance": 0.17187239,
+    "svf_morph": 0.0,
+    "drive": 2.7346637,
+    "keytrack": 1.0284997,
+    "env_mod_octaves": -0.9452738,
+    "vel_mod_octaves": 0.47246265,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 2.0767634,
+    "decay_ms": 39.51453,
+    "sustain": 0.6779449,
+    "release_ms": 280.8879,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 2.0767634,
+    "decay_ms": 90.406006,
+    "sustain": 0.5178493,
+    "release_ms": 280.8879,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 3.4499989,
+    "shape": 0.5,
+    "pitch_vibrato_cents": 16.786634,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 140.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 10.0,
+    "bias": -0.3,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 15500.0,
+    "per_voice": false,
+    "curve": [
+      -0.636395,
+      -0.7922116,
+      -0.92376006,
+      -0.55461395,
+      -0.53076416,
+      -0.56917566,
+      -0.48848125,
+      -0.26565185,
+      0.0018193512,
+      0.22678913,
+      0.45854688,
+      0.6184774,
+      0.6718121,
+      0.69589555,
+      1.0050402,
+      0.7253149,
+      0.78732544
+    ]
+  },
+  "fx": {
+    "low_shelf_db": -2.0176775,
+    "mid_peak_db": -0.5337084,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": -0.51693416,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.5971535,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.4116813,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Plucks",
+    "role": "plucked",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Plucks-Low",
+      "Plucks-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "FMR JunoJupiter 62 FX Sound One",
+    "source_pack": "Fernando's hardware factory",
+    "source_sha256": "f8513e2d42619e4ec08cdaec9bb553a97d70c789f21b5a0922673b58cb976086",
+    "acoustic_fingerprint": "afp1:c5a4dc3fe22b06c9:dfbeb7b2a2908986716660554f4c4a49:001a5b84"
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "name": "Muuger",
+  "category": "Synths",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 66.54687,
+  "master_gain": 1.9978966,
+  "amp_vel_sens": 0.3443228,
+  "accent_gain_boost": 0.19915897,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.9602099,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 2548.0046,
+    "resonance": 0.31815395,
+    "svf_morph": 0.0,
+    "drive": 1.1651628,
+    "keytrack": 0.34037393,
+    "env_mod_octaves": 1.3110161,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.7840937,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 0.6,
+    "decay_ms": 270.89093,
+    "sustain": 0.5149908,
+    "release_ms": 621.0186,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 0.6,
+    "decay_ms": 564.0044,
+    "sustain": 0.0,
+    "release_ms": 621.0186,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.14156547,
+    "pre_gain": 3.2171876,
+    "bias": 0.6009333,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 7263.472,
+    "per_voice": false,
+    "curve": [
+      -0.9996314,
+      -0.99569297,
+      -0.97720236,
+      -0.93131566,
+      -0.83775806,
+      -0.677273,
+      -0.45532408,
+      -0.21409488,
+      0.0,
+      0.33904403,
+      0.64360005,
+      0.83435595,
+      0.9296274,
+      0.9728626,
+      0.9913832,
+      0.99840045,
+      0.9998636
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.09115523,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.45,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Synths",
+    "role": "lead",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Synths-Low",
+      "Synths-Hi"
+    ],
+    "source_synth_id": "ob-xf",
+    "source_synth_name": "OB-Xf",
+    "source_patch_name": "Muuger",
+    "source_sha256": "1387d2babf5a9af86a983c456555515ce04e5d95b63dcc8481672cbe7fd2e143",
+    "acoustic_fingerprint": "afp1:ed85ddbac1db0388:d4c8cec1afa69f9381756249372c2624:b6445694"
+  }
+}

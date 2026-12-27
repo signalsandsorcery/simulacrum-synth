@@ -1,0 +1,131 @@
+{
+  "name": "Hildred",
+  "category": "Basses",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.27521238,
+  "amp_vel_sens": 0.17869177,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.2341022,
+    "osc1_pulse_width": 0.41158617,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.60493624,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 4.7135887,
+    "sub_level": 0.3110248,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.21756193,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.14,
+    "attack_burst_ms": 14.0,
+    "bandpass_hz": 2800.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 289.00098,
+    "resonance": 0.057871137,
+    "svf_morph": 0.0,
+    "drive": 1.436178,
+    "keytrack": 0.3990459,
+    "env_mod_octaves": 1.185147,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.20371002
+  },
+  "amp_env": {
+    "attack_ms": 20.952728,
+    "decay_ms": 96.25017,
+    "sustain": 0.42150056,
+    "release_ms": 210.14815,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 20.952728,
+    "decay_ms": 81.48024,
+    "sustain": 0.33540237,
+    "release_ms": 210.14815,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 2.0,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 30.963175,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": true,
+    "sync_division": "1/4"
+  },
+  "waveshaper": {
+    "mix": 0.74711126,
+    "pre_gain": 13.850306,
+    "bias": -0.003245318,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9999477,
+      -0.9993855,
+      -0.99666786,
+      -0.9893232,
+      -0.9711579,
+      -0.92551243,
+      -0.8051662,
+      -0.5029202,
+      0.0,
+      0.501702,
+      0.80424625,
+      0.92508084,
+      0.9709783,
+      0.98925483,
+      0.99664634,
+      0.9993814,
+      0.99994737
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.042433407,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.012482115,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Basses",
+    "role": "bass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Basses-Low",
+      "Basses-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "Hildred",
+    "source_pack": "5 Rhythmic",
+    "source_sha256": "3261dca0b6b653da04114673ba0199fad57a74b03112c5e5235534111e80eaef",
+    "acoustic_fingerprint": "afp1:cda4dcfff61a26cd:e3ded3a0979a907d6b5a504c4b4b4b4b:00656456"
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "name": "Ism",
+  "category": "FX",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.27183154,
+  "amp_vel_sens": 0.0530262,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.4766077,
+    "osc1_pulse_width": 0.58478004,
+    "pwm_depth": 0.12,
+    "osc2_level": 1.0,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 5.001007,
+    "sub_level": 0.4122605,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.81243557,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 11260.295,
+    "resonance": 0.14031002,
+    "svf_morph": 0.0,
+    "drive": 2.5671055,
+    "keytrack": 0.59925497,
+    "env_mod_octaves": -1.112205,
+    "vel_mod_octaves": 0.007794486,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.5484111
+  },
+  "amp_env": {
+    "attack_ms": 90.2363,
+    "decay_ms": 41.185627,
+    "sustain": 0.98196137,
+    "release_ms": 10.575974,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 431.70746,
+    "sustain": 0.93755853,
+    "release_ms": 10.575974,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 2.0,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 47.591953,
+    "amp_tremolo": 0.1564365,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": true,
+    "sync_division": "1/4"
+  },
+  "waveshaper": {
+    "mix": 0.0,
+    "pre_gain": 1.0,
+    "bias": 0.0,
+    "pre_hpf_hz": 30.0,
+    "post_lpf_hz": 16000.0,
+    "per_voice": false,
+    "curve": [
+      -1.0,
+      -0.875,
+      -0.75,
+      -0.625,
+      -0.5,
+      -0.375,
+      -0.25,
+      -0.125,
+      0.0,
+      0.125,
+      0.25,
+      0.375,
+      0.5,
+      0.625,
+      0.75,
+      0.875,
+      1.0
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.62782437,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.22414085,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "FX",
+    "role": "fx",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "FX-Low",
+      "FX-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "Ism",
+    "source_pack": "2 Experimental FX (I-Z)",
+    "source_sha256": "9bbf3aed2bdb3d4fd9cfb54e705f9789c8ac16266407ab8baf0be71f6955ca9a",
+    "acoustic_fingerprint": "afp1:1cc7f46f76482d4c:bfcfad9d9288867d726f68625d5a5754:00e056ef"
+  }
+}

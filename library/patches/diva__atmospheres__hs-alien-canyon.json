@@ -1,0 +1,130 @@
+{
+  "name": "HS Alien Canyon",
+  "category": "Atmospheres",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.08026717,
+  "amp_vel_sens": 0.32736266,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.2711032,
+    "osc1_pulse_width": 0.45160845,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.51324594,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 4.680022,
+    "sub_level": 0.07680632,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.85,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 3083.3164,
+    "resonance": 0.17132613,
+    "svf_morph": 0.0,
+    "drive": 2.3463566,
+    "keytrack": 0.22655424,
+    "env_mod_octaves": -0.54010177,
+    "vel_mod_octaves": 0.97199017,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 10.144226,
+    "decay_ms": 116.58609,
+    "sustain": 0.71040386,
+    "release_ms": 408.1461,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 10.144226,
+    "decay_ms": 1191.164,
+    "sustain": 0.43219435,
+    "release_ms": 408.1461,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.95,
+    "pre_gain": 19.5,
+    "bias": 0.0062666815,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9999663,
+      -0.99960464,
+      -0.99785304,
+      -0.9930936,
+      -0.981161,
+      -0.95014524,
+      -0.8610042,
+      -0.5872475,
+      0.0,
+      0.58966076,
+      0.86239606,
+      0.9507217,
+      0.98138934,
+      0.9931788,
+      0.99787974,
+      0.9996096,
+      0.9999668
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.58565307,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.3407258,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Atmospheres",
+    "role": "atmospheres",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Atmospheres-Low",
+      "Atmospheres-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "HS Alien Canyon",
+    "source_pack": "7 EFFECTS",
+    "source_sha256": "5fc92e657923c4a3bb11b223c2edfb60af00427ccb4625d479edb6cdf8908954",
+    "acoustic_fingerprint": "afp1:26a2f16776a466dd:669b9d868c88847f848782857f776b55:0044566e"
+  }
+}

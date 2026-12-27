@@ -1,0 +1,130 @@
+{
+  "name": "PD Celestial Light [SW]",
+  "category": "Pads",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.059017897,
+  "amp_vel_sens": 0.2847821,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.3566829,
+    "osc1_pulse_width": 0.7935421,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.72307223,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 9.567065,
+    "sub_level": 0.07358883,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.85,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 1473.3473,
+    "resonance": 0.13254775,
+    "svf_morph": 0.0,
+    "drive": 1.3041357,
+    "keytrack": 1.0688275,
+    "env_mod_octaves": 1.9383526,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.21737823
+  },
+  "amp_env": {
+    "attack_ms": 1.333546,
+    "decay_ms": 2012.8694,
+    "sustain": 0.82283515,
+    "release_ms": 1994.1558,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 1.333546,
+    "decay_ms": 626.4863,
+    "sustain": 0.49286988,
+    "release_ms": 1994.1558,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 5.249997,
+    "shape": 0.5,
+    "pitch_vibrato_cents": 4.433063,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.7020948,
+    "pre_gain": 13.359216,
+    "bias": 0.038418647,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9999421,
+      -0.9993202,
+      -0.99631566,
+      -0.98820835,
+      -0.96823674,
+      -0.918537,
+      -0.79052484,
+      -0.4840672,
+      0.0,
+      0.4984789,
+      0.8017952,
+      0.9239264,
+      0.9704972,
+      0.9890716,
+      0.99658847,
+      0.99937075,
+      0.99994636
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.4322747,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.410627,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Pads",
+    "role": "pads",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Pads-Low",
+      "Pads-Hi"
+    ],
+    "source_synth_id": "serum",
+    "source_synth_name": "Serum",
+    "source_patch_name": "PD Celestial Light [SW]",
+    "source_pack": "Pads",
+    "source_sha256": "0cb1a24f07b1f195bf468675c5a425f2c16da37d75e254ba3af0495bb01db409",
+    "acoustic_fingerprint": "afp1:eda4d477e2266edd:b6bda4988d848a7881726c67635e5d5b:0044a47e"
+  }
+}

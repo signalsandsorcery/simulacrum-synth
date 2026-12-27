@@ -1,0 +1,130 @@
+{
+  "name": "Hello Power",
+  "category": "Basses",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 34.717873,
+  "master_gain": 0.33566126,
+  "amp_vel_sens": 0.11886,
+  "accent_gain_boost": 0.14496422,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.5271431,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 1359.3174,
+    "resonance": 0.40405527,
+    "svf_morph": 0.0,
+    "drive": 2.2700696,
+    "keytrack": 1.0751855,
+    "env_mod_octaves": 2.631281,
+    "vel_mod_octaves": 0.7416791,
+    "accent_sweep_octaves": 0.5068292,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 26.157402,
+    "decay_ms": 69.83387,
+    "sustain": 0.63578504,
+    "release_ms": 562.15924,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 26.157402,
+    "decay_ms": 49.83845,
+    "sustain": 0.0,
+    "release_ms": 562.15924,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 6.549996,
+    "shape": 0.5,
+    "pitch_vibrato_cents": 18.440828,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.50671226,
+    "pre_gain": 11.804967,
+    "bias": 0.22969264,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 15680.515,
+    "per_voice": false,
+    "curve": [
+      -0.9998981,
+      -0.9988049,
+      -0.99354494,
+      -0.9795274,
+      -0.9460408,
+      -0.868447,
+      -0.6974203,
+      -0.3849282,
+      0.0,
+      0.4459486,
+      0.7581174,
+      0.9022685,
+      0.96126634,
+      0.98552233,
+      0.9954637,
+      0.99916214,
+      0.99992865
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.6943074,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.43304107,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Basses",
+    "role": "bass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Basses-Low",
+      "Basses-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "Hello Power",
+    "source_pack": "4 Polysynths & Voices",
+    "source_sha256": "e2727be53da064e5a7d3a3b187cf789770083f4f5abcc8f8c70c2c7846b028ce",
+    "acoustic_fingerprint": "afp1:d9c5d4bef45a23cc:d7c1aea09b9099856a65605d58534f4b:84bb568b"
+  }
+}

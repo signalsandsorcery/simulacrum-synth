@@ -1,0 +1,131 @@
+{
+  "name": "SQ Electro Phrase 2 [SN]",
+  "category": "Synths",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.68501395,
+  "amp_vel_sens": 0.18251452,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.44181746,
+    "osc1_pulse_width": 0.37254545,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.6125518,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 6.654298,
+    "sub_level": 0.38611746,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.79646,
+    "analog_drift_cents": 4.0,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 15258.171,
+    "resonance": 0.37059733,
+    "svf_morph": 0.0,
+    "drive": 1.9838803,
+    "keytrack": 0.21277004,
+    "env_mod_octaves": -0.23033941,
+    "vel_mod_octaves": 0.0044982377,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 11.87935,
+    "decay_ms": 455.9508,
+    "sustain": 0.0070051067,
+    "release_ms": 14.0557785,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 11.87935,
+    "decay_ms": 1437.7795,
+    "sustain": 0.10234228,
+    "release_ms": 14.0557785,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.0,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 57.455826,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 140.0,
+    "tempo_sync": true,
+    "sync_division": "1/8"
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 28.0,
+    "bias": 0.0,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 15500.0,
+    "per_voice": true,
+    "curve": [
+      -0.9545053,
+      -0.93727684,
+      -0.9284465,
+      -0.92999727,
+      -0.9335234,
+      -0.91789705,
+      -0.83544266,
+      -0.56108725,
+      0.00084903056,
+      0.56512266,
+      0.8472434,
+      0.9438409,
+      0.9781337,
+      0.9914291,
+      0.99674845,
+      0.9987084,
+      0.9991133
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.44993293,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Synths",
+    "role": "lead",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Synths-Low",
+      "Synths-Hi"
+    ],
+    "source_synth_id": "serum",
+    "source_synth_name": "Serum",
+    "source_patch_name": "SQ Electro Phrase 2 [SN]",
+    "source_pack": "Seq",
+    "source_sha256": "9b89d4ce67f44812adda080be20fced671adec69617545a1ecafbf3dcbade48a",
+    "acoustic_fingerprint": "afp1:e4a0d8f7e0226add:bab9a5808781757e7d7f6f776d61625a:0044be1a"
+  }
+}

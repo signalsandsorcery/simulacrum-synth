@@ -1,0 +1,130 @@
+{
+  "name": "Polymaf",
+  "category": "Brass",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.13511819,
+  "amp_vel_sens": 0.48834473,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.7525673,
+    "osc1_pulse_width": 0.69154793,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.64027435,
+    "osc2_shape": 0.624,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 3.4213307,
+    "sub_level": 0.05111672,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.85,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 1453.9926,
+    "resonance": 0.23749569,
+    "svf_morph": 0.0,
+    "drive": 2.3274956,
+    "keytrack": 0.69171643,
+    "env_mod_octaves": -1.253779,
+    "vel_mod_octaves": 0.762001,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 102.03228,
+    "decay_ms": 273.72992,
+    "sustain": 0.7610278,
+    "release_ms": 148.34196,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 38.52714,
+    "sustain": 0.44083482,
+    "release_ms": 148.34196,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 2.35,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 3.0304563,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 320.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 10.0,
+    "bias": 0.0,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 15500.0,
+    "per_voice": false,
+    "curve": [
+      -0.90313876,
+      -0.6748094,
+      -1.0145348,
+      -0.65521526,
+      -0.6346002,
+      -0.6125096,
+      -0.47645727,
+      -0.24360849,
+      0.0018193512,
+      0.2549271,
+      0.5132904,
+      0.6958128,
+      0.779236,
+      0.8551218,
+      1.2370149,
+      0.8747151,
+      1.047767
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.62482023,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.19852977,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Brass",
+    "role": "brass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Brass-Low",
+      "Brass-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "Polymaf",
+    "source_pack": "3 Poly Synths",
+    "source_sha256": "a3fce1bd2ad2dbafdfb0f11ff7a4dfea012887a214c231659337cff6f878f847",
+    "acoustic_fingerprint": "afp1:4ea6f0ff74082bcd:a6b2b2aca4998c8b7771665e5854514f:00c69a70"
+  }
+}

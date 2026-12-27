@@ -1,0 +1,130 @@
+{
+  "name": "TUC Whole-note Riser",
+  "category": "Plucks",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.14066102,
+  "amp_vel_sens": 0.24208814,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.43403685,
+    "osc1_pulse_width": 0.34792018,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.47626638,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.5098069,
+    "sub_level": 0.25672925,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.85,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 1418.3765,
+    "resonance": 0.39110354,
+    "svf_morph": 0.0,
+    "drive": 1.5726979,
+    "keytrack": 0.50550354,
+    "env_mod_octaves": -0.91869336,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 1.0176618
+  },
+  "amp_env": {
+    "attack_ms": 47.57569,
+    "decay_ms": 29.711063,
+    "sustain": 0.23515972,
+    "release_ms": 563.9322,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 237.05135,
+    "sustain": 0.41103733,
+    "release_ms": 563.9322,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 1.9500003,
+    "shape": 0.5,
+    "pitch_vibrato_cents": 70.14559,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 140.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.95,
+    "pre_gain": 18.104582,
+    "bias": -0.17575178,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.99997026,
+      -0.9996518,
+      -0.9981085,
+      -0.9939101,
+      -0.9833527,
+      -0.955704,
+      -0.874605,
+      -0.61163604,
+      0.0,
+      0.5458618,
+      0.83543825,
+      0.93924016,
+      0.97679186,
+      0.99145573,
+      0.9973393,
+      0.9995097,
+      0.9999583
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.7010195,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.39991263,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Plucks",
+    "role": "plucked",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Plucks-Low",
+      "Plucks-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "TUC Whole-note Riser",
+    "source_pack": "6 RHYTHMIC",
+    "source_sha256": "23266adc65407ea8ecb4a607203847d60e3997f2d8ea83c774fa4f42af375583",
+    "acoustic_fingerprint": "afp1:cea6f0ff74182fcd:bcafaebd9f998c80776b645c56524f4e:00be7669"
+  }
+}

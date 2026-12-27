@@ -1,0 +1,130 @@
+{
+  "name": "HS Cheesecake",
+  "category": "Basses",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 67.03003,
+  "master_gain": 0.8316123,
+  "amp_vel_sens": 0.0056268834,
+  "accent_gain_boost": 0.051685393,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.58442855,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 1299.09,
+    "resonance": 0.11654331,
+    "svf_morph": 0.0,
+    "drive": 1.5670915,
+    "keytrack": 0.5660719,
+    "env_mod_octaves": 0.17377043,
+    "vel_mod_octaves": 0.37309283,
+    "accent_sweep_octaves": 0.15437798,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 16.559462,
+    "decay_ms": 39.122585,
+    "sustain": 0.72138405,
+    "release_ms": 82.54856,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 16.559462,
+    "decay_ms": 42.75393,
+    "sustain": 0.0,
+    "release_ms": 82.54856,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 2.6499996,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 10.850013,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 320.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.3550383,
+    "pre_gain": 2.5736825,
+    "bias": 0.48392832,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 15066.267,
+    "per_voice": false,
+    "curve": [
+      -0.9996239,
+      -0.9956053,
+      -0.97675127,
+      -0.9300522,
+      -0.83520985,
+      -0.6735468,
+      -0.45166966,
+      -0.21203154,
+      0.0,
+      0.30550727,
+      0.59930456,
+      0.8030412,
+      0.9135382,
+      0.96611863,
+      0.9891649,
+      0.99798316,
+      0.999828
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.018263679,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Basses",
+    "role": "bass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Basses-Low",
+      "Basses-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "HS Cheesecake",
+    "source_pack": "1 BASS",
+    "source_sha256": "cc2b9e8112a22fe89b04b40b90900e5fba0215ad18d47b2a6a17368580ba280c",
+    "acoustic_fingerprint": "afp1:ed85dcbee15a03c9:d2ccccb2a79c927e74675b5149433f3d:81875685"
+  }
+}

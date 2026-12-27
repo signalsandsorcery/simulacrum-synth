@@ -1,0 +1,130 @@
+{
+  "name": "IW Mini Lucky Man",
+  "category": "Synths",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.41574246,
+  "amp_vel_sens": 0.11605377,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.26444882,
+    "osc1_pulse_width": 0.47753218,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.56137544,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 7.1480026,
+    "sub_level": 0.30402228,
+    "unison_voices": 1,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 1.2832629e-7,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 598.8144,
+    "resonance": 0.21894434,
+    "svf_morph": 0.0,
+    "drive": 1.5307453,
+    "keytrack": 0.67616546,
+    "env_mod_octaves": -0.43692875,
+    "vel_mod_octaves": 0.016871354,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 136.58798,
+    "decay_ms": 136.54636,
+    "sustain": 0.83339334,
+    "release_ms": 60.949276,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 45.957596,
+    "sustain": 0.12,
+    "release_ms": 60.949276,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 1.5500002,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 5.2956204,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 28.0,
+    "bias": 0.0,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -1.0103933,
+      -0.98044324,
+      -0.9462285,
+      -0.9090247,
+      -0.86962557,
+      -0.8248943,
+      -0.7424399,
+      -0.49718928,
+      0.02182166,
+      0.54734063,
+      0.804077,
+      0.88795286,
+      0.91725075,
+      0.9289903,
+      0.93392223,
+      0.9358048,
+      0.93619716
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.0,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Synths",
+    "role": "lead",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Synths-Low",
+      "Synths-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "IW Mini Lucky Man",
+    "source_pack": "Ingo Weidner",
+    "source_sha256": "625a31f7bfcad2461ef1bc95e72f4cb83595c87a030b774aad07e54c8d2dffc0",
+    "acoustic_fingerprint": "afp1:4d86d4ff74482fcc:d7d2c0a4969989807a726b6154453932:00c08ebc"
+  }
+}

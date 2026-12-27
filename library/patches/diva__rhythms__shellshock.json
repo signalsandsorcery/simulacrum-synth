@@ -1,0 +1,130 @@
+{
+  "name": "Shellshock",
+  "category": "Rhythms",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.31761584,
+  "amp_vel_sens": 0.6364018,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.29337043,
+    "osc1_pulse_width": 0.5186134,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.86737645,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 5.577972,
+    "sub_level": 0.36298898,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.35942078,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.14,
+    "attack_burst_ms": 14.0,
+    "bandpass_hz": 2800.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 16000.0,
+    "resonance": 0.31104136,
+    "svf_morph": 0.0,
+    "drive": 1.6076307,
+    "keytrack": 0.19474249,
+    "env_mod_octaves": -0.0934428,
+    "vel_mod_octaves": 0.6455815,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 2.5
+  },
+  "amp_env": {
+    "attack_ms": 192.70773,
+    "decay_ms": 68.485115,
+    "sustain": 0.490998,
+    "release_ms": 41.356792,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 39.531086,
+    "sustain": 0.05925686,
+    "release_ms": 41.356792,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 2.15,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 89.5943,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.65,
+    "pre_gain": 3.0,
+    "bias": 0.35,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 15500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9999447,
+      -0.99935,
+      -0.996476,
+      -0.9887155,
+      -0.96956366,
+      -0.9216938,
+      -0.7970922,
+      -0.49238506,
+      0.0,
+      0.597799,
+      0.867014,
+      0.9526217,
+      0.98214036,
+      0.99345887,
+      0.99796736,
+      0.99962574,
+      0.9999682
+    ]
+  },
+  "fx": {
+    "low_shelf_db": -3.284385,
+    "mid_peak_db": -2.3082788,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": -0.13525094,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.3294677,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Rhythms",
+    "role": "perc",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Rhythms-Low",
+      "Rhythms-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "Shellshock",
+    "source_pack": "2 Experimental FX (I-Z)",
+    "source_sha256": "35fb2740e5e3c62d16c546280c96b022cf61628d05de7d72ad7f6221abacfbfd",
+    "acoustic_fingerprint": "afp1:42b2f0f7f0382adf:b09c979788828686827978706965625e:00c99a0f"
+  }
+}

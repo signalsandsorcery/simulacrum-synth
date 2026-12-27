@@ -1,0 +1,130 @@
+{
+  "name": "PAK Soft Touch",
+  "category": "Organs",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.4098576,
+  "amp_vel_sens": 0.32507247,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.5901592,
+    "osc1_pulse_width": 0.4242492,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.6675596,
+    "osc2_shape": 0.624,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 4.6427336,
+    "sub_level": 0.14813931,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.7750309,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 190.53859,
+    "resonance": 0.22927238,
+    "svf_morph": 0.0,
+    "drive": 2.0687788,
+    "keytrack": 0.9610945,
+    "env_mod_octaves": -1.0590442,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 65.641396,
+    "decay_ms": 27.390535,
+    "sustain": 0.73468345,
+    "release_ms": 1219.5168,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 95.12015,
+    "sustain": 0.62322336,
+    "release_ms": 1219.5168,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.6486613,
+    "pre_gain": 12.776305,
+    "bias": 0.086759806,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9999347,
+      -0.9992323,
+      -0.99584144,
+      -0.98671144,
+      -0.9643406,
+      -0.9093797,
+      -0.77199703,
+      -0.46171552,
+      0.0,
+      0.4941871,
+      0.7984924,
+      0.9223609,
+      0.96984303,
+      0.98882216,
+      0.9965097,
+      0.9993562,
+      0.9999451
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.5838494,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.414069,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Organs",
+    "role": "keys",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Organs-Low",
+      "Organs-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "PAK Soft Touch",
+    "source_pack": "TREASURE TROVE!",
+    "source_sha256": "5d575651dfa124bc5b3fb320894d3a3b1f0956ca45458813d466b49a5613f39c",
+    "acoustic_fingerprint": "afp1:cda4d47f671a66cd:e0d5d69b8e827e615f5e5d5d5d5d5d5d:00585b9f"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "name": "Eighties Drone (Basses)",
+  "category": "Basses",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 35.614197,
+  "master_gain": 2.0308077,
+  "amp_vel_sens": 0.012669001,
+  "accent_gain_boost": 0.17162901,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.5260318,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 474.21124,
+    "resonance": 0.4280194,
+    "svf_morph": 0.0,
+    "drive": 0.8,
+    "keytrack": 1.0348207,
+    "env_mod_octaves": -0.76830876,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.32815993,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 1.4683151,
+    "decay_ms": 29.21398,
+    "sustain": 0.92370605,
+    "release_ms": 22.851194,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 1.4683151,
+    "decay_ms": 239.2195,
+    "sustain": 0.0,
+    "release_ms": 22.851194,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 1.6500002,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 4.236496,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 140.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.0,
+    "pre_gain": 1.3498825,
+    "bias": 0.60374737,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 15017.419,
+    "per_voice": false,
+    "curve": [
+      -0.9991598,
+      -0.9902549,
+      -0.95014936,
+      -0.8610142,
+      -0.71262187,
+      -0.5204297,
+      -0.32070938,
+      -0.14360791,
+      0.0,
+      0.23266749,
+      0.48741317,
+      0.7087901,
+      0.8585718,
+      0.94139993,
+      0.9807597,
+      0.99638116,
+      0.9996906
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 5.85,
+    "mid_peak_db": 1.1625795,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": 0.019560367,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.34738076,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Basses",
+    "role": "bass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Basses-Low",
+      "Basses-Hi"
+    ],
+    "source_synth_id": "surge-xt",
+    "source_synth_name": "Surge XT",
+    "source_patch_name": "Eighties Drone",
+    "source_pack": "Basses",
+    "source_sha256": "4e2e9ad362b67dd70163e238966a25cb94c63d3a17824b4ce15d8c081b89062e",
+    "acoustic_fingerprint": "afp1:ddc5dc9f6d1b07c9:dbd2cfc2ada1816d5d51504f4e4e4e4e:829256b8"
+  }
+}

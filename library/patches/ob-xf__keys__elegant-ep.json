@@ -1,0 +1,129 @@
+{
+  "name": "Elegant EP",
+  "category": "Keys",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.42189646,
+  "amp_vel_sens": 0.9419753,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.22574615,
+    "osc1_pulse_width": 0.31788757,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.8044603,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 5.292945,
+    "sub_level": 0.0,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.85,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 273.5286,
+    "resonance": 0.19298397,
+    "svf_morph": 0.0,
+    "drive": 1.897161,
+    "keytrack": 1.0670983,
+    "env_mod_octaves": 0.89262056,
+    "vel_mod_octaves": 1.3784186,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 654.10236,
+    "decay_ms": 36.321014,
+    "sustain": 0.66962975,
+    "release_ms": 8.878715,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 905.369,
+    "sustain": 0.12,
+    "release_ms": 8.878715,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 0.75000006,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 5.3158317,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 320.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 10.0,
+    "bias": -0.3,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 4200.0,
+    "per_voice": false,
+    "curve": [
+      -0.6808816,
+      -0.8535218,
+      -0.9919407,
+      -0.6159242,
+      -0.5752508,
+      -0.5949819,
+      -0.5000666,
+      -0.2691227,
+      0.0019406412,
+      0.22816518,
+      0.4602721,
+      0.6202805,
+      0.6736292,
+      0.6977147,
+      1.0068595,
+      0.7271343,
+      0.7891448
+    ]
+  },
+  "fx": {
+    "low_shelf_db": -4.55165,
+    "mid_peak_db": -0.55824596,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": -0.40734676,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.71404976,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.070800334,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Keys",
+    "role": "keys",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Keys-Low",
+      "Keys-Hi"
+    ],
+    "source_synth_id": "ob-xf",
+    "source_synth_name": "OB-Xf",
+    "source_patch_name": "Elegant EP",
+    "source_sha256": "ea0b8d38472908e22811238f4036461a0fe2a365dec57b40c6c38c250f3ddf1e",
+    "acoustic_fingerprint": "afp1:0da6d42b770467c9:b0aac5998c9c9b817a67605b5a5a5a5a:00655be2"
+  }
+}

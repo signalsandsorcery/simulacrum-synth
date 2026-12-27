@@ -1,0 +1,130 @@
+{
+  "name": "TUC Pluckphazer",
+  "category": "Guitars",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 31.83466,
+  "master_gain": 1.2378343,
+  "amp_vel_sens": 0.058711976,
+  "accent_gain_boost": 0.25279665,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.5693294,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 517.04144,
+    "resonance": 0.41768277,
+    "svf_morph": 0.0,
+    "drive": 0.8411474,
+    "keytrack": 0.7577601,
+    "env_mod_octaves": 2.1344311,
+    "vel_mod_octaves": 0.22960085,
+    "accent_sweep_octaves": 0.50739217,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 1.9673765,
+    "decay_ms": 35.585464,
+    "sustain": 0.8946417,
+    "release_ms": 161.57169,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 1.9673765,
+    "decay_ms": 375.86398,
+    "sustain": 0.0,
+    "release_ms": 161.57169,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.03607466,
+    "pre_gain": 1.0,
+    "bias": 0.3301319,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 16744.324,
+    "per_voice": false,
+    "curve": [
+      -0.9991364,
+      -0.98998743,
+      -0.9488651,
+      -0.857928,
+      -0.70778495,
+      -0.5152219,
+      -0.31677434,
+      -0.14168759,
+      0.0,
+      0.18246183,
+      0.39736015,
+      0.6147492,
+      0.79240614,
+      0.9078415,
+      0.9686196,
+      0.9940074,
+      0.999486
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.13058893,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Guitars",
+    "role": "plucked",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Guitars-Low",
+      "Guitars-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "TUC Pluckphazer",
+    "source_pack": "2 LEAD",
+    "source_sha256": "43d7e5f47a8c98fdf9439f5357f2324a3fd2cc2a957a7f96c5c73767a70f6503",
+    "acoustic_fingerprint": "afp1:ddc5dc3b474b07c9:ffc7afc0b79e75735f5a514e4c4c4c4b:84585bfd"
+  }
+}

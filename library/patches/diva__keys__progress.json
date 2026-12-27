@@ -1,0 +1,130 @@
+{
+  "name": "Progress",
+  "category": "Keys",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.17076577,
+  "amp_vel_sens": 0.112806275,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.25558683,
+    "osc1_pulse_width": 0.44152263,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.5643831,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 2.4742372,
+    "sub_level": 0.1633327,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.38182098,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 767.4061,
+    "resonance": 0.038331695,
+    "svf_morph": 0.0,
+    "drive": 1.9931531,
+    "keytrack": 0.6755606,
+    "env_mod_octaves": 0.6022968,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 6.1762495,
+    "decay_ms": 99.364174,
+    "sustain": 0.58321166,
+    "release_ms": 1007.018,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 6.1762495,
+    "decay_ms": 143.6734,
+    "sustain": 0.4903467,
+    "release_ms": 1007.018,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 2.15,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 14.092539,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 10.0,
+    "bias": -0.3,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 15500.0,
+    "per_voice": false,
+    "curve": [
+      -1.0016116,
+      -0.8006835,
+      -0.92376006,
+      -0.8730999,
+      -0.952638,
+      -0.6559459,
+      -0.637191,
+      -0.5529358,
+      0.0018193512,
+      0.5011336,
+      0.66743934,
+      0.6902543,
+      0.90443844,
+      1.1462408,
+      0.8002534,
+      0.72265387,
+      0.95465285
+    ]
+  },
+  "fx": {
+    "low_shelf_db": -0.4073272,
+    "mid_peak_db": 1.0473107,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": 0.21435529,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.037729796,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.231346,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Keys",
+    "role": "keys",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Keys-Low",
+      "Keys-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "Progress",
+    "source_pack": "TREASURE TROVE!",
+    "source_sha256": "8b528cef3a4d4dcfb0ab3622a0ce0b2f94943845e5775a99f560d9903e656953",
+    "acoustic_fingerprint": "afp1:c5a4d43ff22a26cd:c4bebfaaa29ea08f81706556483e3a39:00585b7d"
+  }
+}

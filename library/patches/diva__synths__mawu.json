@@ -1,0 +1,130 @@
+{
+  "name": "Mawu",
+  "category": "Synths",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 53.48793,
+  "master_gain": 0.2754567,
+  "amp_vel_sens": 0.06127671,
+  "accent_gain_boost": 0.0025851456,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.124452874,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 13528.523,
+    "resonance": 0.062256873,
+    "svf_morph": 0.0,
+    "drive": 2.693557,
+    "keytrack": 0.93856096,
+    "env_mod_octaves": 0.77595925,
+    "vel_mod_octaves": 0.13087939,
+    "accent_sweep_octaves": 0.16242617,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 1.327983,
+    "decay_ms": 90.894325,
+    "sustain": 0.9153011,
+    "release_ms": 234.0851,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 1.327983,
+    "decay_ms": 450.55054,
+    "sustain": 0.0,
+    "release_ms": 234.0851,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 5.249997,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 17.704512,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 140.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.2772021,
+    "pre_gain": 3.9253986,
+    "bias": 0.20912474,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 15172.5,
+    "per_voice": false,
+    "curve": [
+      -0.99980605,
+      -0.99772733,
+      -0.9878109,
+      -0.9620486,
+      -0.90406835,
+      -0.7854846,
+      -0.5762628,
+      -0.28927124,
+      0.0,
+      0.33464694,
+      0.6380391,
+      0.8305931,
+      0.9277467,
+      0.9720852,
+      0.9911291,
+      0.9983528,
+      0.9998596
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.25714365,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.19389422,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Synths",
+    "role": "lead",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Synths-Low",
+      "Synths-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "Mawu",
+    "source_pack": "4 Polysynths & Voices",
+    "source_sha256": "df6849af2547637d2af61f572b23224840caf768cc88d4a9c9f488e3b2fbd752",
+    "acoustic_fingerprint": "afp1:1dc7d4ab65590528:bdacc09690998f83767269645e58524b:81ca56fe"
+  }
+}

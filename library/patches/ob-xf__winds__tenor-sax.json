@@ -1,0 +1,129 @@
+{
+  "name": "Tenor Sax",
+  "category": "Winds",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.1167557,
+  "amp_vel_sens": 0.7738008,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.2881596,
+    "osc1_pulse_width": 0.49557045,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.79885894,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 11.058015,
+    "sub_level": 0.0023931598,
+    "unison_voices": 1,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 1509.4701,
+    "resonance": 0.04597506,
+    "svf_morph": 0.0,
+    "drive": 1.1318998,
+    "keytrack": 0.8434036,
+    "env_mod_octaves": 0.08075261,
+    "vel_mod_octaves": 0.033488538,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 72.52935,
+    "decay_ms": 160.77795,
+    "sustain": 0.7862806,
+    "release_ms": 60.601032,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 675.08386,
+    "sustain": 0.71189994,
+    "release_ms": 60.601032,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.90753585,
+    "pre_gain": 15.600391,
+    "bias": 0.18692376,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.99994105,
+      -0.99930817,
+      -0.99625087,
+      -0.98800355,
+      -0.96770215,
+      -0.9172709,
+      -0.7879172,
+      -0.4808242,
+      0.0,
+      0.55401087,
+      0.84073645,
+      0.94155043,
+      0.97772515,
+      0.99180675,
+      0.9974496,
+      0.9995301,
+      0.99996
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.0,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Winds",
+    "role": "winds",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Winds-Low",
+      "Winds-Hi"
+    ],
+    "source_synth_id": "ob-xf",
+    "source_synth_name": "OB-Xf",
+    "source_patch_name": "Tenor Sax",
+    "source_sha256": "861fe48d4ab808ce511b7ad6518903d3448e40db18f5955fe5f648d88613921e",
+    "acoustic_fingerprint": "afp1:4da6d47f746047cd:b0aab3b7ae978b7f81726a63564c4744:0076a7b6"
+  }
+}

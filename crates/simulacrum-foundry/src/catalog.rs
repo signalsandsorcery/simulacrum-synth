@@ -860,11 +860,31 @@ pub fn discover_preset_files(
     let mut out = Vec::with_capacity(paths.len());
     for p in paths {
         let rel = p.strip_prefix(bank_dir).unwrap_or(&p);
+        // Skip template, tutorial, and duplicate MIDI Program cache subfolders
+        let skip_folder = rel.parent().is_some_and(|par| {
+            par.components().any(|comp| {
+                let seg = comp
+                    .as_os_str()
+                    .to_string_lossy()
+                    .trim()
+                    .to_ascii_lowercase();
+                let stripped = seg
+                    .trim_start_matches(|c: char| c.is_ascii_digit() || c == '.' || c == ' ');
+                matches!(
+                    stripped,
+                    "template" | "templates" | "tutorial" | "tutorials" | "midi programs"
+                )
+            })
+        });
+        if skip_folder {
+            continue;
+        }
+
         let folder_hint = rel
             .parent()
             .map(|par| par.to_string_lossy().into_owned())
             .unwrap_or_default();
-        let pack_label = rel
+        let mut pack_label = rel
             .parent()
             .and_then(|par| par.file_name())
             .map(|os| os.to_string_lossy().into_owned())
@@ -874,7 +894,25 @@ pub fn discover_preset_files(
             .file_stem()
             .map(|s| s.to_string_lossy().into_owned())
             .unwrap_or_else(|| "Patch".to_string());
+        let stem_lower = stem.trim().to_ascii_lowercase();
+        if stem_lower.starts_with("init ")
+            || stem_lower == "init"
+            || stem_lower.starts_with("template ")
+        {
+            continue;
+        }
+        // If curated Surge XT export ends in `-sas-low` or `-sas-hi`, prefer `"Low"` / `"Hi"` as collision disambiguator
+        if stem_lower.ends_with("-sas-low") || stem_lower.ends_with("_sas_low") {
+            pack_label = Some("Low".to_string());
+        } else if stem_lower.ends_with("-sas-hi") || stem_lower.ends_with("_sas_hi") {
+            pack_label = Some("Hi".to_string());
+        }
+
         let (display_name, embedded_category) = extract_embedded_preset_hints(&p, &stem);
+        let cat_lower = embedded_category.trim().to_ascii_lowercase();
+        if cat_lower == "template" || cat_lower == "other:templates" {
+            continue;
+        }
 
         out.push(DiscoveredPresetMeta {
             path: p,
@@ -929,7 +967,7 @@ fn collect_files_recursive(
     Ok(())
 }
 
-/// Extracts optional embedded name/category hints from JSON presets, Surge/VST `.fxp` XML metadata, or filename stems.
+/// Extracts optional embedded name/category hints from JSON, `.vital`, `.nksf`, `.fxp`, `.h2p`, or filename stems.
 fn extract_embedded_preset_hints(path: &Path, fallback_stem: &str) -> (String, String) {
     let clean_stem = prettify_stem(fallback_stem);
     let Ok(bytes) = std::fs::read(path) else {
@@ -940,17 +978,19 @@ fn extract_embedded_preset_hints(path: &Path, fallback_stem: &str) -> (String, S
         .map(|e| e.to_string_lossy().to_ascii_lowercase())
         .unwrap_or_default();
 
-    if ext == "json" {
+    if ext == "json" || ext == "vital" {
         if let Ok(val) = serde_json::from_slice::<serde_json::Value>(&bytes) {
             let name = val
-                .get("name")
+                .get("preset_name")
+                .or_else(|| val.get("name"))
                 .and_then(|v| v.as_str())
                 .map(str::trim)
                 .filter(|s| !s.is_empty())
                 .map(ToOwned::to_owned)
                 .unwrap_or_else(|| clean_stem.clone());
             let cat = val
-                .get("category")
+                .get("preset_style")
+                .or_else(|| val.get("category"))
                 .or_else(|| val.get("role"))
                 .and_then(|v| v.as_str())
                 .unwrap_or("")
@@ -959,11 +999,56 @@ fn extract_embedded_preset_hints(path: &Path, fallback_stem: &str) -> (String, S
         }
     }
 
+    // Native Instruments `.nksf` RIFF `NISI` chunk contains readable category keywords
+    if ext == "nksf" && bytes.len() > 32 && &bytes[0..4] == b"RIFF" {
+        let head_ascii = String::from_utf8_lossy(&bytes[..bytes.len().min(2048)]).to_ascii_lowercase();
+        let ni_cat = [
+            ("808", "808s"),
+            ("synth bass", "Basses"),
+            ("bass", "Basses"),
+            ("brass", "Brass"),
+            ("bowed strings", "Strings"),
+            ("plucked strings", "Plucks"),
+            ("mallet", "Mallets"),
+            ("organ", "Organs"),
+            ("piano", "Keys"),
+            ("synth pad", "Pads"),
+            ("pad", "Pads"),
+            ("vocal", "Vocals"),
+            ("flute", "Winds"),
+            ("reed", "Winds"),
+            ("sound effects", "FX"),
+            ("drums", "Percussion"),
+            ("percussion", "Percussion"),
+            ("synth lead", "Synths"),
+            ("lead", "Synths"),
+        ]
+        .iter()
+        .find(|(needle, _)| head_ascii.contains(needle))
+        .map(|(_, c)| (*c).to_string())
+        .unwrap_or_default();
+        return (clean_stem, ni_cat);
+    }
+
     // Check `.fxp` chunk for embedded XML `category="..."` (used by Surge XT / u-he / OB-Xf XML chunks)
     if ext == "fxp" && bytes.len() > 64 {
-        let ascii = String::from_utf8_lossy(&bytes);
+        let ascii = String::from_utf8_lossy(&bytes[..bytes.len().min(4096)]);
         let embedded_cat = extract_xml_attr(&ascii, "category=\"").unwrap_or_default();
         return (clean_stem, embedded_cat);
+    }
+
+    // u-he Diva / Repro / Hive `.h2p` `/*@Meta ... Categories:\n'Bass:Analogue' */` header
+    if ext == "h2p" && !bytes.is_empty() {
+        let ascii = String::from_utf8_lossy(&bytes[..bytes.len().min(2048)]);
+        if let Some(pos) = ascii.find("Categories:") {
+            let after = &ascii[pos + "Categories:".len()..];
+            if let Some(q1) = after.find('\'') {
+                let rest = &after[q1 + 1..];
+                if let Some(q2) = rest.find('\'') {
+                    return (clean_stem, rest[..q2].trim().to_string());
+                }
+            }
+        }
     }
 
     (clean_stem, String::new())
@@ -982,7 +1067,19 @@ fn extract_xml_attr(haystack: &str, needle: &str) -> Option<String> {
 }
 
 fn prettify_stem(stem: &str) -> String {
-    let replaced = stem.replace('_', " ");
+    let mut s = stem.trim().to_string();
+    // Strip internal `-sas-low` / `-sas-hi` export suffixes from curated Surge XT filenames
+    for suf in [
+        "-sas-low", "-sas-hi", "_sas_low", "_sas_hi", "-sas", "_sas",
+    ] {
+        if s.to_ascii_lowercase().ends_with(suf) {
+            let cut = s.len() - suf.len();
+            s.truncate(cut);
+            break;
+        }
+    }
+    // Strip trailing artist bracket tags like `[ASL]` only if desired? Keep artist tag or trim whitespace cleanly:
+    let replaced = s.replace('_', " ");
     let trimmed = replaced.trim();
     if trimmed.is_empty() {
         "Untitled Patch".to_string()
@@ -1050,9 +1147,14 @@ pub struct CrawlOptions {
     pub sample_rate: f32,
     pub generations: usize,
     pub limit: Option<usize>,
+    pub shard_index: usize,
+    pub shard_count: usize,
     pub force_recompile: bool,
     pub keep_rejected: bool,
     pub qa_gate: QaGateConfig,
+    /// Optional directory to save up to `showcase_max` paired `[Original -> 0.5s pause -> Simulacrum]` A/B WAV files.
+    pub showcase_ab_dir: Option<PathBuf>,
+    pub showcase_max: usize,
 }
 
 /// Unattended batch patch crawler:
@@ -1072,6 +1174,19 @@ where
     F: FnMut(&DiscoveredPresetMeta, &[u8]) -> Result<Box<dyn TargetOracle>, String>,
 {
     let mut discovered = discover_preset_files(bank_dir, allowed_exts)?;
+    if opts.shard_count > 1 {
+        discovered = discovered
+            .into_iter()
+            .enumerate()
+            .filter_map(|(i, item)| {
+                if i % opts.shard_count == opts.shard_index {
+                    Some(item)
+                } else {
+                    None
+                }
+            })
+            .collect();
+    }
     if let Some(max_n) = opts.limit {
         discovered.truncate(max_n);
     }
@@ -1276,12 +1391,19 @@ where
         );
         let mut retried = false;
 
-        if !qa.passed {
+        // Only trigger a focused retry when Try 1 is a genuine borderline near-miss
+        // (avoids burning compute on non-tonal SFX/noise/drum-kit/formant-growl presets).
+        let is_borderline = qa.rms >= opts.qa_gate.min_rms
+            && qa.peak <= opts.qa_gate.max_peak
+            && qa.erb_envelope_db <= opts.qa_gate.max_erb_db + 1.0
+            && qa.timbre_cosine_sim >= opts.qa_gate.min_cosine_sim - 0.035;
+
+        if !qa.passed && is_borderline {
             retried = true;
             let retry_cfg = CompilerConfig {
-                generations: (opts.generations * 2).max(28),
-                population: 20,
-                polish_steps: 3,
+                generations: (opts.generations + 6).max(16),
+                population: 16,
+                polish_steps: 2,
             };
             let (retry_patch, retry_rep) = compile_patch_from_probes(
                 &unique_name,
@@ -1319,14 +1441,28 @@ where
         }
 
         if qa.passed || opts.keep_rejected {
+            if qa.passed && report.compiled_accepted < opts.showcase_max {
+                if let Some(ref ab_dir) = opts.showcase_ab_dir {
+                    let _ = write_ab_showcase_pair(
+                        ab_dir,
+                        &preset_id,
+                        opts.sample_rate,
+                        &target_seq_buf,
+                        &compiled_patch,
+                        &seq,
+                    );
+                }
+            }
             ledger.insert_compiled_patch(
                 out_library,
                 preset_id.clone(),
                 compiled_patch,
                 qa.clone(),
             )?;
-            ledger.write_manifests(out_library)?;
             report.compiled_accepted += 1;
+            if report.compiled_accepted % 25 == 0 {
+                ledger.write_manifests(out_library)?;
+            }
             if retried && qa.passed {
                 report.retried_and_accepted += 1;
             }
@@ -1416,6 +1552,147 @@ fn verify_compiled_on_sequence(
             failure_reason: Some(e),
         },
     }
+}
+
+fn write_ab_showcase_pair(
+    ab_dir: &Path,
+    preset_id: &str,
+    sr: f32,
+    target_buf: &crate::oracle::StereoBuffer,
+    compiled_patch: &PatchSpec,
+    seq: &MusicalSequence,
+) -> Result<(), String> {
+    std::fs::create_dir_all(ab_dir).map_err(|e| e.to_string())?;
+    let clone_buf =
+        SimulacrumNativeOracle::new(compiled_patch.clone()).render(sr, seq.total_frames, &seq.events)?;
+    let gap = (0.5 * sr) as usize;
+    let mut left = Vec::with_capacity(target_buf.len() + gap + clone_buf.len());
+    let mut right = Vec::with_capacity(target_buf.len() + gap + clone_buf.len());
+    left.extend_from_slice(&target_buf.left);
+    left.resize(left.len() + gap, 0.0);
+    left.extend_from_slice(&clone_buf.left);
+
+    right.extend_from_slice(&target_buf.right);
+    right.resize(right.len() + gap, 0.0);
+    right.extend_from_slice(&clone_buf.right);
+
+    let paired = crate::oracle::StereoBuffer {
+        sample_rate: sr,
+        left,
+        right,
+    };
+    let stem = preset_id.replace('/', "__");
+    paired.write_wav(&ab_dir.join(format!("{stem}_ORIGINAL_then_SIMULACRUM.wav")))
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct MergeLibrariesReport {
+    pub inputs_scanned: usize,
+    pub entries_examined: usize,
+    pub imported_into_unified: usize,
+    pub skipped_exact_source_sha: usize,
+    pub skipped_acoustic_duplicate: usize,
+    pub disambiguated_same_name: usize,
+    pub total_unified_presets: usize,
+}
+
+/// Deterministically merges multiple staged per-synth/per-shard libraries into a unified `out_library`,
+/// enforcing Tier-1 (`source_sha256`) + Tier-2 (`afp1`) deduplication and same-name disambiguation.
+pub fn merge_staged_libraries(
+    input_dirs: &[PathBuf],
+    out_library: &Path,
+    clean_out: bool,
+) -> Result<MergeLibrariesReport, String> {
+    if clean_out && out_library.exists() {
+        std::fs::remove_dir_all(out_library)
+            .map_err(|e| format!("Failed cleaning {}: {e}", out_library.display()))?;
+    }
+    let mut ledger = FoundryCatalogLedger::load_or_create(out_library)?;
+    let mut rep = MergeLibrariesReport {
+        inputs_scanned: 0,
+        entries_examined: 0,
+        imported_into_unified: 0,
+        skipped_exact_source_sha: 0,
+        skipped_acoustic_duplicate: 0,
+        disambiguated_same_name: 0,
+        total_unified_presets: ledger.entries.len(),
+    };
+
+    for dir in input_dirs {
+        let manifest_path = dir.join("preset-manifest.json");
+        if !manifest_path.exists() {
+            continue;
+        }
+        rep.inputs_scanned += 1;
+        let txt = std::fs::read_to_string(&manifest_path)
+            .map_err(|e| format!("Failed reading {}: {e}", manifest_path.display()))?;
+        let manifest: WebPresetManifest = serde_json::from_str(&txt)
+            .map_err(|e| format!("Invalid manifest {}: {e}", manifest_path.display()))?;
+
+        for entry in manifest.presets {
+            rep.entries_examined += 1;
+            if ledger.find_exact_source_duplicate(&entry.source_sha256).is_some() {
+                rep.skipped_exact_source_sha += 1;
+                continue;
+            }
+            if ledger
+                .find_acoustic_duplicate(&entry.source_synth_id, &entry.acoustic_fingerprint)
+                .is_some()
+            {
+                rep.skipped_acoustic_duplicate += 1;
+                continue;
+            }
+
+            let patch_file = dir.join(&entry.patch_path);
+            let patch_txt = std::fs::read_to_string(&patch_file)
+                .map_err(|e| format!("Missing staged patch {}: {e}", patch_file.display()))?;
+            let mut patch: PatchSpec = serde_json::from_str(&patch_txt)
+                .map_err(|e| format!("Corrupt staged patch {}: {e}", patch_file.display()))?;
+
+            let Some(mut prov) = patch.provenance.clone() else {
+                continue;
+            };
+            if prov
+                .source_pack
+                .as_deref()
+                .is_some_and(|p| p.eq_ignore_ascii_case("1 BASS") || p.eq_ignore_ascii_case("1 Basses"))
+                && matches!(
+                    prov.sands_category,
+                    SandsPresetCategory::Plucks | SandsPresetCategory::Rhythms
+                )
+            {
+                prov.sands_category = SandsPresetCategory::Basses;
+                prov.role = SandsPresetCategory::Basses.instrument_role().to_string();
+                prov.desktop_categories =
+                    SandsPresetCategory::Basses.desktop_categories(&prov.registers);
+                patch.category = SandsPresetCategory::Basses.as_str().to_string();
+                patch.provenance = Some(prov.clone());
+            }
+            let base_name = if !prov.source_patch_name.trim().is_empty() {
+                prov.source_patch_name.clone()
+            } else {
+                patch.name.clone()
+            };
+
+            let (unique_name, preset_id) = ledger.allocate_unique_name_and_id(
+                &prov.source_synth_id,
+                prov.sands_category,
+                &base_name,
+                prov.source_pack.as_deref(),
+            );
+            if unique_name != base_name {
+                rep.disambiguated_same_name += 1;
+            }
+            patch.name = unique_name;
+
+            ledger.insert_compiled_patch(out_library, preset_id, patch, entry.qa_metrics)?;
+            rep.imported_into_unified += 1;
+        }
+    }
+
+    ledger.write_manifests(out_library)?;
+    rep.total_unified_presets = ledger.entries.len();
+    Ok(rep)
 }
 
 #[cfg(test)]
@@ -1595,6 +1872,8 @@ mod tests {
             sample_rate: 48_000.0,
             generations: 1, // Fast debug-mode unit-test fit
             limit: None,
+            shard_index: 0,
+            shard_count: 1,
             force_recompile: false,
             keep_rejected: false,
             qa_gate: QaGateConfig {
@@ -1602,6 +1881,8 @@ mod tests {
                 min_cosine_sim: 0.80,
                 ..Default::default()
             },
+            showcase_ab_dir: None,
+            showcase_max: 0,
         };
         let exts = vec!["json".to_string()];
 

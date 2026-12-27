@@ -1,0 +1,131 @@
+{
+  "name": "PL Beepy ting [GI]",
+  "category": "Plucks",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.5081518,
+  "amp_vel_sens": 0.5346374,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.44987407,
+    "osc1_pulse_width": 0.3668822,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.5397036,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 3.2919383,
+    "sub_level": 0.031889,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.85,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.14,
+    "attack_burst_ms": 14.0,
+    "bandpass_hz": 2800.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 3069.5164,
+    "resonance": 0.3263256,
+    "svf_morph": 0.0,
+    "drive": 1.1598843,
+    "keytrack": 0.38392267,
+    "env_mod_octaves": -0.70259297,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.6937477
+  },
+  "amp_env": {
+    "attack_ms": 16.313534,
+    "decay_ms": 112.154495,
+    "sustain": 0.017068427,
+    "release_ms": 338.52878,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 16.313534,
+    "decay_ms": 73.66181,
+    "sustain": 0.19335653,
+    "release_ms": 338.52878,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 2.0,
+    "shape": 0.5,
+    "pitch_vibrato_cents": 57.272144,
+    "amp_tremolo": 0.85,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": true,
+    "sync_division": "1/4"
+  },
+  "waveshaper": {
+    "mix": 0.8808324,
+    "pre_gain": 15.30908,
+    "bias": 0.06401459,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9999496,
+      -0.9994071,
+      -0.99678487,
+      -0.989694,
+      -0.9721332,
+      -0.92786247,
+      -0.81020737,
+      -0.5096802,
+      0.0,
+      0.5342556,
+      0.82765514,
+      0.9357974,
+      0.9753931,
+      0.9909284,
+      0.99717355,
+      0.99947906,
+      0.99995565
+    ]
+  },
+  "fx": {
+    "low_shelf_db": -0.13456535,
+    "mid_peak_db": -0.2017195,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": 0.7981694,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.72425354,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.03846238,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Plucks",
+    "role": "plucked",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Plucks-Low",
+      "Plucks-Hi"
+    ],
+    "source_synth_id": "serum",
+    "source_synth_name": "Serum",
+    "source_patch_name": "PL Beepy ting [GI]",
+    "source_pack": "Plucked",
+    "source_sha256": "880973a9f47f7c84819a05d639cffb4c5555773a0e8d2d48fa59ce9bd9cb7044",
+    "acoustic_fingerprint": "afp1:e5a4fa77f2a6e2dd:8ca39a9c95ab8b967f7a726b605b5554:001a9931"
+  }
+}

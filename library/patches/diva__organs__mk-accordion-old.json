@@ -1,0 +1,130 @@
+{
+  "name": "MK Accordion Old",
+  "category": "Organs",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.07053026,
+  "amp_vel_sens": 0.98641,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.76206744,
+    "osc1_pulse_width": 0.20341957,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.80171114,
+    "osc2_shape": 0.624,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 1.5067661,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.093061425,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 1157.2032,
+    "resonance": 0.3147754,
+    "svf_morph": 0.0,
+    "drive": 2.2923508,
+    "keytrack": 1.0790393,
+    "env_mod_octaves": -1.5,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 73.5737,
+    "decay_ms": 20.0,
+    "sustain": 1.0,
+    "release_ms": 8.0,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 131.27715,
+    "sustain": 0.9541818,
+    "release_ms": 8.0,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 2.15,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 4.9456615,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 140.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 10.0,
+    "bias": 0.0,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 4200.0,
+    "per_voice": false,
+    "curve": [
+      -1.0419058,
+      -1.0414884,
+      -1.039451,
+      -1.033744,
+      -1.0188906,
+      -0.97958905,
+      -0.87019205,
+      -0.56233776,
+      0.04194526,
+      0.6503989,
+      0.9619737,
+      1.0586491,
+      1.063851,
+      1.0342232,
+      1.0007881,
+      0.97736365,
+      0.96504694
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.06500749,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.16680467,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Organs",
+    "role": "keys",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Organs-Low",
+      "Organs-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "MK Accordion Old",
+    "source_pack": "3 POLY SYNTH",
+    "source_sha256": "9eeabe27fd1932032e731d36b4e6074aee146a360bfe47b1da546730e1014632",
+    "acoustic_fingerprint": "afp1:8d86d43f660447c9:c4acb7b2a7909080716d5f5855535251:00765bf3"
+  }
+}

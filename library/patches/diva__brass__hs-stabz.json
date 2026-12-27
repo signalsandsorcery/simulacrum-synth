@@ -1,0 +1,130 @@
+{
+  "name": "HS Stabz",
+  "category": "Brass",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.21471135,
+  "amp_vel_sens": 0.8245883,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.32979974,
+    "osc1_pulse_width": 0.76828057,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.90450835,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 4.108047,
+    "sub_level": 0.0,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.49992532,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 3249.6062,
+    "resonance": 0.24489866,
+    "svf_morph": 0.0,
+    "drive": 1.1861823,
+    "keytrack": 0.8884868,
+    "env_mod_octaves": 1.117625,
+    "vel_mod_octaves": 0.03541379,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 97.93131,
+    "decay_ms": 161.92996,
+    "sustain": 0.6279687,
+    "release_ms": 176.0443,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 38.65599,
+    "sustain": 0.5573839,
+    "release_ms": 176.0443,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 1.3500001,
+    "shape": 0.5,
+    "pitch_vibrato_cents": 10.867363,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.3170516,
+    "pre_gain": 9.158745,
+    "bias": 0.06899888,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.99990714,
+      -0.99890965,
+      -0.99410665,
+      -0.98127466,
+      -0.95043206,
+      -0.877972,
+      -0.713697,
+      -0.40018323,
+      0.0,
+      0.42406753,
+      0.73767483,
+      0.89138615,
+      0.95647776,
+      0.983656,
+      0.9948689,
+      0.9990516,
+      0.99991924
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.21844798,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.1978595,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Brass",
+    "role": "brass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Brass-Low",
+      "Brass-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "HS Stabz",
+    "source_pack": "3 POLY SYNTH",
+    "source_sha256": "9919fa8adac747375495ac5a40d4502b9febaafacf3885a5ddb821fced86049f",
+    "acoustic_fingerprint": "afp1:0da6d47f760827cd:b3b0b3a79c918d81767069605d585452:0098818e"
+  }
+}

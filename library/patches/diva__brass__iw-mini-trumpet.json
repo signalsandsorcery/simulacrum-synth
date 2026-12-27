@@ -1,0 +1,130 @@
+{
+  "name": "IW Mini Trumpet",
+  "category": "Brass",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 53.250973,
+  "master_gain": 0.60540307,
+  "amp_vel_sens": 0.016430477,
+  "accent_gain_boost": 0.21752122,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.09208679,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 1557.6144,
+    "resonance": 0.32349205,
+    "svf_morph": 0.0,
+    "drive": 2.3415875,
+    "keytrack": 0.3784329,
+    "env_mod_octaves": -0.5958852,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.24657083,
+    "lfo_mod_octaves": 0.33606878
+  },
+  "amp_env": {
+    "attack_ms": 13.439064,
+    "decay_ms": 371.30676,
+    "sustain": 0.70517236,
+    "release_ms": 121.9562,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 13.439064,
+    "decay_ms": 123.60436,
+    "sustain": 0.0,
+    "release_ms": 121.9562,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 1.3500001,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.8172577,
+    "pre_gain": 3.66543,
+    "bias": 0.108551204,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 16575.65,
+    "per_voice": false,
+    "curve": [
+      -0.99981725,
+      -0.99785787,
+      -0.9885012,
+      -0.96411914,
+      -0.9088641,
+      -0.79429865,
+      -0.5876828,
+      -0.29722443,
+      0.0,
+      0.3202806,
+      0.61935586,
+      0.81760174,
+      0.9211442,
+      0.96933323,
+      0.9902262,
+      0.9981832,
+      0.999845
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.018625597,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Brass",
+    "role": "brass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Brass-Low",
+      "Brass-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "IW Mini Trumpet",
+    "source_pack": "Ingo Weidner",
+    "source_sha256": "2983438a9a0bf1f015e26f64d4a5fab76713ade679689c79a614a5ed6d145e75",
+    "acoustic_fingerprint": "afp1:fd84dcbfc04b018e:c8cbd5bfb6a29c857569584c40393432:8198b3bc"
+  }
+}

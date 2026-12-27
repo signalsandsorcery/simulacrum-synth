@@ -1,0 +1,130 @@
+{
+  "name": "KV The Nagginator",
+  "category": "FX",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.46719903,
+  "amp_vel_sens": 0.053890772,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.36816022,
+    "osc1_pulse_width": 0.20910639,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.9952803,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 3.4565635,
+    "sub_level": 0.124298565,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.29823926,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 397.91684,
+    "resonance": 0.1518685,
+    "svf_morph": 0.0,
+    "drive": 2.1512625,
+    "keytrack": 0.7017293,
+    "env_mod_octaves": 0.6093898,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 789.1186,
+    "decay_ms": 52.649178,
+    "sustain": 0.8539765,
+    "release_ms": 264.11038,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 829.61835,
+    "sustain": 1.0,
+    "release_ms": 264.11038,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.16822687,
+    "pre_gain": 7.535202,
+    "bias": 0.03494607,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9998923,
+      -0.99873614,
+      -0.9931764,
+      -0.9783848,
+      -0.9431892,
+      -0.86235625,
+      -0.6873152,
+      -0.37580782,
+      0.0,
+      0.3872672,
+      0.69996625,
+      0.8699599,
+      0.94674385,
+      0.9798082,
+      0.9936353,
+      0.9988218,
+      0.99989957
+    ]
+  },
+  "fx": {
+    "low_shelf_db": -1.2811787,
+    "mid_peak_db": -1.3217318,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": 0.035442732,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.17048395,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.10541163,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "FX",
+    "role": "fx",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "FX-Low",
+      "FX-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "KV The Nagginator",
+    "source_pack": "TREASURE TROVE!",
+    "source_sha256": "791ac310c87e77891f44913db6ea52c7ab3423f6103ad952b3ed58c46ccb047d",
+    "acoustic_fingerprint": "afp1:1cc7d46f774827ed:d2c1b9be908e6f696561605f5f5f5f5e:00e056ff"
+  }
+}

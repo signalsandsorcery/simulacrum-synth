@@ -1,0 +1,130 @@
+{
+  "name": "HS Fourth Bridge",
+  "category": "Pads",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.15260209,
+  "amp_vel_sens": 0.10602097,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.25097054,
+    "osc1_pulse_width": 0.7037717,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.9438084,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 13.808776,
+    "sub_level": 0.105957925,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.26522118,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 3254.8396,
+    "resonance": 0.24364701,
+    "svf_morph": 0.0,
+    "drive": 0.9382058,
+    "keytrack": 1.0291786,
+    "env_mod_octaves": -0.065948844,
+    "vel_mod_octaves": 0.15492393,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 10.16682,
+    "decay_ms": 327.3535,
+    "sustain": 0.49694234,
+    "release_ms": 579.27716,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 10.16682,
+    "decay_ms": 149.1423,
+    "sustain": 0.49566776,
+    "release_ms": 579.27716,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 5.249997,
+    "shape": 0.5,
+    "pitch_vibrato_cents": 5.235318,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 10.0,
+    "bias": 0.0,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 15500.0,
+    "per_voice": false,
+    "curve": [
+      -1.1761941,
+      -0.9822557,
+      -0.97903025,
+      -1.1108857,
+      -0.89182776,
+      -0.59777045,
+      -0.57164216,
+      -0.46442103,
+      0.002621578,
+      0.4720102,
+      0.58132404,
+      0.6002964,
+      0.8751727,
+      1.0692102,
+      0.9153371,
+      0.90424025,
+      1.0910158
+    ]
+  },
+  "fx": {
+    "low_shelf_db": -0.45009178,
+    "mid_peak_db": -0.55301136,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": 1.7772862,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.0,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.26049367,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Pads",
+    "role": "pads",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Pads-Low",
+      "Pads-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "HS Fourth Bridge",
+    "source_pack": "4 DREAM SYNTH",
+    "source_sha256": "2faa669cf22116a6d2cbd830dd491e447f9dbb1d612626363b197c9468f44baf",
+    "acoustic_fingerprint": "afp1:e5a6d077742447cd:979cafaca89b93867d796d665f594f46:00588a7e"
+  }
+}

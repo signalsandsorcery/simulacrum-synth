@@ -1,0 +1,130 @@
+{
+  "name": "YouTan",
+  "category": "Brass",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.28954533,
+  "amp_vel_sens": 0.07837915,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.52965575,
+    "osc1_pulse_width": 0.2989429,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.6433432,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 2.2200353,
+    "sub_level": 0.11256027,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.27275828,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 1467.8812,
+    "resonance": 0.05983785,
+    "svf_morph": 0.0,
+    "drive": 0.90205896,
+    "keytrack": 1.0142616,
+    "env_mod_octaves": -0.699636,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 117.137085,
+    "decay_ms": 240.13196,
+    "sustain": 0.166356,
+    "release_ms": 968.8351,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 386.47498,
+    "sustain": 0.24385664,
+    "release_ms": 968.8351,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 7.249995,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 8.162572,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.65,
+    "pre_gain": 3.0,
+    "bias": 0.0,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 4200.0,
+    "per_voice": false,
+    "curve": [
+      -0.96481675,
+      -0.97467166,
+      -0.98647255,
+      -0.99062854,
+      -0.9590278,
+      -0.8477361,
+      -0.6284712,
+      -0.33391163,
+      -0.04194526,
+      0.24585041,
+      0.5366895,
+      0.7686761,
+      0.91406757,
+      0.9901494,
+      1.0251355,
+      1.0387963,
+      1.0416756
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.01858643,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.32306114,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Brass",
+    "role": "brass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Brass-Low",
+      "Brass-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "YouTan",
+    "source_pack": "4 Polysynths & Voices",
+    "source_sha256": "e103669b6ebebdb7aa8b694138781a76c503192daa6f8cb62ffba5b45a8726dc",
+    "acoustic_fingerprint": "afp1:caa4f0ff74382acd:b4bfacaba49c968273675b5655555555:00b0943e"
+  }
+}

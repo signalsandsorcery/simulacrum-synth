@@ -1,0 +1,130 @@
+{
+  "name": "TUC Electric Lithophone",
+  "category": "Bells",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.46435526,
+  "amp_vel_sens": 0.33029038,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.40920466,
+    "osc1_pulse_width": 0.28220358,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.52339715,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 1.7809426,
+    "sub_level": 0.036000002,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.4533662,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 914.2531,
+    "resonance": 0.25477538,
+    "svf_morph": 0.0,
+    "drive": 1.2190661,
+    "keytrack": 0.6878263,
+    "env_mod_octaves": -0.73972607,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 77.76083,
+    "decay_ms": 70.0202,
+    "sustain": 0.4043166,
+    "release_ms": 490.76477,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 809.6425,
+    "sustain": 0.63021296,
+    "release_ms": 490.76477,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 1.7500002,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 4.9514394,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 10.0,
+    "bias": 0.0,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 4200.0,
+    "per_voice": false,
+    "curve": [
+      -0.94568473,
+      -0.73417896,
+      -1.0807749,
+      -0.7145854,
+      -0.67715144,
+      -0.6364123,
+      -0.4863171,
+      -0.24615194,
+      0.0,
+      0.24615194,
+      0.4863171,
+      0.6364123,
+      0.67715144,
+      0.7145854,
+      1.0807749,
+      0.73417896,
+      0.94568473
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.28794405,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.35438702,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Bells",
+    "role": "bells",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Bells-Low",
+      "Bells-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "TUC Electric Lithophone",
+    "source_pack": "5 PERCUSSIVE",
+    "source_sha256": "101e2e2ee655459ded48d97e7a796a74b0065c03ca60b9f1910d7eb2e68682d8",
+    "acoustic_fingerprint": "afp1:cda4d4ff660a27cd:d9e0c9beb68890685d58524e4e4d4d4d:006599a1"
+  }
+}

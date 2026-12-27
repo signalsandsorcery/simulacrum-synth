@@ -1,0 +1,130 @@
+{
+  "name": "PAK Cycle Parc",
+  "category": "Brass",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 19.540586,
+  "master_gain": 0.3821874,
+  "amp_vel_sens": 0.07729831,
+  "accent_gain_boost": 0.12418939,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.12890814,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 3967.0117,
+    "resonance": 0.21548389,
+    "svf_morph": 0.0,
+    "drive": 2.0894895,
+    "keytrack": 0.682195,
+    "env_mod_octaves": 1.2584789,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.1998413,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 296.9647,
+    "decay_ms": 43.75161,
+    "sustain": 0.9286883,
+    "release_ms": 764.6177,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 28.676258,
+    "sustain": 0.0,
+    "release_ms": 764.6177,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 1.7500002,
+    "shape": 0.5,
+    "pitch_vibrato_cents": 3.4952095,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.56315947,
+    "pre_gain": 7.9102798,
+    "bias": 0.2729376,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 15218.452,
+    "per_voice": false,
+    "curve": [
+      -0.99986696,
+      -0.99843967,
+      -0.99159205,
+      -0.9735025,
+      -0.9311806,
+      -0.837485,
+      -0.6482777,
+      -0.34278807,
+      0.0,
+      0.41142252,
+      0.7252038,
+      0.8844992,
+      0.9533939,
+      0.98244476,
+      0.9944816,
+      0.9989795,
+      0.9999131
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.34306523,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.45,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Brass",
+    "role": "brass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Brass-Low",
+      "Brass-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "PAK Cycle Parc",
+    "source_pack": "TREASURE TROVE!",
+    "source_sha256": "22ca5e7596e349c692e6c2a9c60d2940fdb7cfdf7ab214057b7aca2f663871d0",
+    "acoustic_fingerprint": "afp1:9dc7d4bf44590568:c2adbeb9ae979785766e635a5149423c:81d464f0"
+  }
+}

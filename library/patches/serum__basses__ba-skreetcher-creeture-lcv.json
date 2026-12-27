@@ -1,0 +1,130 @@
+{
+  "name": "BA Skreetcher Creeture [LCV]",
+  "category": "Basses",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 44.203854,
+  "master_gain": 1.1079842,
+  "amp_vel_sens": 0.15019494,
+  "accent_gain_boost": 0.04351835,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.930276,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 14442.134,
+    "resonance": 0.3488463,
+    "svf_morph": 0.0,
+    "drive": 2.383136,
+    "keytrack": 0.8526748,
+    "env_mod_octaves": -0.7048605,
+    "vel_mod_octaves": 0.024174182,
+    "accent_sweep_octaves": 0.052103437,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 0.68667436,
+    "decay_ms": 52.078747,
+    "sustain": 0.5234911,
+    "release_ms": 17.184553,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 0.68667436,
+    "decay_ms": 54.78998,
+    "sustain": 0.0,
+    "release_ms": 17.184553,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.12421563,
+    "pre_gain": 3.9501767,
+    "bias": 0.41250503,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 12957.481,
+    "per_voice": false,
+    "curve": [
+      -0.9997543,
+      -0.99712336,
+      -0.98463225,
+      -0.95262885,
+      -0.8828054,
+      -0.74817365,
+      -0.5308829,
+      -0.25929645,
+      0.0,
+      0.34958205,
+      0.6566328,
+      0.8429929,
+      0.93389136,
+      0.9746146,
+      0.9919543,
+      0.9985076,
+      0.99987274
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.47000152,
+    "mid_peak_db": 1.5415243,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": 3.1334822,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.6159805,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Basses",
+    "role": "bass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Basses-Low",
+      "Basses-Hi"
+    ],
+    "source_synth_id": "serum",
+    "source_synth_name": "Serum",
+    "source_patch_name": "BA Skreetcher Creeture [LCV]",
+    "source_pack": "Bass (Hard)",
+    "source_sha256": "aea1dbcd2f9a2a61372d082aeabda200399b0a1c4404b0a961cadd4edd155cff",
+    "acoustic_fingerprint": "afp1:eda7cd1bc3cb07c9:c99eb6968b636b7b9281847b6c5e524b:811a5696"
+  }
+}

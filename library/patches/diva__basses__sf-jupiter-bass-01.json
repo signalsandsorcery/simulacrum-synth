@@ -1,0 +1,130 @@
+{
+  "name": "SF Jupiter Bass 01",
+  "category": "Basses",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 180.0,
+  "master_gain": 1.0469548,
+  "amp_vel_sens": 0.08692137,
+  "accent_gain_boost": 0.1486573,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.5946356,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 501.74088,
+    "resonance": 0.25294816,
+    "svf_morph": 0.0,
+    "drive": 1.0939602,
+    "keytrack": 0.7670827,
+    "env_mod_octaves": 0.13818204,
+    "vel_mod_octaves": 0.029979369,
+    "accent_sweep_octaves": 0.38714764,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 3.3648472,
+    "decay_ms": 64.7177,
+    "sustain": 0.982311,
+    "release_ms": 28.684814,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 3.3648472,
+    "decay_ms": 34.374084,
+    "sustain": 0.0,
+    "release_ms": 28.684814,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 1.8500003,
+    "shape": 0.5,
+    "pitch_vibrato_cents": 35.320793,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.23024713,
+    "pre_gain": 1.8297182,
+    "bias": -0.41320288,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 18000.0,
+    "per_voice": false,
+    "curve": [
+      -0.999797,
+      -0.9976215,
+      -0.9872519,
+      -0.96037835,
+      -0.90023273,
+      -0.77854514,
+      -0.56747097,
+      -0.28326738,
+      0.0,
+      0.21439967,
+      0.4558624,
+      0.6778195,
+      0.83813024,
+      0.9314997,
+      0.977268,
+      0.9957058,
+      0.9996325
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 5.85,
+    "mid_peak_db": 1.1814951,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": 0.016753513,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.013299899,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Basses",
+    "role": "bass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Basses-Low",
+      "Basses-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "SF Jupiter Bass 01",
+    "source_pack": "TREASURE TROVE!",
+    "source_sha256": "85fd37f1770ba476a148b0dd71db915e94a5d8bca9d6164582b3664985822dc8",
+    "acoustic_fingerprint": "afp1:f9c59c9bc91b07c9:eadfd6c2ad957d6757514f4e4d4d4d4d:b65856ab"
+  }
+}

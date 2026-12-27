@@ -1,0 +1,129 @@
+{
+  "name": "SG Practicing Paganini",
+  "category": "Synths",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.22368893,
+  "amp_vel_sens": 0.0,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.30536124,
+    "osc1_pulse_width": 0.3657021,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.7340082,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 4.328822,
+    "sub_level": 0.06746415,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.48078382,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 803.9656,
+    "resonance": 0.15701425,
+    "svf_morph": 0.0,
+    "drive": 2.1802194,
+    "keytrack": 1.0009586,
+    "env_mod_octaves": 0.21446145,
+    "vel_mod_octaves": 0.28926048,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 125.5948,
+    "decay_ms": 202.11984,
+    "sustain": 0.26279202,
+    "release_ms": 204.64572,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 587.54266,
+    "sustain": 0.3578557,
+    "release_ms": 204.64572,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 10.0,
+    "bias": 0.0,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 15500.0,
+    "per_voice": false,
+    "curve": [
+      -0.84178305,
+      -0.59182346,
+      -0.9227156,
+      -0.5722299,
+      -0.57324976,
+      -0.5752087,
+      -0.4576185,
+      -0.23600076,
+      0.0019406412,
+      0.24522458,
+      0.4845916,
+      0.6345088,
+      0.675216,
+      0.71264535,
+      1.0788343,
+      0.7322383,
+      0.94374406
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.28073657,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.048708156,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Synths",
+    "role": "lead",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Synths-Low",
+      "Synths-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "SG Practicing Paganini",
+    "source_sha256": "a84a3f79fe13c92d9c3f6aa4e04c7655342b5d7929eb02914ea0e246c930a85f",
+    "acoustic_fingerprint": "afp1:cca4f0ff74082bcd:bfb4b7b99ea18e8273695d58534f4e4d:00a08a5b"
+  }
+}

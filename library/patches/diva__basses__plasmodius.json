@@ -1,0 +1,130 @@
+{
+  "name": "Plasmodius",
+  "category": "Basses",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.8607835,
+  "amp_vel_sens": 0.13150023,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.13911626,
+    "osc1_pulse_width": 0.21187425,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.71503377,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 7.087344,
+    "sub_level": 0.11055675,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.4371703,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 108.374054,
+    "resonance": 0.14612845,
+    "svf_morph": 0.0,
+    "drive": 1.3521979,
+    "keytrack": 0.6703568,
+    "env_mod_octaves": -0.2077831,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.34036753
+  },
+  "amp_env": {
+    "attack_ms": 16.548496,
+    "decay_ms": 114.117584,
+    "sustain": 0.3419231,
+    "release_ms": 33.527344,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 16.548496,
+    "decay_ms": 892.7686,
+    "sustain": 0.24641514,
+    "release_ms": 33.527344,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 1.7500002,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 91.103195,
+    "amp_tremolo": 0.85,
+    "delay_onset_ms": 140.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.9204939,
+    "pre_gain": 15.741752,
+    "bias": -0.0042149066,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9999556,
+      -0.9994789,
+      -0.99717265,
+      -0.99092555,
+      -0.9753855,
+      -0.9357787,
+      -0.8276132,
+      -0.5341941,
+      0.0,
+      0.5325867,
+      0.8265125,
+      0.935287,
+      0.9751849,
+      0.99084985,
+      0.9971489,
+      0.99947447,
+      0.99995524
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.20762897,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.04708169,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Basses",
+    "role": "bass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Basses-Low",
+      "Basses-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "Plasmodius",
+    "source_pack": "5 Rhythmic",
+    "source_sha256": "075c54adaef81c3e3a0a825a1bc14247aa01b32f82282a92ac17724fcdfdf9c1",
+    "acoustic_fingerprint": "afp1:e4a4dcdfee1a2ecd:ecd0d59f857869636261616161616161:0065563f"
+  }
+}

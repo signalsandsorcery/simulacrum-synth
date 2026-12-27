@@ -1,0 +1,130 @@
+{
+  "name": "Helmeto (Basses)",
+  "category": "Basses",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.36578798,
+  "amp_vel_sens": 0.2349462,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.32544482,
+    "osc1_pulse_width": 0.5257892,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.49596745,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 8.233118,
+    "sub_level": 0.2606878,
+    "unison_voices": 1,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.14,
+    "attack_burst_ms": 14.0,
+    "bandpass_hz": 2800.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 857.56415,
+    "resonance": 0.041701853,
+    "svf_morph": 0.0,
+    "drive": 2.1123137,
+    "keytrack": 0.16121675,
+    "env_mod_octaves": 0.6081152,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 12.884895,
+    "decay_ms": 332.78964,
+    "sustain": 0.027162842,
+    "release_ms": 21.128092,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 12.884895,
+    "decay_ms": 433.1493,
+    "sustain": 0.17391853,
+    "release_ms": 21.128092,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 1.3500001,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 5.7429924,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.36598685,
+    "pre_gain": 9.692583,
+    "bias": -0.076945305,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.99992794,
+      -0.9991543,
+      -0.9954213,
+      -0.9853891,
+      -0.9609232,
+      -0.90148085,
+      -0.75660604,
+      -0.44427827,
+      0.0,
+      0.41761452,
+      0.7313725,
+      0.8879298,
+      0.95493525,
+      0.9830511,
+      0.99467564,
+      0.9990157,
+      0.99991614
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.0,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Basses",
+    "role": "bass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Basses-Low",
+      "Basses-Hi"
+    ],
+    "source_synth_id": "surge-xt",
+    "source_synth_name": "Surge XT",
+    "source_patch_name": "Helmeto",
+    "source_pack": "Basses",
+    "source_sha256": "39320fd2451b67078416ec6de71d439132918723296c2260d7a6c01069ed302b",
+    "acoustic_fingerprint": "afp1:eda4dcfff02a2ecd:c8d1c9ae9c9284766a615b5754535252:0058ae2c"
+  }
+}

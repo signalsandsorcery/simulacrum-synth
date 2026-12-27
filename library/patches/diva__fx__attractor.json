@@ -1,0 +1,130 @@
+{
+  "name": "Attractor",
+  "category": "FX",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.10911068,
+  "amp_vel_sens": 0.11862655,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.36452547,
+    "osc1_pulse_width": 0.43275064,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.57339513,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 3.6878715,
+    "sub_level": 0.2479554,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.85,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 13233.691,
+    "resonance": 0.511199,
+    "svf_morph": 0.0,
+    "drive": 3.0946355,
+    "keytrack": 0.7297699,
+    "env_mod_octaves": -0.7569442,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 37.18033,
+    "decay_ms": 37.888573,
+    "sustain": 0.9922856,
+    "release_ms": 9.178196,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 37.18033,
+    "decay_ms": 31.507696,
+    "sustain": 0.7197467,
+    "release_ms": 9.178196,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 28.0,
+    "bias": 0.35,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 15500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9544877,
+      -0.9370694,
+      -0.927325,
+      -0.92643493,
+      -0.92410666,
+      -0.8949172,
+      -0.78453654,
+      -0.48794392,
+      0.00084903056,
+      0.5973933,
+      0.8662591,
+      0.95178896,
+      0.9812936,
+      0.9926101,
+      0.99711835,
+      0.99877673,
+      0.99911916
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.74109125,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.2422062,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "FX",
+    "role": "fx",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "FX-Low",
+      "FX-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "Attractor",
+    "source_pack": "1 Experimental FX (A-H)",
+    "source_sha256": "a411fac576a75aef85195ac8abdb3e0514ebab1a8434226510d8fdacd16ad919",
+    "acoustic_fingerprint": "afp1:04a6d46f760466cd:a7a099948e8885817d7974716c67645f:006e56b8"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "name": "Brassy",
+  "category": "Brass",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.2431523,
+  "amp_vel_sens": 0.12164647,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.8776479,
+    "osc1_pulse_width": 0.34541738,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.7312451,
+    "osc2_shape": 0.624,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 6.9835715,
+    "sub_level": 0.28114423,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.85,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 3364.4878,
+    "resonance": 0.02,
+    "svf_morph": 0.0,
+    "drive": 2.0567424,
+    "keytrack": 0.7671335,
+    "env_mod_octaves": 0.01454854,
+    "vel_mod_octaves": 0.740508,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.14823237
+  },
+  "amp_env": {
+    "attack_ms": 27.194822,
+    "decay_ms": 340.3618,
+    "sustain": 0.68046534,
+    "release_ms": 281.06232,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 27.194822,
+    "decay_ms": 107.83066,
+    "sustain": 0.4025365,
+    "release_ms": 281.06232,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 1.9500003,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 5.4342604,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.0,
+    "pre_gain": 1.0,
+    "bias": 0.0,
+    "pre_hpf_hz": 30.0,
+    "post_lpf_hz": 16000.0,
+    "per_voice": false,
+    "curve": [
+      -1.0,
+      -0.875,
+      -0.75,
+      -0.625,
+      -0.5,
+      -0.375,
+      -0.25,
+      -0.125,
+      0.0,
+      0.125,
+      0.25,
+      0.375,
+      0.5,
+      0.625,
+      0.75,
+      0.875,
+      1.0
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.578891,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Brass",
+    "role": "brass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Brass-Low",
+      "Brass-Hi"
+    ],
+    "source_synth_id": "surge-xt",
+    "source_synth_name": "Surge XT",
+    "source_patch_name": "Brassy",
+    "source_pack": "Hi",
+    "source_sha256": "dc64399761544bc985ad6aeb3c6539d98f3d3a7a82f7ff1353b3199cc0574444",
+    "acoustic_fingerprint": "afp1:6da4d0ff74282bcd:b3bfc0a09c91887e766d665f5a565250:008ba767"
+  }
+}

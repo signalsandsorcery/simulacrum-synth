@@ -1,0 +1,129 @@
+{
+  "name": "Other Dream",
+  "category": "Pads",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.04603118,
+  "amp_vel_sens": 0.22116643,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.107670605,
+    "osc1_pulse_width": 0.41824403,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.5253467,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 5.6771965,
+    "sub_level": 0.121525414,
+    "unison_voices": 1,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.07445,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 290.68274,
+    "resonance": 0.24452941,
+    "svf_morph": 0.0,
+    "drive": 2.5933223,
+    "keytrack": 0.98889124,
+    "env_mod_octaves": -1.2339476,
+    "vel_mod_octaves": 0.21124503,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 687.74646,
+    "decay_ms": 78.8737,
+    "sustain": 0.9456445,
+    "release_ms": 411.12976,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 77.94311,
+    "sustain": 0.9701822,
+    "release_ms": 411.12976,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 28.0,
+    "bias": 0.35,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -1.15376,
+      -1.15376,
+      -0.7246239,
+      -1.1537591,
+      -0.8318108,
+      -0.68761784,
+      -0.6659554,
+      -0.47028527,
+      0.0018193512,
+      0.56479657,
+      0.7168477,
+      0.81251484,
+      1.1977178,
+      1.2481806,
+      1.2481806,
+      1.2481806,
+      1.2174776
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.043934174,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.13512455,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Pads",
+    "role": "pads",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Pads-Low",
+      "Pads-Hi"
+    ],
+    "source_synth_id": "ob-xf",
+    "source_synth_name": "OB-Xf",
+    "source_patch_name": "Other Dream",
+    "source_sha256": "d33b85866338f213bf776ee498a4abfa28f323d359b630b8b96afea4e10fb47c",
+    "acoustic_fingerprint": "afp1:1cc7f46f76482f6d:beb599a08a8d7376736f6c6a69676766:00df56f7"
+  }
+}

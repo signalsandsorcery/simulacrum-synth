@@ -1,0 +1,130 @@
+{
+  "name": "LD Titan [CFA]",
+  "category": "Synths",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.37615687,
+  "amp_vel_sens": 0.09464819,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.642495,
+    "osc1_pulse_width": 0.41306275,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.9286004,
+    "osc2_shape": 0.624,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 7.0234323,
+    "sub_level": 0.36888635,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.763812,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 16000.0,
+    "resonance": 0.5255457,
+    "svf_morph": 0.0,
+    "drive": 1.5756433,
+    "keytrack": 0.54902357,
+    "env_mod_octaves": -0.844367,
+    "vel_mod_octaves": 0.12610623,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 15.27326,
+    "decay_ms": 42.75525,
+    "sustain": 0.8805027,
+    "release_ms": 202.36014,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 15.27326,
+    "decay_ms": 463.85098,
+    "sustain": 0.4784007,
+    "release_ms": 202.36014,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 2.25,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 10.1031,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 10.0,
+    "bias": -0.3,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 15500.0,
+    "per_voice": false,
+    "curve": [
+      -0.636395,
+      -0.7922116,
+      -0.92376006,
+      -0.55461395,
+      -0.53076416,
+      -0.56917566,
+      -0.48848125,
+      -0.26565185,
+      0.0018193512,
+      0.22678913,
+      0.45854688,
+      0.6184774,
+      0.6718121,
+      0.69589555,
+      1.0050402,
+      0.7253149,
+      0.78732544
+    ]
+  },
+  "fx": {
+    "low_shelf_db": -1.1743015,
+    "mid_peak_db": -1.2088113,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": 3.5275733,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.5091224,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.014837725,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Synths",
+    "role": "lead",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Synths-Low",
+      "Synths-Hi"
+    ],
+    "source_synth_id": "serum",
+    "source_synth_name": "Serum",
+    "source_patch_name": "LD Titan [CFA]",
+    "source_pack": "Leads",
+    "source_sha256": "a9cf14ef521702d9421fc50e8daab29c5bb523a6d9d1d3325b8e6071c52ab864",
+    "acoustic_fingerprint": "afp1:c6a6f467762e6edd:afa6a08b807d7975797e7c79736d6761:0058567a"
+  }
+}

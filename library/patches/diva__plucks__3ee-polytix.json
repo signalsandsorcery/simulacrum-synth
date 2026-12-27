@@ -1,0 +1,130 @@
+{
+  "name": "3EE Polytix",
+  "category": "Plucks",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.45786595,
+  "amp_vel_sens": 0.44461784,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.6063639,
+    "osc1_pulse_width": 0.22242211,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.76421434,
+    "osc2_shape": 0.624,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 9.409636,
+    "sub_level": 0.14004672,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.39969915,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 108.56181,
+    "resonance": 0.21197653,
+    "svf_morph": 0.0,
+    "drive": 1.757349,
+    "keytrack": 0.56815535,
+    "env_mod_octaves": 2.4163737,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 15.080124,
+    "decay_ms": 30.841143,
+    "sustain": 0.64705884,
+    "release_ms": 247.13213,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 15.080124,
+    "decay_ms": 385.9244,
+    "sustain": 0.12,
+    "release_ms": 247.13213,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 0.9500001,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 3.1803646,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.791132,
+    "pre_gain": 14.33053,
+    "bias": -0.018609283,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.99995095,
+      -0.9994231,
+      -0.996871,
+      -0.9899672,
+      -0.9728531,
+      -0.92960435,
+      -0.8139805,
+      -0.5148359,
+      0.0,
+      0.5078299,
+      0.80883825,
+      0.9272268,
+      0.9718697,
+      0.9895939,
+      0.9967532,
+      0.9994013,
+      0.999949
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.5075442,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.09709775,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Plucks",
+    "role": "plucked",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Plucks-Low",
+      "Plucks-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "3EE Polytix",
+    "source_pack": "TREASURE TROVE!",
+    "source_sha256": "8d7bfa295b9d20eaf8515066b546b6df85d978221ecb5df6064b0ae483eddd7d",
+    "acoustic_fingerprint": "afp1:eca4dcffe61a2ecd:f3dec4a6938a746d625d595756565656:0065844a"
+  }
+}

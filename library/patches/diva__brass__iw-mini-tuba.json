@@ -1,0 +1,130 @@
+{
+  "name": "IW Mini Tuba",
+  "category": "Brass",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.44325712,
+  "amp_vel_sens": 0.1396032,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.32328522,
+    "osc1_pulse_width": 0.4216057,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.55133975,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 5.2238426,
+    "sub_level": 0.27194926,
+    "unison_voices": 1,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 6.0686114e-7,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 317.84274,
+    "resonance": 0.058904335,
+    "svf_morph": 0.0,
+    "drive": 2.3500006,
+    "keytrack": 0.7390007,
+    "env_mod_octaves": -0.8219335,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 30.55803,
+    "decay_ms": 69.59882,
+    "sustain": 0.7360086,
+    "release_ms": 14.953813,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 30.55803,
+    "decay_ms": 69.19381,
+    "sustain": 0.698469,
+    "release_ms": 14.953813,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.7942687,
+    "pre_gain": 14.36475,
+    "bias": -0.43874997,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -1.0711334,
+      -1.0525231,
+      -1.0144686,
+      -0.9545034,
+      -0.88210064,
+      -0.81226796,
+      -0.73032725,
+      -0.5079909,
+      0.03932368,
+      0.43595225,
+      0.71094954,
+      0.8340563,
+      0.8842038,
+      0.90543854,
+      0.9144844,
+      0.91794306,
+      0.91866475
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.0,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Brass",
+    "role": "brass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Brass-Low",
+      "Brass-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "IW Mini Tuba",
+    "source_pack": "Ingo Weidner",
+    "source_sha256": "e570e1bca237ecadf1f1bd818bbef928c52bc9354d1284ac39e1055a8256e48b",
+    "acoustic_fingerprint": "afp1:cd86d47f761a27cd:eae4d2bca9988b7a695b50484341403f:008756b2"
+  }
+}

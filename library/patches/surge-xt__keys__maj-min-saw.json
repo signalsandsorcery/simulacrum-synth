@@ -1,0 +1,130 @@
+{
+  "name": "Maj-Min Saw",
+  "category": "Keys",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 47.120144,
+  "master_gain": 1.2063748,
+  "amp_vel_sens": 0.0,
+  "accent_gain_boost": 0.24194197,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.062387593,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 1169.8998,
+    "resonance": 0.02,
+    "svf_morph": 0.0,
+    "drive": 1.3577502,
+    "keytrack": 0.73462063,
+    "env_mod_octaves": -0.24925613,
+    "vel_mod_octaves": 0.8684149,
+    "accent_sweep_octaves": 0.16094585,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 6.6970305,
+    "decay_ms": 267.21695,
+    "sustain": 0.42695644,
+    "release_ms": 26.585144,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 6.6970305,
+    "decay_ms": 702.24896,
+    "sustain": 0.0,
+    "release_ms": 26.585144,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 4.7499976,
+    "shape": 0.5,
+    "pitch_vibrato_cents": 28.644083,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 320.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.3164922,
+    "pre_gain": 1.5817987,
+    "bias": 0.048790812,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 15878.06,
+    "per_voice": false,
+    "curve": [
+      -0.9996394,
+      -0.995785,
+      -0.977676,
+      -0.9326461,
+      -0.84045506,
+      -0.681247,
+      -0.45925263,
+      -0.21632428,
+      0.0,
+      0.22403793,
+      0.47268406,
+      0.69458884,
+      0.8493551,
+      0.93698585,
+      0.9792119,
+      0.9960825,
+      0.99966496
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.0010016203,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Keys",
+    "role": "keys",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Keys-Low",
+      "Keys-Hi"
+    ],
+    "source_synth_id": "surge-xt",
+    "source_synth_name": "Surge XT",
+    "source_patch_name": "Maj-Min Saw",
+    "source_pack": "Chords",
+    "source_sha256": "2c18031e347c48f0f908a283bf1e293109d340cf3eb628cbd506111f1e7e81d3",
+    "acoustic_fingerprint": "afp1:ed84ddbec91a03c9:cdd1d9bac7aa9f817155473f3d3c3c3c:86585682"
+  }
+}

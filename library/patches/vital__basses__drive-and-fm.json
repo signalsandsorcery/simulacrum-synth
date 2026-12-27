@@ -1,0 +1,130 @@
+{
+  "name": "Drive and FM",
+  "category": "Basses",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 180.0,
+  "master_gain": 0.53163606,
+  "amp_vel_sens": 0.026496036,
+  "accent_gain_boost": 0.19386083,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.70066136,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 1855.6871,
+    "resonance": 0.6664901,
+    "svf_morph": 0.0,
+    "drive": 2.3872232,
+    "keytrack": 0.0021584854,
+    "env_mod_octaves": 1.1865132,
+    "vel_mod_octaves": 0.626105,
+    "accent_sweep_octaves": 0.6764717,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 7.9015756,
+    "decay_ms": 50.61093,
+    "sustain": 0.63332975,
+    "release_ms": 36.728287,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 7.9015756,
+    "decay_ms": 77.53502,
+    "sustain": 0.0,
+    "release_ms": 36.728287,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 12.05001,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 19.363506,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 140.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.6432308,
+    "pre_gain": 16.034502,
+    "bias": -0.28003758,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 15892.035,
+    "per_voice": false,
+    "curve": [
+      -0.99994725,
+      -0.9993805,
+      -0.9966413,
+      -0.989239,
+      -0.9709368,
+      -0.9249811,
+      -0.804034,
+      -0.50142145,
+      0.0,
+      0.42741236,
+      0.74089164,
+      0.89313173,
+      0.9572528,
+      0.98395926,
+      0.9949657,
+      0.9990696,
+      0.9999208
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.75,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Basses",
+    "role": "bass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Basses-Low",
+      "Basses-Hi"
+    ],
+    "source_synth_id": "vital",
+    "source_synth_name": "Vital",
+    "source_patch_name": "Drive and FM",
+    "source_pack": "Pack 3",
+    "source_sha256": "6eee73a9bfd184f1e54f3fc0c9c3314264b7e4da1852c1dc9705a9642668c8fe",
+    "acoustic_fingerprint": "afp1:ddc7d43b454b05a8:bca5b59ba18c878e7d7b73685e54483f:a59256f5"
+  }
+}

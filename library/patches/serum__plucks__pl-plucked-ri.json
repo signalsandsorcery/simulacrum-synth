@@ -1,0 +1,131 @@
+{
+  "name": "PL Plucked [RI]",
+  "category": "Plucks",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 1.0444065,
+  "amp_vel_sens": 0.110578164,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.14736791,
+    "osc1_pulse_width": 0.4401253,
+    "pwm_depth": 0.059198756,
+    "osc2_level": 0.52081466,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 11.459376,
+    "sub_level": 0.030069325,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.71472704,
+    "analog_drift_cents": 4.0,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.14,
+    "attack_burst_ms": 14.0,
+    "bandpass_hz": 2800.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 3364.208,
+    "resonance": 0.25273898,
+    "svf_morph": 0.0,
+    "drive": 1.2930133,
+    "keytrack": 0.20255584,
+    "env_mod_octaves": 1.0560107,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 0.67190176,
+    "decay_ms": 57.8998,
+    "sustain": 0.012202742,
+    "release_ms": 11.864527,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 0.67190176,
+    "decay_ms": 73.90004,
+    "sustain": 0.033949815,
+    "release_ms": 11.864527,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.0,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.85,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": true,
+    "sync_division": "1/8"
+  },
+  "waveshaper": {
+    "mix": 0.28083718,
+    "pre_gain": 8.763678,
+    "bias": 0.11907245,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9998956,
+      -0.99877465,
+      -0.9933826,
+      -0.9790239,
+      -0.9447821,
+      -0.8657494,
+      -0.6929166,
+      -0.38083157,
+      0.0,
+      0.4217477,
+      0.7354239,
+      0.8901573,
+      0.95593053,
+      0.9834416,
+      0.9948004,
+      0.9990389,
+      0.9999181
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.5153898,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.25930795,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Plucks",
+    "role": "plucked",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Plucks-Low",
+      "Plucks-Hi"
+    ],
+    "source_synth_id": "serum",
+    "source_synth_name": "Serum",
+    "source_patch_name": "PL Plucked [RI]",
+    "source_pack": "Plucked",
+    "source_sha256": "efb60f5f00a68321339a2172a2a176062f2491e72c86638df7dce96e3972ddff",
+    "acoustic_fingerprint": "afp1:e6a0f8f7f0ae2edd:91a3b4a48d7d82827579786d6a666260:00449009"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "name": "MC Noodle Nubbies",
+  "category": "Basses",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 139.70436,
+  "master_gain": 0.6109774,
+  "amp_vel_sens": 0.3726571,
+  "accent_gain_boost": 0.32021976,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.7368492,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 1201.2769,
+    "resonance": 0.2367561,
+    "svf_morph": 0.0,
+    "drive": 1.4443555,
+    "keytrack": 0.48417222,
+    "env_mod_octaves": 2.5558825,
+    "vel_mod_octaves": 0.63731915,
+    "accent_sweep_octaves": 0.2323887,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 2.0748146,
+    "decay_ms": 46.66333,
+    "sustain": 0.9106974,
+    "release_ms": 1543.1958,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 2.0748146,
+    "decay_ms": 18.698128,
+    "sustain": 0.0,
+    "release_ms": 1543.1958,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 7.349995,
+    "shape": 0.5,
+    "pitch_vibrato_cents": 3.2069616,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.25166625,
+    "pre_gain": 1.2866418,
+    "bias": 0.23324919,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 16591.432,
+    "per_voice": false,
+    "curve": [
+      -0.99944425,
+      -0.99352545,
+      -0.9661988,
+      -0.90142804,
+      -0.78069717,
+      -0.5997838,
+      -0.3844309,
+      -0.17569475,
+      0.0,
+      0.20908794,
+      0.44642538,
+      0.6681498,
+      0.83148533,
+      0.92819387,
+      0.9760856,
+      0.9954757,
+      0.99961275
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 3.7222795,
+    "mid_peak_db": 1.6307713,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": 0.08341423,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.03802988,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.45,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Basses",
+    "role": "bass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Basses-Low",
+      "Basses-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "MC Noodle Nubbies",
+    "source_pack": "MCnoone",
+    "source_sha256": "a7e6b5f1a5aa96794dfcfcb14a42efeecf752356c5602d0a49e6d4813c6bfce6",
+    "acoustic_fingerprint": "afp1:ed85dd9bcbdb1789:e5d0bbababab9986725a4c4745444444:b61a5bae"
+  }
+}

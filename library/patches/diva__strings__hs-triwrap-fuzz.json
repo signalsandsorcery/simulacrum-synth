@@ -1,0 +1,130 @@
+{
+  "name": "HS TriWrap Fuzz",
+  "category": "Strings",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.16675328,
+  "amp_vel_sens": 0.1861466,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.6519345,
+    "osc1_pulse_width": 0.69005084,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.932168,
+    "osc2_shape": 0.624,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 5.415083,
+    "sub_level": 0.17392612,
+    "unison_voices": 1,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.15597765,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 911.7928,
+    "resonance": 0.27058056,
+    "svf_morph": 0.0,
+    "drive": 1.245749,
+    "keytrack": 1.0621197,
+    "env_mod_octaves": 0.38795328,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.18161581
+  },
+  "amp_env": {
+    "attack_ms": 70.39869,
+    "decay_ms": 34.63372,
+    "sustain": 0.7175287,
+    "release_ms": 182.33011,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 77.4952,
+    "sustain": 0.6778758,
+    "release_ms": 182.33011,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.0499983,
+    "shape": 0.5,
+    "pitch_vibrato_cents": 24.270174,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 10.0,
+    "bias": 0.35,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 15500.0,
+    "per_voice": false,
+    "curve": [
+      -1.1208882,
+      -1.1551348,
+      -1.151121,
+      -1.086706,
+      -0.9498554,
+      -0.74075264,
+      -0.48106316,
+      -0.21530943,
+      0.017380731,
+      0.3083395,
+      0.59901947,
+      0.8141413,
+      0.93056345,
+      0.9773567,
+      0.9901161,
+      0.99054885,
+      0.9874091
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.05084166,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.10762447,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Strings",
+    "role": "strings",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Strings-Low",
+      "Strings-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "HS TriWrap Fuzz",
+    "source_pack": "2 LEAD",
+    "source_sha256": "c78391b52fed01041a0f788efb0fc9a51e7f462a3817a94e54f03d3c047655ef",
+    "acoustic_fingerprint": "afp1:cda6d47f760807cd:cdc1bfbaafa78e7e796a554c47454443:006e71ad"
+  }
+}

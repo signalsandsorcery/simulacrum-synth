@@ -1,0 +1,130 @@
+{
+  "name": "Remap Syncsnare",
+  "category": "Percussion",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.30993822,
+  "amp_vel_sens": 0.16470234,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.24171968,
+    "osc1_pulse_width": 0.35891226,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.5704794,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 12.845772,
+    "sub_level": 0.0,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.6617085,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.14,
+    "attack_burst_ms": 14.0,
+    "bandpass_hz": 2800.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 3398.219,
+    "resonance": 0.18172832,
+    "svf_morph": 0.0,
+    "drive": 1.4436886,
+    "keytrack": 0.0,
+    "env_mod_octaves": 2.4038427,
+    "vel_mod_octaves": 0.23024683,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 24.553106,
+    "decay_ms": 45.30719,
+    "sustain": 0.0,
+    "release_ms": 8.8711195,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 24.553106,
+    "decay_ms": 614.3916,
+    "sustain": 0.12,
+    "release_ms": 8.8711195,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 0.35,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.18201095,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 28.0,
+    "bias": 0.0,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 15500.0,
+    "per_voice": false,
+    "curve": [
+      -1.0931994,
+      -0.8951535,
+      -0.9104082,
+      -1.0877194,
+      -0.9277294,
+      -0.67927206,
+      -0.661799,
+      -0.5224819,
+      0.00084903056,
+      0.52651733,
+      0.6735998,
+      0.70521593,
+      0.9723397,
+      1.1491512,
+      0.9787102,
+      0.9565851,
+      1.1378074
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.536369,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Percussion",
+    "role": "perc",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Percussion-Low",
+      "Percussion-Hi"
+    ],
+    "source_synth_id": "vital",
+    "source_synth_name": "Vital",
+    "source_patch_name": "Remap Syncsnare",
+    "source_pack": "Presets",
+    "source_sha256": "81de2693ffdaa06f9f30873d720ab8aea6c60febee910bda302ee21d16092c1f",
+    "acoustic_fingerprint": "afp1:e6a0bbd7f8a6eedd:958f968c8b7f777d8079797875747474:00449200"
+  }
+}

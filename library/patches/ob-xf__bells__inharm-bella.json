@@ -1,0 +1,129 @@
+{
+  "name": "Inharm Bella",
+  "category": "Bells",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 66.33779,
+  "master_gain": 1.0574821,
+  "amp_vel_sens": 0.18928045,
+  "accent_gain_boost": 0.52395666,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.82533693,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.14,
+    "attack_burst_ms": 14.0,
+    "bandpass_hz": 2800.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 1698.6078,
+    "resonance": 0.1917141,
+    "svf_morph": 0.0,
+    "drive": 1.2768464,
+    "keytrack": 0.92069155,
+    "env_mod_octaves": 3.3567138,
+    "vel_mod_octaves": 0.1560789,
+    "accent_sweep_octaves": 1.441554,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 0.6,
+    "decay_ms": 390.48627,
+    "sustain": 0.0,
+    "release_ms": 22.867464,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 0.6,
+    "decay_ms": 59.616684,
+    "sustain": 0.0,
+    "release_ms": 22.867464,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 0.35,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.31937283,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.73410183,
+    "pre_gain": 1.5829188,
+    "bias": 0.6038631,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 18000.0,
+    "per_voice": false,
+    "curve": [
+      -0.9992965,
+      -0.9918225,
+      -0.95776093,
+      -0.87974125,
+      -0.7430194,
+      -0.55438316,
+      -0.34706223,
+      -0.15664133,
+      0.0,
+      0.2529894,
+      0.5208573,
+      0.73941696,
+      0.87758094,
+      0.95025337,
+      0.9838207,
+      0.99696845,
+      0.999741
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.27971944,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.15227452,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Bells",
+    "role": "bells",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Bells-Low",
+      "Bells-Hi"
+    ],
+    "source_synth_id": "ob-xf",
+    "source_synth_name": "OB-Xf",
+    "source_patch_name": "Inharm Bella",
+    "source_sha256": "71f5f961c9d8f2a87817b8fde67efd97e292f372f9a7c5db826cda9590f26aeb",
+    "acoustic_fingerprint": "afp1:e1b49fdfe8baa2cf:b4aebb9fa88a8b796f6662605e5e5f5b:84449d04"
+  }
+}

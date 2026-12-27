@@ -1,0 +1,130 @@
+{
+  "name": "TAS Blissful",
+  "category": "Synths",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.23943576,
+  "amp_vel_sens": 0.0013447478,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.95710045,
+    "osc1_pulse_width": 0.39423773,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.74138117,
+    "osc2_shape": 0.624,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 8.546598,
+    "sub_level": 0.37719166,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.85,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 1136.4283,
+    "resonance": 0.22718538,
+    "svf_morph": 0.0,
+    "drive": 2.4815485,
+    "keytrack": 0.7477198,
+    "env_mod_octaves": -0.69785327,
+    "vel_mod_octaves": 0.05970093,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 28.46955,
+    "decay_ms": 40.46183,
+    "sustain": 0.92500407,
+    "release_ms": 171.70615,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 28.46955,
+    "decay_ms": 58.86598,
+    "sustain": 0.41205192,
+    "release_ms": 171.70615,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 1.6500002,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 24.810799,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.6343764,
+    "pre_gain": 12.62047,
+    "bias": 0.045729052,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9186709,
+      -0.9180157,
+      -0.9148759,
+      -0.9066725,
+      -0.8874025,
+      -0.8415007,
+      -0.7256791,
+      -0.45306173,
+      -0.03932368,
+      0.38541302,
+      0.6495504,
+      0.7765844,
+      0.8675932,
+      0.94903207,
+      1.0127482,
+      1.052205,
+      1.0711063
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 1.1884463,
+    "mid_peak_db": -0.054272026,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": -0.26607135,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.52728844,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.30518785,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Synths",
+    "role": "lead",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Synths-Low",
+      "Synths-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "TAS Blissful",
+    "source_pack": "6 RHYTHMIC",
+    "source_sha256": "ded61aaf10ec529ef7baa656a87107f454b5a51e23a69975c83bb8a9b96617f2",
+    "acoustic_fingerprint": "afp1:cda6d47f740a27cd:c9c1bebda89a8d7c756b5e574e484442:00826469"
+  }
+}

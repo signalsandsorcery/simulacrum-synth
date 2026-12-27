@@ -1,0 +1,130 @@
+{
+  "name": "PD Beating Pad [AS]",
+  "category": "Pads",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.17083769,
+  "amp_vel_sens": 0.047625713,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.7134193,
+    "osc1_pulse_width": 0.21868528,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.7120043,
+    "osc2_shape": 0.624,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 6.56004,
+    "sub_level": 0.20886932,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.85,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 148.47906,
+    "resonance": 0.177123,
+    "svf_morph": 0.0,
+    "drive": 2.0405526,
+    "keytrack": 0.5248148,
+    "env_mod_octaves": 0.3874042,
+    "vel_mod_octaves": 0.17716265,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 637.3575,
+    "decay_ms": 40.6785,
+    "sustain": 0.8958385,
+    "release_ms": 1596.2794,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 18.62397,
+    "sustain": 0.6579683,
+    "release_ms": 1596.2794,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 1.2500001,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 5.837352,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.53119063,
+    "pre_gain": 11.494807,
+    "bias": 0.026140193,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9999319,
+      -0.9991999,
+      -0.995667,
+      -0.986162,
+      -0.9629179,
+      -0.90607655,
+      -0.76549643,
+      -0.4542332,
+      0.0,
+      0.4637453,
+      0.77373415,
+      0.9102544,
+      0.9647158,
+      0.98685604,
+      0.9958874,
+      0.99924076,
+      0.9999354
+    ]
+  },
+  "fx": {
+    "low_shelf_db": -1.4590887,
+    "mid_peak_db": 0.12556386,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": 0.0056054434,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.53480536,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.05609143,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Pads",
+    "role": "pads",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Pads-Low",
+      "Pads-Hi"
+    ],
+    "source_synth_id": "serum",
+    "source_synth_name": "Serum",
+    "source_patch_name": "PD Beating Pad [AS]",
+    "source_pack": "Pads",
+    "source_sha256": "b1f9ac68d754ef6943d5d735311db90134eada6371b94391db8cfbf7ad6add27",
+    "acoustic_fingerprint": "afp1:1e87f4ef765a2e4d:dec6a4917d78706d6c6b6b6b6b6b6b6b:00c756a8"
+  }
+}

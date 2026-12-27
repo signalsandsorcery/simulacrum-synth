@@ -1,0 +1,130 @@
+{
+  "name": "IW Abacab Fifths",
+  "category": "Brass",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.22162612,
+  "amp_vel_sens": 0.10160339,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.5798942,
+    "osc1_pulse_width": 0.5068725,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.8020632,
+    "osc2_shape": 0.624,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 10.937073,
+    "sub_level": 0.22975214,
+    "unison_voices": 1,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 1.2855553e-7,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 1010.8578,
+    "resonance": 0.030556262,
+    "svf_morph": 0.0,
+    "drive": 1.2612412,
+    "keytrack": 0.70769614,
+    "env_mod_octaves": 0.690464,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 63.85324,
+    "decay_ms": 96.24343,
+    "sustain": 0.96236,
+    "release_ms": 139.20285,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 35.5697,
+    "sustain": 0.8414002,
+    "release_ms": 139.20285,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 2.0500002,
+    "shape": 0.5,
+    "pitch_vibrato_cents": 5.0840974,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.8174165,
+    "pre_gain": 14.617271,
+    "bias": -0.28287792,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.91869885,
+      -0.9183433,
+      -0.9166461,
+      -0.91229045,
+      -0.9022204,
+      -0.87747806,
+      -0.80451703,
+      -0.5646829,
+      -0.03932368,
+      0.37687203,
+      0.6426765,
+      0.77324486,
+      0.866183,
+      0.94849193,
+      1.0125775,
+      1.0521734,
+      1.0711036
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.0,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Brass",
+    "role": "brass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Brass-Low",
+      "Brass-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "IW Abacab Fifths",
+    "source_pack": "Ingo Weidner",
+    "source_sha256": "8e7acbe867c065f2f2b388b2c5acdc227def132f241e9b5a6bb4bc90e34d6eb2",
+    "acoustic_fingerprint": "afp1:8da6d43f770a07cd:c0ccc2b8a5998d7f786d63594f463f39:006e56d7"
+  }
+}

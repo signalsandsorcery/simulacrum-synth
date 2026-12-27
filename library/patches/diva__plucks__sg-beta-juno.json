@@ -1,0 +1,130 @@
+{
+  "name": "SG Beta Juno",
+  "category": "Plucks",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.24751502,
+  "amp_vel_sens": 0.34109992,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.39415228,
+    "osc1_pulse_width": 0.43757755,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.7306774,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 2.4657638,
+    "sub_level": 0.069475956,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.85,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 16000.0,
+    "resonance": 0.34880856,
+    "svf_morph": 0.0,
+    "drive": 1.0719025,
+    "keytrack": 0.16113578,
+    "env_mod_octaves": 0.8924563,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.25475046
+  },
+  "amp_env": {
+    "attack_ms": 22.21949,
+    "decay_ms": 135.01387,
+    "sustain": 0.27776548,
+    "release_ms": 388.37747,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 22.21949,
+    "decay_ms": 340.94418,
+    "sustain": 0.21609116,
+    "release_ms": 388.37747,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 1.5500002,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 7.550288,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 320.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.88878924,
+    "pre_gain": 15.395883,
+    "bias": -0.3516914,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9999698,
+      -0.99964595,
+      -0.9980768,
+      -0.9938088,
+      -0.98308045,
+      -0.9550101,
+      -0.8728852,
+      -0.60844934,
+      0.0,
+      0.4807556,
+      0.7878617,
+      0.91724384,
+      0.96769077,
+      0.9879992,
+      0.99624956,
+      0.999308,
+      0.99994105
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.7032989,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.09467857,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Plucks",
+    "role": "plucked",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Plucks-Low",
+      "Plucks-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "SG Beta Juno",
+    "source_pack": "Sjoerd van Geffen",
+    "source_sha256": "9835fa8c00bb54822360f1e28cdb451790c41b0823e5d91d2dadf4c278d86859",
+    "acoustic_fingerprint": "afp1:e6a2f07770282ecf:91979ca69d928f837977726d68666256:007c9637"
+  }
+}

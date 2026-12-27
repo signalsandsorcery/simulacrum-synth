@@ -1,0 +1,130 @@
+{
+  "name": "Afterhours Sub Pulse",
+  "category": "Basses",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 50.973644,
+  "master_gain": 1.7241567,
+  "amp_vel_sens": 0.038354326,
+  "accent_gain_boost": 0.62686825,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.56822723,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 546.8513,
+    "resonance": 0.4918814,
+    "svf_morph": 0.0,
+    "drive": 2.4176204,
+    "keytrack": 0.040758096,
+    "env_mod_octaves": 0.9444635,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.6197555,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 8.678606,
+    "decay_ms": 76.04933,
+    "sustain": 0.58429384,
+    "release_ms": 20.680733,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 8.678606,
+    "decay_ms": 479.83383,
+    "sustain": 0.0,
+    "release_ms": 20.680733,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.25746584,
+    "pre_gain": 1.5723366,
+    "bias": -0.19436288,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 15414.209,
+    "per_voice": false,
+    "curve": [
+      -0.99971294,
+      -0.9966415,
+      -0.982114,
+      -0.94529665,
+      -0.8668505,
+      -0.7218987,
+      -0.5014332,
+      -0.24105819,
+      0.0,
+      0.21055415,
+      0.449042,
+      0.67085004,
+      0.8333538,
+      0.9291279,
+      0.9764205,
+      0.9955409,
+      0.9996183
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.03942226,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Basses",
+    "role": "bass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Basses-Low",
+      "Basses-Hi"
+    ],
+    "source_synth_id": "open303",
+    "source_synth_name": "Open303",
+    "source_patch_name": "Afterhours Sub Pulse",
+    "source_pack": "deep-sub-303",
+    "source_sha256": "598d57bdc80ac243a219d5349c0d08af368c66ad415f00e28b8b25dbf3ae2d07",
+    "acoustic_fingerprint": "afp1:e984dc9f491b07cb:dac5dbd2c9b08164524d4a4949494949:82588c8b"
+  }
+}

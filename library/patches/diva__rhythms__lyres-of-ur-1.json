@@ -1,0 +1,130 @@
+{
+  "name": "Lyres of Ur 1",
+  "category": "Rhythms",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.13083136,
+  "amp_vel_sens": 0.085461624,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.32589996,
+    "osc1_pulse_width": 0.4820458,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.549163,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 2.1143475,
+    "sub_level": 0.0,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.8059485,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 1852.1207,
+    "resonance": 0.527606,
+    "svf_morph": 0.0,
+    "drive": 1.8900497,
+    "keytrack": 0.15562057,
+    "env_mod_octaves": 0.28374195,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.2015008
+  },
+  "amp_env": {
+    "attack_ms": 64.53874,
+    "decay_ms": 54.466347,
+    "sustain": 0.32913297,
+    "release_ms": 1320.6692,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 140.96552,
+    "sustain": 0.3288053,
+    "release_ms": 1320.6692,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.449998,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 9.425838,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 28.0,
+    "bias": 0.35,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -1.1623645,
+      -0.87567717,
+      -0.90653825,
+      -0.66538596,
+      -0.6310376,
+      -0.54468614,
+      -0.37363937,
+      -0.1668384,
+      0.017380731,
+      0.25785497,
+      0.47461265,
+      0.5736624,
+      0.55789834,
+      0.5783394,
+      0.9746001,
+      0.69967467,
+      1.0287184
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.5986384,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.41568375,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Rhythms",
+    "role": "perc",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Rhythms-Low",
+      "Rhythms-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "Lyres of Ur 1",
+    "source_pack": "5 Pads & Colours",
+    "source_sha256": "7a72d8ac2a2e05d5e632ff9d6c00d09312919761dc958d13372f4ce8430ef3ef",
+    "acoustic_fingerprint": "afp1:06a2f066742023cd:7081919d92a39e9c987c746c64605d5e:009d7a54"
+  }
+}

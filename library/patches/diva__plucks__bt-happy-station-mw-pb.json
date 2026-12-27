@@ -1,0 +1,130 @@
+{
+  "name": "BT happy station (mw+pb)",
+  "category": "Plucks",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 39.56397,
+  "master_gain": 0.3397455,
+  "amp_vel_sens": 0.17672823,
+  "accent_gain_boost": 0.7085367,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.9372836,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.14,
+    "attack_burst_ms": 14.0,
+    "bandpass_hz": 2800.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 412.70938,
+    "resonance": 0.2453503,
+    "svf_morph": 0.0,
+    "drive": 3.0804558,
+    "keytrack": 0.09594764,
+    "env_mod_octaves": 2.9557018,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 2.0611014,
+    "lfo_mod_octaves": 0.5086911
+  },
+  "amp_env": {
+    "attack_ms": 5.63342,
+    "decay_ms": 939.19714,
+    "sustain": 0.27663144,
+    "release_ms": 533.49304,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 5.63342,
+    "decay_ms": 154.89166,
+    "sustain": 0.0,
+    "release_ms": 533.49304,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 1.3500001,
+    "shape": 0.5,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.85,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.34892753,
+    "pre_gain": 5.0495515,
+    "bias": -0.5238256,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 14085.008,
+    "per_voice": false,
+    "curve": [
+      -0.99991786,
+      -0.999036,
+      -0.99478525,
+      -0.9833941,
+      -0.9558095,
+      -0.8898857,
+      -0.734928,
+      -0.42123902,
+      0.0,
+      0.30465326,
+      0.5981191,
+      0.8021597,
+      0.9130707,
+      0.9659194,
+      0.9890989,
+      0.99797076,
+      0.9998269
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.75,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Plucks",
+    "role": "plucked",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Plucks-Low",
+      "Plucks-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "BT happy station (mw+pb)",
+    "source_pack": "Bigtone eco bank",
+    "source_sha256": "3e57c0e9afe32cbf8c9db112343847a952f7b78fabdb31d3a61bbca96ebc23df",
+    "acoustic_fingerprint": "afp1:e9b49fdee89aa3c7:b2b4c1a79d8f7f736d676361605f5f5f:b66eaa09"
+  }
+}

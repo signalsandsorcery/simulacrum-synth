@@ -1,0 +1,129 @@
+{
+  "name": "Prophet",
+  "category": "Brass",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.20379391,
+  "amp_vel_sens": 0.19005062,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.30304277,
+    "osc1_pulse_width": 0.2057508,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.6125276,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 3.4791675,
+    "sub_level": 0.0,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.8041339,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 732.6966,
+    "resonance": 0.13135329,
+    "svf_morph": 0.0,
+    "drive": 1.4836745,
+    "keytrack": 0.94708914,
+    "env_mod_octaves": -0.3655932,
+    "vel_mod_octaves": 0.85608137,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 59.515186,
+    "decay_ms": 478.83255,
+    "sustain": 0.41499823,
+    "release_ms": 58.7907,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 33.97036,
+    "sustain": 0.3893157,
+    "release_ms": 58.7907,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 1.4500002,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 3.5419447,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 320.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 10.0,
+    "bias": -0.3,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 15500.0,
+    "per_voice": false,
+    "curve": [
+      -0.8958958,
+      -0.8552716,
+      -0.829222,
+      -0.8181109,
+      -0.79653245,
+      -0.71770346,
+      -0.5392267,
+      -0.27342403,
+      0.0019406412,
+      0.23047398,
+      0.48354623,
+      0.7048495,
+      0.8553303,
+      0.93883926,
+      0.9786023,
+      0.99439865,
+      0.9977463
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.5412758,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0254429,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Brass",
+    "role": "brass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Brass-Low",
+      "Brass-Hi"
+    ],
+    "source_synth_id": "ob-xf",
+    "source_synth_name": "OB-Xf",
+    "source_patch_name": "Prophet",
+    "source_sha256": "2cbd1e3e8c54068b7f61d1729a67a86be39cd3a3f39a07fef686ba84278d6459",
+    "acoustic_fingerprint": "afp1:eda4dcff70202fcd:b3b1c3ada1928c7d736a615c58565554:007cb863"
+  }
+}

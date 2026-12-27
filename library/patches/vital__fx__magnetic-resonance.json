@@ -1,0 +1,130 @@
+{
+  "name": "Magnetic Resonance",
+  "category": "FX",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.08829713,
+  "amp_vel_sens": 0.458968,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.4722247,
+    "osc1_pulse_width": 0.37904808,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.6374795,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.49709904,
+    "sub_level": 0.25279346,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.23681512,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 184.92401,
+    "resonance": 0.14068368,
+    "svf_morph": 0.0,
+    "drive": 1.534684,
+    "keytrack": 0.253638,
+    "env_mod_octaves": -0.09363544,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 11.6900625,
+    "decay_ms": 39.618134,
+    "sustain": 0.8024971,
+    "release_ms": 889.0856,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 11.6900625,
+    "decay_ms": 408.56238,
+    "sustain": 0.69298786,
+    "release_ms": 889.0856,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.95,
+    "pre_gain": 16.528255,
+    "bias": -0.026297139,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9999596,
+      -0.99952537,
+      -0.99742407,
+      -0.9917253,
+      -0.9775086,
+      -0.94101334,
+      -0.83949935,
+      -0.5520894,
+      0.0,
+      0.54205245,
+      0.83291495,
+      0.93813044,
+      0.97634196,
+      0.9912863,
+      0.99728614,
+      0.99949986,
+      0.9999575
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.09536013,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.43278512,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "FX",
+    "role": "fx",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "FX-Low",
+      "FX-Hi"
+    ],
+    "source_synth_id": "vital",
+    "source_synth_name": "Vital",
+    "source_patch_name": "Magnetic Resonance",
+    "source_pack": "Pack 2",
+    "source_sha256": "8561dc915ef32a303d706ab09436e9894185cb1a06a35470f84d708db6965bc3",
+    "acoustic_fingerprint": "afp1:cc87d47f661a2ecd:e1d0ba99928078706a67615f5d5c5c5c:00825bb1"
+  }
+}

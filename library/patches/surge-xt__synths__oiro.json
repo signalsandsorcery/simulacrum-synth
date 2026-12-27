@@ -1,0 +1,130 @@
+{
+  "name": "Oiro",
+  "category": "Synths",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.31186685,
+  "amp_vel_sens": 0.04085018,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.42083108,
+    "osc1_pulse_width": 0.16381553,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.6653218,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 3.985101,
+    "sub_level": 0.33704072,
+    "unison_voices": 1,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.11516153,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 1798.9504,
+    "resonance": 0.20246314,
+    "svf_morph": 0.0,
+    "drive": 3.2337172,
+    "keytrack": 0.96871376,
+    "env_mod_octaves": -1.0138345,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 3.8222878,
+    "decay_ms": 23.980648,
+    "sustain": 0.9833939,
+    "release_ms": 14.256315,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 3.8222878,
+    "decay_ms": 86.73367,
+    "sustain": 0.7490343,
+    "release_ms": 14.256315,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.2444347,
+    "pre_gain": 8.36656,
+    "bias": -0.032505654,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9999111,
+      -0.99895686,
+      -0.9943598,
+      -0.9820642,
+      -0.9524285,
+      -0.8823627,
+      -0.7214047,
+      -0.40766788,
+      0.0,
+      0.3967674,
+      0.7101192,
+      0.875908,
+      0.9494875,
+      0.98090017,
+      0.9939863,
+      0.9988873,
+      0.9999051
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.089838766,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.17576417,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Synths",
+    "role": "lead",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Synths-Low",
+      "Synths-Hi"
+    ],
+    "source_synth_id": "surge-xt",
+    "source_synth_name": "Surge XT",
+    "source_patch_name": "Oiro",
+    "source_pack": "Polysynths",
+    "source_sha256": "be425a9138fd222bbb9be0cd355c07ccbb99b81fb450c94b01288c1e55533a74",
+    "acoustic_fingerprint": "afp1:cda6d43f670266c9:cccbcba4a4898e79756d6057524b4848:004456bf"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "name": "IW Jupiter Synth Brass 1",
+  "category": "Brass",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.21240292,
+  "amp_vel_sens": 0.12839648,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 1.0,
+    "osc1_pulse_width": 0.2642426,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.45487303,
+    "osc2_shape": 0.624,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 5.4442163,
+    "sub_level": 0.05133294,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.27848318,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 11213.158,
+    "resonance": 0.13605325,
+    "svf_morph": 0.0,
+    "drive": 1.2072176,
+    "keytrack": 0.5581798,
+    "env_mod_octaves": 1.4968603,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 13.510777,
+    "decay_ms": 419.84363,
+    "sustain": 0.45330817,
+    "release_ms": 39.6457,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 13.510777,
+    "decay_ms": 476.66376,
+    "sustain": 0.4626887,
+    "release_ms": 39.6457,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.44149777,
+    "pre_gain": 10.516339,
+    "bias": -0.20941521,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9999439,
+      -0.99934167,
+      -0.99643147,
+      -0.9885745,
+      -0.9691944,
+      -0.9208135,
+      -0.79525125,
+      -0.49003124,
+      0.0,
+      0.4170437,
+      0.7308088,
+      0.88761824,
+      0.9547957,
+      0.9829963,
+      0.9946581,
+      0.99901235,
+      0.9999159
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.058329687,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.30104214,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Brass",
+    "role": "brass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Brass-Low",
+      "Brass-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "IW Jupiter Synth Brass 1",
+    "source_pack": "Ingo Weidner",
+    "source_sha256": "664c4845dc0b20f26baffc540aa049cb1825c12ad20f4b1783962acd9ab9349c",
+    "acoustic_fingerprint": "afp1:4da6d0ff74202fcd:b2a2b7a8a38f8e8078726a645e58534d:009ba976"
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "name": "ModPolyPad",
+  "category": "Rhythms",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.23291108,
+  "amp_vel_sens": 0.16680944,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.92780256,
+    "osc1_pulse_width": 0.45963338,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.6327522,
+    "osc2_shape": 0.624,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 5.9820395,
+    "sub_level": 0.08262927,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.85,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 337.68393,
+    "resonance": 0.28948042,
+    "svf_morph": 0.0,
+    "drive": 2.1777773,
+    "keytrack": 1.0442489,
+    "env_mod_octaves": -1.3601397,
+    "vel_mod_octaves": 0.7820155,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.55025554
+  },
+  "amp_env": {
+    "attack_ms": 26.906263,
+    "decay_ms": 127.61052,
+    "sustain": 0.5725779,
+    "release_ms": 72.55085,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 26.906263,
+    "decay_ms": 61.833717,
+    "sustain": 0.306413,
+    "release_ms": 72.55085,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.0,
+    "shape": 0.5,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": true,
+    "sync_division": "1/8"
+  },
+  "waveshaper": {
+    "mix": 0.47774303,
+    "pre_gain": 10.911742,
+    "bias": -0.112258546,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9999395,
+      -0.9992901,
+      -0.99615324,
+      -0.9876952,
+      -0.96689796,
+      -0.91537184,
+      -0.7840344,
+      -0.4760562,
+      0.0,
+      0.43623447,
+      0.7492156,
+      0.8975907,
+      0.9592206,
+      0.9847271,
+      0.9952106,
+      0.99911505,
+      0.9999246
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.5962929,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.44159457,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Rhythms",
+    "role": "perc",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Rhythms-Low",
+      "Rhythms-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "ModPolyPad",
+    "source_pack": "TREASURE TROVE!",
+    "source_sha256": "98f45126487d5a91e5aed7c1fbcbe4c33eedc033816d4f29e8d4df947fabda17",
+    "acoustic_fingerprint": "afp1:48a0d8ff741a2bcf:cab5cc9c918e86766f68615d5b5a5a5a:00afb44e"
+  }
+}

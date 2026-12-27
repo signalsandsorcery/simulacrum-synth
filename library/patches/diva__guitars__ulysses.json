@@ -1,0 +1,130 @@
+{
+  "name": "Ulysses",
+  "category": "Guitars",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.09936794,
+  "amp_vel_sens": 0.09549664,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.13424262,
+    "osc1_pulse_width": 0.7207964,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.6249798,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 5.9170094,
+    "sub_level": 0.16730966,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.46206555,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 767.436,
+    "resonance": 0.074610576,
+    "svf_morph": 0.0,
+    "drive": 1.9354124,
+    "keytrack": 0.6664461,
+    "env_mod_octaves": 0.119413376,
+    "vel_mod_octaves": 0.62495226,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 20.821857,
+    "decay_ms": 176.3989,
+    "sustain": 0.3634599,
+    "release_ms": 759.88696,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 20.821857,
+    "decay_ms": 373.74838,
+    "sustain": 0.28327605,
+    "release_ms": 759.88696,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 3.0499992,
+    "shape": 0.5,
+    "pitch_vibrato_cents": 4.369024,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 10.0,
+    "bias": 0.35,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 15500.0,
+    "per_voice": false,
+    "curve": [
+      -1.2211634,
+      -1.2028761,
+      -0.73725003,
+      -1.1106762,
+      -0.7270295,
+      -0.5410442,
+      -0.51963764,
+      -0.36695307,
+      0.03932368,
+      0.53478855,
+      0.62368774,
+      0.6543415,
+      0.9709859,
+      1.0694197,
+      1.068863,
+      1.0687516,
+      0.9878229
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.08709018,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.026562186,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Guitars",
+    "role": "plucked",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Guitars-Low",
+      "Guitars-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "Ulysses",
+    "source_pack": "6 Instruments",
+    "source_sha256": "86a385d0490fb138e422692c6a072b0790794a966f65d50ec0e4d146f14346b1",
+    "acoustic_fingerprint": "afp1:e5a4dc77f22a26cd:bbb3bba69f938e7c6f70655f59555351:00447a48"
+  }
+}

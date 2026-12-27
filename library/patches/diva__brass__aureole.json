@@ -1,0 +1,130 @@
+{
+  "name": "Aureole",
+  "category": "Brass",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.13171878,
+  "amp_vel_sens": 0.17572232,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.52390534,
+    "osc1_pulse_width": 0.77955824,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.8448649,
+    "osc2_shape": 0.624,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 17.463165,
+    "sub_level": 0.03692712,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.46984357,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 678.72784,
+    "resonance": 0.2773766,
+    "svf_morph": 0.0,
+    "drive": 1.0042043,
+    "keytrack": 0.2736683,
+    "env_mod_octaves": 1.0837808,
+    "vel_mod_octaves": 0.013462226,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.13232394
+  },
+  "amp_env": {
+    "attack_ms": 27.857214,
+    "decay_ms": 90.71796,
+    "sustain": 0.80115855,
+    "release_ms": 347.468,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 27.857214,
+    "decay_ms": 47.85431,
+    "sustain": 0.6916376,
+    "release_ms": 347.468,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 5.449997,
+    "shape": 0.5,
+    "pitch_vibrato_cents": 13.320825,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 320.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 10.0,
+    "bias": -0.3,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 15500.0,
+    "per_voice": false,
+    "curve": [
+      -0.88176477,
+      -0.8485704,
+      -0.8424885,
+      -0.8711103,
+      -0.9181833,
+      -0.9469467,
+      -0.9007606,
+      -0.6471578,
+      -0.017380731,
+      0.53233236,
+      0.83560294,
+      0.9486152,
+      0.9901177,
+      1.0062234,
+      1.0125937,
+      1.0149167,
+      1.0153953
+    ]
+  },
+  "fx": {
+    "low_shelf_db": -0.10341789,
+    "mid_peak_db": 1.4873266,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": -1.0922055,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.40408453,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.2874046,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Brass",
+    "role": "brass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Brass-Low",
+      "Brass-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "Aureole",
+    "source_pack": "2 Keys & Leads",
+    "source_sha256": "d3be1c9a2b563aa1a0ac3f233969e6cde78dcd46327fb235155da0090ce1c07b",
+    "acoustic_fingerprint": "afp1:0da6d06f546401cc:8ba1b6aca9a59e96857c6a5b4f4a4848:00baacb0"
+  }
+}

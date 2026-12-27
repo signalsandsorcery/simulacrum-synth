@@ -1,0 +1,130 @@
+{
+  "name": "Spurt",
+  "category": "Synths",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 37.680756,
+  "master_gain": 0.33721155,
+  "amp_vel_sens": 0.0007175356,
+  "accent_gain_boost": 0.021288428,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.26510656,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 3720.528,
+    "resonance": 0.1454328,
+    "svf_morph": 0.0,
+    "drive": 1.1249664,
+    "keytrack": 0.17819186,
+    "env_mod_octaves": 2.2249413,
+    "vel_mod_octaves": 0.12451813,
+    "accent_sweep_octaves": 0.7319275,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 1.6616917,
+    "decay_ms": 559.4252,
+    "sustain": 0.40763673,
+    "release_ms": 1419.0067,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 1.6616917,
+    "decay_ms": 108.91346,
+    "sustain": 0.0,
+    "release_ms": 1419.0067,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 6.1499963,
+    "shape": 0.5,
+    "pitch_vibrato_cents": 3.074412,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.6515919,
+    "pre_gain": 12.280793,
+    "bias": 0.6493459,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 16675.857,
+    "per_voice": false,
+    "curve": [
+      -0.9998286,
+      -0.99799055,
+      -0.9892042,
+      -0.9662371,
+      -0.9138166,
+      -0.8035668,
+      -0.60001296,
+      -0.30601853,
+      0.0,
+      0.48409665,
+      0.79054844,
+      0.91854846,
+      0.9682416,
+      0.98821014,
+      0.99631625,
+      0.9993203,
+      0.9999421
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.48565373,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.45,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Synths",
+    "role": "lead",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Synths-Low",
+      "Synths-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "Spurt",
+    "source_pack": "2 Keys & Leads",
+    "source_sha256": "5763d03f92bf9c7abd27fd3e877dd1b9d76775f4f1cdae5f1379856a59f3e918",
+    "acoustic_fingerprint": "afp1:adc7d43b55cb1588:8d93acaca4919588827a746f665b5048:877c64c2"
+  }
+}

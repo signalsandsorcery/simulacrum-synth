@@ -1,0 +1,130 @@
+{
+  "name": "Androids Dream",
+  "category": "Brass",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 63.883232,
+  "master_gain": 0.40795597,
+  "amp_vel_sens": 0.39188528,
+  "accent_gain_boost": 0.36221844,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.18518953,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 1603.227,
+    "resonance": 0.05999678,
+    "svf_morph": 0.0,
+    "drive": 1.2325984,
+    "keytrack": 0.3865578,
+    "env_mod_octaves": -0.4457196,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.37440684,
+    "lfo_mod_octaves": 0.30859137
+  },
+  "amp_env": {
+    "attack_ms": 6.070366,
+    "decay_ms": 107.27909,
+    "sustain": 0.9636628,
+    "release_ms": 642.79333,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 6.070366,
+    "decay_ms": 157.59755,
+    "sustain": 0.0,
+    "release_ms": 642.79333,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 2.0500002,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 4.6321306,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.2546601,
+    "pre_gain": 2.242533,
+    "bias": 0.09253794,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 18000.0,
+    "per_voice": false,
+    "curve": [
+      -0.99973196,
+      -0.99686253,
+      -0.9832672,
+      -0.94864005,
+      -0.8740633,
+      -0.73360646,
+      -0.5143235,
+      -0.24893469,
+      0.0,
+      0.26581037,
+      0.54106224,
+      0.75687045,
+      0.8879042,
+      0.9549238,
+      0.9854125,
+      0.9972721,
+      0.99976707
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.41610503,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.31139562,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Brass",
+    "role": "brass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Brass-Low",
+      "Brass-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "Androids Dream",
+    "source_pack": "2 Mono Synths",
+    "source_sha256": "9cd0b457f7f3f68c5b87bb34b3f72f08c64d481282a84355ae20a582c94b0ee2",
+    "acoustic_fingerprint": "afp1:f984dcff445b01ce:b2c3d2b3a999957e6b625752504f4f4f:81bbab9b"
+  }
+}

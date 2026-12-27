@@ -1,0 +1,130 @@
+{
+  "name": "Apophenia 2",
+  "category": "Rhythms",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.12561876,
+  "amp_vel_sens": 0.12462854,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.41862416,
+    "osc1_pulse_width": 0.1,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.6242278,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 4.1553283,
+    "sub_level": 0.25888,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.63205665,
+    "analog_drift_cents": 4.0,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 4161.51,
+    "resonance": 0.2691587,
+    "svf_morph": 0.0,
+    "drive": 2.0959682,
+    "keytrack": 0.6472086,
+    "env_mod_octaves": -0.12565911,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 800.0,
+    "decay_ms": 29.811684,
+    "sustain": 0.6055768,
+    "release_ms": 200.35304,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 68.79586,
+    "sustain": 0.12,
+    "release_ms": 200.35304,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 10.0,
+    "bias": 0.0,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 15500.0,
+    "per_voice": false,
+    "curve": [
+      -1.2098198,
+      -1.0103102,
+      -0.9959453,
+      -1.1106762,
+      -0.87215763,
+      -0.56318164,
+      -0.53148764,
+      -0.42589426,
+      0.03932368,
+      0.51053697,
+      0.62147856,
+      0.6348852,
+      0.8948428,
+      1.0694197,
+      0.89842206,
+      0.8761857,
+      1.0573901
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.4772662,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.1962597,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Rhythms",
+    "role": "perc",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Rhythms-Low",
+      "Rhythms-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "Apophenia 2",
+    "source_pack": "3 Second Nature FX",
+    "source_sha256": "20fe1c3b7d40a2c48d9c19fd8dcd78c72f5b45ae199e28a257ce28f72cbacf40",
+    "acoustic_fingerprint": "afp1:0ea2f0ef745a2ecd:b8b7ac96887c7e7f7d7879766b5d534f:00d65663"
+  }
+}

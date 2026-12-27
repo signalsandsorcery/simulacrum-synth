@@ -1,0 +1,131 @@
+{
+  "name": "HS Gravitone",
+  "category": "Strings",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.20005324,
+  "amp_vel_sens": 0.41453323,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.6755099,
+    "osc1_pulse_width": 0.38571164,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.9959483,
+    "osc2_shape": 0.624,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 7.290716,
+    "sub_level": 0.32648733,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.85,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 1693.7533,
+    "resonance": 0.025759913,
+    "svf_morph": 0.0,
+    "drive": 1.7555996,
+    "keytrack": 0.6559986,
+    "env_mod_octaves": -1.0735106,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 8.52153,
+    "decay_ms": 88.90274,
+    "sustain": 0.9681481,
+    "release_ms": 1509.9218,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 8.52153,
+    "decay_ms": 121.99333,
+    "sustain": 0.52691716,
+    "release_ms": 1509.9218,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 2.6666667,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 9.220072,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": true,
+    "sync_division": "1/8D"
+  },
+  "waveshaper": {
+    "mix": 0.44094193,
+    "pre_gain": 10.510275,
+    "bias": 0.15282781,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9999097,
+      -0.99894,
+      -0.9942693,
+      -0.981782,
+      -0.95171404,
+      -0.880787,
+      -0.7186232,
+      -0.40494668,
+      0.0,
+      0.46012747,
+      0.7706301,
+      0.90868914,
+      0.9640439,
+      0.986597,
+      0.99580514,
+      0.99922556,
+      0.999934
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.70589536,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.41351324,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Strings",
+    "role": "strings",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Strings-Low",
+      "Strings-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "HS Gravitone",
+    "source_pack": "4 DREAM SYNTH",
+    "source_sha256": "5d32b1d770bb4049806e5def633689e9c910b3c61b0098bb5fee5b4003266543",
+    "acoustic_fingerprint": "afp1:cca6d4ff761a26cd:cdc8bca29d8f87706f68635d58545352:00925686"
+  }
+}

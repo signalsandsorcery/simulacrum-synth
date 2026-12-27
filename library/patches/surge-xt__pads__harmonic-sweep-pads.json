@@ -1,0 +1,130 @@
+{
+  "name": "Harmonic Sweep (Pads)",
+  "category": "Pads",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 3.1882498,
+  "amp_vel_sens": 0.044776496,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.23906794,
+    "osc1_pulse_width": 0.15338218,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.74057215,
+    "osc2_shape": 0.624,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 16.2063,
+    "sub_level": 0.3089031,
+    "unison_voices": 1,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.13911588,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 145.64609,
+    "resonance": 0.04991617,
+    "svf_morph": 0.0,
+    "drive": 2.0313644,
+    "keytrack": 1.0404768,
+    "env_mod_octaves": -1.3045287,
+    "vel_mod_octaves": 0.02296748,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 11.864653,
+    "decay_ms": 26.714346,
+    "sustain": 1.0,
+    "release_ms": 954.1306,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 11.864653,
+    "decay_ms": 133.09633,
+    "sustain": 0.60126835,
+    "release_ms": 954.1306,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 16.150024,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 29.558582,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.65,
+    "pre_gain": 3.0,
+    "bias": 0.35,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 15500.0,
+    "per_voice": false,
+    "curve": [
+      -0.94286954,
+      -0.9513892,
+      -0.95709,
+      -0.94730306,
+      -0.89251447,
+      -0.7574139,
+      -0.53587294,
+      -0.27101672,
+      -0.02182166,
+      0.2826518,
+      0.5770701,
+      0.7905146,
+      0.90595275,
+      0.9562534,
+      0.97948456,
+      0.9979706,
+      1.0172327
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.20368895,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.26241097,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Pads",
+    "role": "pads",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Pads-Low",
+      "Pads-Hi"
+    ],
+    "source_synth_id": "surge-xt",
+    "source_synth_name": "Surge XT",
+    "source_patch_name": "Harmonic Sweep",
+    "source_pack": "Pads",
+    "source_sha256": "3bdffc28f98a2373ce15f2a2c185153e63389640b33ed353fc67e900b93bbe36",
+    "acoustic_fingerprint": "afp1:cc87dcffe71a2ecd:f7eed784706965646464646464646464:006e5699"
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "name": "Pulser",
+  "category": "Basses",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 2.6438243,
+  "amp_vel_sens": 0.15662532,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.6753456,
+    "osc1_pulse_width": 0.25211814,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.7203157,
+    "osc2_shape": 0.624,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 7.740015,
+    "sub_level": 0.087347865,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.36757895,
+    "analog_drift_cents": 4.0,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 121.13028,
+    "resonance": 0.06994705,
+    "svf_morph": 0.0,
+    "drive": 1.0874234,
+    "keytrack": 0.6235338,
+    "env_mod_octaves": -0.08731675,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 481.27304,
+    "decay_ms": 59.404697,
+    "sustain": 0.76138335,
+    "release_ms": 223.91321,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 518.36017,
+    "sustain": 0.614993,
+    "release_ms": 223.91321,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 2.5499997,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 79.46359,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.47632006,
+    "pre_gain": 10.896219,
+    "bias": -0.0724229,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9999364,
+      -0.99925256,
+      -0.99595064,
+      -0.98705554,
+      -0.9652337,
+      -0.9114644,
+      -0.77614844,
+      -0.4665882,
+      0.0,
+      0.44080096,
+      0.7534341,
+      0.89981914,
+      0.9601975,
+      0.98510724,
+      0.9953316,
+      0.99913764,
+      0.99992657
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.17451456,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.065925896,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Basses",
+    "role": "bass",
+    "registers": [
+      "Low"
+    ],
+    "desktop_categories": [
+      "Basses-Low"
+    ],
+    "source_synth_id": "vital",
+    "source_synth_name": "Vital",
+    "source_patch_name": "Pulser",
+    "source_pack": "Pack 1",
+    "source_sha256": "c38a556c06fa11a150afd726b6b1d6a425311137e911f8373bd9218ec8f40d54",
+    "acoustic_fingerprint": "afp1:5c87d4ff665a2e4d:fce0b59982746c696562616060616160:00d9569d"
+  }
+}

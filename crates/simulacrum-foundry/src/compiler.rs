@@ -75,6 +75,7 @@ impl Default for CompilerConfig {
     }
 }
 
+#[derive(Clone)]
 struct PreparedProbe {
     weight: f32,
     total_frames: usize,
@@ -104,8 +105,11 @@ pub fn compile_patch_from_probes(
         })
         .collect();
 
-    // 1. OUTER LOOP (Round 1): Symbolic Architect selects top candidate DSP topologies from forensics
+    // 1. OUTER LOOP (Round 1): Successive-Halving Topology Tournament!
+    //    Stage 1a (Scout): evaluate all 4-5 candidate DSP topologies with a fast 4-generation scout pass
+    //    so losing topologies are pruned early instead of burning 80% of compute on poor architectures.
     let candidates = architect_propose_topologies(patch_name, category, &session.forensics);
+    let use_scout = cfg.generations >= 8 && candidates.len() > 2;
 
     let mut candidate_scores = Vec::new();
     let mut best_patch: Option<PatchSpec> = None;
@@ -119,26 +123,119 @@ pub fn compile_patch_from_probes(
         stereo_width_error: 1.0,
     };
 
-    for (kind, seed_patch) in candidates {
-        let (fitted, metrics) = optimize_topology(
-            kind,
-            &seed_patch,
-            &session.forensics,
-            session.sample_rate,
-            &analyzer,
-            &prepared,
-            cfg,
-        );
-        candidate_scores.push(CandidateScore {
-            topology: kind.label().to_string(),
-            train_loss: metrics.total_loss,
-            train_stft_db: metrics.multi_res_stft_db,
-            train_erb_db: metrics.erb_envelope_db,
+    if use_scout {
+        // Fast 2-probe scout (`[C4 Mid, Articulation/Chord]`) prunes non-competitive DSP topologies quickly
+        let scout_probes: Vec<PreparedProbe> = if prepared.len() >= 5 {
+            vec![prepared[1].clone(), prepared[4].clone()]
+        } else {
+            prepared.clone()
+        };
+        let core_probes: Vec<PreparedProbe> = if prepared.len() >= 5 {
+            vec![prepared[0].clone(), prepared[1].clone(), prepared[4].clone()]
+        } else {
+            prepared.clone()
+        };
+
+        let scout_cfg = CompilerConfig {
+            generations: 3,
+            population: 8,
+            polish_steps: 0,
+        };
+        let mut scouted: Vec<(TopologyKind, PatchSpec, PerceptualMetrics)> = candidates
+            .into_iter()
+            .map(|(kind, seed_patch)| {
+                let (scout_patch, m) = optimize_topology(
+                    kind,
+                    &seed_patch,
+                    &session.forensics,
+                    session.sample_rate,
+                    &analyzer,
+                    &scout_probes,
+                    scout_cfg,
+                );
+                (kind, scout_patch, m)
+            })
+            .collect();
+
+        scouted.sort_by(|a, b| {
+            a.2.total_loss
+                .partial_cmp(&b.2.total_loss)
+                .unwrap_or(std::cmp::Ordering::Equal)
         });
-        if metrics.total_loss < best_metrics.total_loss {
-            best_metrics = metrics;
-            best_patch = Some(fitted);
-            best_kind = kind;
+
+        let leader_loss = scouted[0].2.total_loss;
+        let rem_cma_cfg = CompilerConfig {
+            generations: cfg.generations.saturating_sub(2).max(6),
+            population: cfg.population,
+            polish_steps: 0,
+        };
+        let full_polish_cfg = CompilerConfig {
+            generations: 0,
+            population: cfg.population,
+            polish_steps: cfg.polish_steps,
+        };
+
+        for (idx, (kind, scout_patch, scout_m)) in scouted.into_iter().enumerate() {
+            // Promote Top-1 plus Top-2 only if genuinely close (within 0.22 total loss of leader)
+            let (fitted, metrics) = if idx == 0 || (idx == 1 && scout_m.total_loss <= leader_loss + 0.22) {
+                let (cma_patch, _) = optimize_topology(
+                    kind,
+                    &scout_patch,
+                    &session.forensics,
+                    session.sample_rate,
+                    &analyzer,
+                    &core_probes,
+                    rem_cma_cfg,
+                );
+                // Run coordinate polish & final scoring across ALL 5 multi-octave/velocity probes
+                optimize_topology(
+                    kind,
+                    &cma_patch,
+                    &session.forensics,
+                    session.sample_rate,
+                    &analyzer,
+                    &prepared,
+                    full_polish_cfg,
+                )
+            } else {
+                (scout_patch, scout_m)
+            };
+            candidate_scores.push(CandidateScore {
+                topology: kind.label().to_string(),
+                train_loss: metrics.total_loss,
+                train_stft_db: metrics.multi_res_stft_db,
+                train_erb_db: metrics.erb_envelope_db,
+            });
+            if idx == 0 || metrics.total_loss < best_metrics.total_loss {
+                if idx == 0 || idx == 1 {
+                    best_metrics = metrics;
+                    best_patch = Some(fitted);
+                    best_kind = kind;
+                }
+            }
+        }
+    } else {
+        for (kind, seed_patch) in candidates {
+            let (fitted, metrics) = optimize_topology(
+                kind,
+                &seed_patch,
+                &session.forensics,
+                session.sample_rate,
+                &analyzer,
+                &prepared,
+                cfg,
+            );
+            candidate_scores.push(CandidateScore {
+                topology: kind.label().to_string(),
+                train_loss: metrics.total_loss,
+                train_stft_db: metrics.multi_res_stft_db,
+                train_erb_db: metrics.erb_envelope_db,
+            });
+            if metrics.total_loss < best_metrics.total_loss {
+                best_metrics = metrics;
+                best_patch = Some(fitted);
+                best_kind = kind;
+            }
         }
     }
 
@@ -161,27 +258,28 @@ pub fn compile_patch_from_probes(
         best_metrics = final_after_mut;
     }
 
-    // Run short post-mutation fine polish on continuous FX + filter + envelope balance FIRST,
-    // then run 17-knot NonlinearWaveshaper curve fitting last so custom spline knots are never overwritten!
-    let polish_cfg = CompilerConfig {
-        generations: 8,
-        population: 12,
-        polish_steps: 1,
-    };
-    let (polished, polished_metrics) = optimize_topology(
-        best_kind,
-        &winner,
-        &session.forensics,
-        session.sample_rate,
-        &analyzer,
-        &prepared,
-        polish_cfg,
-    );
-    if polished_metrics.total_loss < best_metrics.total_loss {
-        winner = polished;
-        best_metrics = polished_metrics;
+    // Only run post-mutation fine polish when `mutate_from_residual_forensics` actually modified the DSP graph
+    if !mutations.is_empty() {
+        let polish_cfg = CompilerConfig {
+            generations: 4,
+            population: 10,
+            polish_steps: 1,
+        };
+        let (polished, polished_metrics) = optimize_topology(
+            best_kind,
+            &winner,
+            &session.forensics,
+            session.sample_rate,
+            &analyzer,
+            &prepared,
+            polish_cfg,
+        );
+        if polished_metrics.total_loss < best_metrics.total_loss {
+            winner = polished;
+            best_metrics = polished_metrics;
+        }
     }
-    if session.forensics.distortion_index > 0.38 || best_metrics.erb_envelope_db > 3.8 {
+    if session.forensics.distortion_index > 0.36 || session.forensics.chord_nonlinearity > 0.16 {
         fit_waveshaper_transfer_curve(
             &mut winner,
             &session.forensics,
@@ -817,8 +915,7 @@ fn optimize_topology(
             .into_par_iter()
             .map(|vec_x| {
                 let mut p = codec.decode(seed_patch, &vec_x);
-                calibrate_master_gain(&mut p, sr, probes);
-                let m = evaluate_patch(&p, sr, analyzer, probes);
+                let m = calibrate_and_evaluate_patch(&mut p, sr, analyzer, probes);
                 (vec_x, p, m)
             })
             .collect();
@@ -873,8 +970,7 @@ fn optimize_topology(
             .into_par_iter()
             .map(|vx| {
                 let mut p = codec.decode(seed_patch, &vx);
-                calibrate_master_gain(&mut p, sr, probes);
-                let m = evaluate_patch(&p, sr, analyzer, probes);
+                let m = calibrate_and_evaluate_patch(&mut p, sr, analyzer, probes);
                 (vx, p, m)
             })
             .collect();
@@ -977,13 +1073,19 @@ fn fit_waveshaper_transfer_curve(
     probes: &[PreparedProbe],
     mutations: &mut Vec<String>,
 ) {
-    let mut best_metrics = evaluate_patch(patch, sr, analyzer, probes);
-    let initial_loss = best_metrics.total_loss;
+    // Fast 2-probe distortion evaluation subset (`[C4 Mid, Articulation/Chord]`), verified on all probes at end
+    let ws_probes: Vec<PreparedProbe> = if probes.len() >= 5 {
+        vec![probes[1].clone(), probes[4].clone()]
+    } else {
+        probes.to_vec()
+    };
+    let mut best_ws_metrics = evaluate_patch(patch, sr, analyzer, &ws_probes);
+    let initial_ws_loss = best_ws_metrics.total_loss;
 
-    // Stage A: Parallel grid over physical distortion transfer families (pre_gain × hardness × asymmetry × fold × post_lpf)
-    let gains = [2.5f32, 7.0, 18.0, 38.0];
-    let hardnesses = [1.5f32, 3.2, 5.5];
-    let biases = [-0.35f32, 0.0, 0.32, 0.55];
+    // Stage A: Parallel grid over physical distortion transfer families (pre_gain × hardness × asymmetry × fold)
+    let gains = [3.0f32, 10.0, 28.0];
+    let hardnesses = [1.8f32, 4.8];
+    let biases = [-0.30f32, 0.0, 0.35];
     let folds = [0.0f32, 0.28];
     let lpfs = [4200.0f32, 9500.0, 15_500.0];
 
@@ -1017,40 +1119,38 @@ fn fit_waveshaper_transfer_curve(
     let evaluated: Vec<(PatchSpec, PerceptualMetrics)> = candidates
         .into_par_iter()
         .map(|mut c| {
-            calibrate_master_gain(&mut c, sr, probes);
-            let m = evaluate_patch(&c, sr, analyzer, probes);
+            let m = calibrate_and_evaluate_patch(&mut c, sr, analyzer, &ws_probes);
             (c, m)
         })
         .collect();
 
     let mut improved = false;
+    let mut best_cand = patch.clone();
     for (c, m) in evaluated {
-        if m.total_loss + 0.04 < best_metrics.total_loss {
-            *patch = c;
-            best_metrics = m;
+        if m.total_loss + 0.04 < best_ws_metrics.total_loss {
+            best_cand = c;
+            best_ws_metrics = m;
             improved = true;
         }
     }
 
-    if !improved && patch.waveshaper.mix < 0.08 {
+    if !improved && best_cand.waveshaper.mix < 0.08 {
         return;
     }
 
-    // Stage B: Direct knot-basis coordinate polish on the 17-point LUT + pre_gain + post_lpf_hz!
-    // Uses 4 smooth Gaussian basis bumps across `k = 0..17` (negative rail, negative knee, positive knee, positive rail)
-    // so all 17 knots deform smoothly without creating jagged aliasing steps.
+    // Stage B: Direct knot-basis coordinate polish on the 17-point LUT + post_lpf_hz
     let centers = [2.0f32, 5.5, 10.5, 14.0];
     for step in [0.16f32, 0.07f32] {
         let mut knot_trials = Vec::new();
         for &center in &centers {
             for sign in [-1.0f32, 1.0f32] {
-                let mut c = patch.clone();
+                let mut c = best_cand.clone();
                 for k in 0..WAVESHAPER_POINTS {
                     let dist = (k as f32 - center) / 2.2;
                     let bump = (-0.5 * dist * dist).exp();
-                    c.waveshaper.curve[k] = (c.waveshaper.curve[k] + sign * step * bump).clamp(-1.25, 1.25);
+                    c.waveshaper.curve[k] =
+                        (c.waveshaper.curve[k] + sign * step * bump).clamp(-1.25, 1.25);
                 }
-                // Anchor zero crossing near center knot (k = 8)
                 let mid = c.waveshaper.curve[8];
                 for v in &mut c.waveshaper.curve {
                     *v -= mid * 0.5;
@@ -1059,7 +1159,7 @@ fn fit_waveshaper_transfer_curve(
             }
         }
         for &lpf in &lpfs {
-            let mut c = patch.clone();
+            let mut c = best_cand.clone();
             c.waveshaper.post_lpf_hz = lpf;
             knot_trials.push(c);
         }
@@ -1067,35 +1167,145 @@ fn fit_waveshaper_transfer_curve(
         let knot_eval: Vec<(PatchSpec, PerceptualMetrics)> = knot_trials
             .into_par_iter()
             .map(|mut c| {
-                calibrate_master_gain(&mut c, sr, probes);
-                let m = evaluate_patch(&c, sr, analyzer, probes);
+                let m = calibrate_and_evaluate_patch(&mut c, sr, analyzer, &ws_probes);
                 (c, m)
             })
             .collect();
 
         for (c, m) in knot_eval {
-            if m.total_loss + 0.01 < best_metrics.total_loss {
-                *patch = c;
-                best_metrics = m;
+            if m.total_loss + 0.01 < best_ws_metrics.total_loss {
+                best_cand = c;
+                best_ws_metrics = m;
                 improved = true;
             }
         }
     }
 
-    if improved && best_metrics.total_loss + 0.04 < initial_loss {
-        mutations.push(format!(
-            "Fitted 17-knot NonlinearWaveshaper (drive {:.1}x, bias {:+.2}, mix {:.0}%, post-LPF {:.0} Hz)",
-            patch.waveshaper.pre_gain,
-            patch.waveshaper.bias,
-            patch.waveshaper.mix * 100.0,
-            patch.waveshaper.post_lpf_hz
-        ));
+    if improved && best_ws_metrics.total_loss + 0.04 < initial_ws_loss {
+        // Confirm improvement on the full 5-probe training set before committing
+        let base_full = evaluate_patch(patch, sr, analyzer, probes);
+        let cand_full = evaluate_patch(&best_cand, sr, analyzer, probes);
+        if cand_full.total_loss + 0.02 < base_full.total_loss {
+            *patch = best_cand;
+            mutations.push(format!(
+                "Fitted 17-knot NonlinearWaveshaper (drive {:.1}x, bias {:+.2}, mix {:.0}%, post-LPF {:.0} Hz)",
+                patch.waveshaper.pre_gain,
+                patch.waveshaper.bias,
+                patch.waveshaper.mix * 100.0,
+                patch.waveshaper.post_lpf_hz
+            ));
+        }
     }
+}
+
+/// Fused analytical RMS gain projection + multi-probe perceptual evaluation.
+/// Reuses the calibrated reference probe render directly whenever `patch.fx.drive_mix < 1e-3`
+/// (post-gain `MasterBus` is strictly linear), eliminating a redundant synth+STFT pass on every candidate.
+fn calibrate_and_evaluate_patch(
+    patch: &mut PatchSpec,
+    sr: f32,
+    analyzer: &PerceptualAnalyzer,
+    probes: &[PreparedProbe],
+) -> PerceptualMetrics {
+    if probes.is_empty() {
+        return PerceptualMetrics {
+            total_loss: 999.0,
+            multi_res_stft_db: 99.0,
+            erb_envelope_db: 99.0,
+            timbre_cosine_sim: 0.0,
+            envelope_correlation: 0.0,
+            stereo_width_error: 1.0,
+        };
+    }
+
+    // When `probes` is `[C4, Chord]` (`len == 2`), `probes[0]` is C4; when `len >= 3`, `probes[1]` is C4.
+    let ref_idx = usize::from(probes.len() >= 3);
+    let ref_probe = &probes[ref_idx];
+
+    patch.master_gain = 0.5;
+    let Ok(mut ref_buf) =
+        SimulacrumNativeOracle::new(patch.clone()).render(sr, ref_probe.total_frames, &ref_probe.events)
+    else {
+        return PerceptualMetrics {
+            total_loss: 999.0,
+            multi_res_stft_db: 99.0,
+            erb_envelope_db: 99.0,
+            timbre_cosine_sim: 0.0,
+            envelope_correlation: 0.0,
+            stereo_width_error: 1.0,
+        };
+    };
+
+    let cand_rms = ref_buf.rms();
+    if cand_rms > 1e-4 {
+        let new_gain = (0.5 * (ref_probe.target_rms / cand_rms)).clamp(0.03, 3.2);
+        patch.master_gain = new_gain;
+        if patch.fx.drive_mix < 1e-3 {
+            let scale = new_gain / 0.5;
+            for x in &mut ref_buf.left {
+                *x *= scale;
+            }
+            for x in &mut ref_buf.right {
+                *x *= scale;
+            }
+        } else if let Ok(rerendered) = SimulacrumNativeOracle::new(patch.clone()).render(
+            sr,
+            ref_probe.total_frames,
+            &ref_probe.events,
+        ) {
+            ref_buf = rerendered;
+        }
+    }
+    let _ = ref_idx;
+
+    let oracle = SimulacrumNativeOracle::new(patch.clone());
+    let mut total_w = 0.0f32;
+    let mut acc = PerceptualMetrics {
+        total_loss: 0.0,
+        multi_res_stft_db: 0.0,
+        erb_envelope_db: 0.0,
+        timbre_cosine_sim: 0.0,
+        envelope_correlation: 0.0,
+        stereo_width_error: 0.0,
+    };
+
+    for (idx, p) in probes.iter().enumerate() {
+        let m = if idx == ref_idx {
+            analyzer.compare(&p.target, &ref_buf)
+        } else {
+            let Ok(buf) = oracle.render(sr, p.total_frames, &p.events) else {
+                return PerceptualMetrics {
+                    total_loss: 999.0,
+                    multi_res_stft_db: 99.0,
+                    erb_envelope_db: 99.0,
+                    timbre_cosine_sim: 0.0,
+                    envelope_correlation: 0.0,
+                    stereo_width_error: 1.0,
+                };
+            };
+            analyzer.compare(&p.target, &buf)
+        };
+        acc.total_loss += m.total_loss * p.weight;
+        acc.multi_res_stft_db += m.multi_res_stft_db * p.weight;
+        acc.erb_envelope_db += m.erb_envelope_db * p.weight;
+        acc.timbre_cosine_sim += m.timbre_cosine_sim * p.weight;
+        acc.envelope_correlation += m.envelope_correlation * p.weight;
+        acc.stereo_width_error += m.stereo_width_error * p.weight;
+        total_w += p.weight;
+    }
+
+    let inv = 1.0 / total_w.max(1e-5);
+    acc.total_loss *= inv;
+    acc.multi_res_stft_db *= inv;
+    acc.erb_envelope_db *= inv;
+    acc.timbre_cosine_sim *= inv;
+    acc.envelope_correlation *= inv;
+    acc.stereo_width_error *= inv;
+    acc
 }
 
 impl PrecomputedTarget {
     pub(crate) fn target_mean_erb(&self, band: usize) -> f32 {
-        // Expose linear mean ERB amplitude safely inside foundry crate
         self.mean_erb_at(band)
     }
 }

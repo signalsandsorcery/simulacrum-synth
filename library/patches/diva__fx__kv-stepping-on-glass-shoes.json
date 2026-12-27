@@ -1,0 +1,130 @@
+{
+  "name": "KV Stepping on Glass Shoes",
+  "category": "FX",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.13771708,
+  "amp_vel_sens": 0.2263259,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.49099913,
+    "osc1_pulse_width": 0.43273273,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.6744539,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 1.7094251,
+    "sub_level": 0.103742644,
+    "unison_voices": 1,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.11913668,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.14,
+    "attack_burst_ms": 14.0,
+    "bandpass_hz": 2800.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 1669.734,
+    "resonance": 0.47029588,
+    "svf_morph": 0.0,
+    "drive": 1.1811373,
+    "keytrack": 1.0196733,
+    "env_mod_octaves": 1.24002,
+    "vel_mod_octaves": 0.4031634,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 1.6341178,
+    "decay_ms": 112.527695,
+    "sustain": 0.07237831,
+    "release_ms": 12.3077135,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 1.6341178,
+    "decay_ms": 42.733585,
+    "sustain": 0.12,
+    "release_ms": 12.3077135,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.95,
+    "pre_gain": 18.479904,
+    "bias": -0.111441284,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9999689,
+      -0.9996339,
+      -0.99801165,
+      -0.99360037,
+      -0.9825205,
+      -0.95358616,
+      -0.8693757,
+      -0.60204136,
+      0.0,
+      0.55991846,
+      0.84449375,
+      0.9431726,
+      0.9783781,
+      0.992052,
+      0.9975266,
+      0.99954426,
+      0.9999612
+    ]
+  },
+  "fx": {
+    "low_shelf_db": -1.7403976,
+    "mid_peak_db": -4.808806,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": -0.7898075,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.0114130955,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.2109658,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "FX",
+    "role": "fx",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "FX-Low",
+      "FX-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "KV Stepping on Glass Shoes",
+    "source_pack": "TREASURE TROVE!",
+    "source_sha256": "69b41d2c5921af020ee40e48f8cff5af28e432b21db87102945a38682515d744",
+    "acoustic_fingerprint": "afp1:e4a4f8d7f8aa2edd:c2b9a6a98f98867e766d68605c585756:00448705"
+  }
+}

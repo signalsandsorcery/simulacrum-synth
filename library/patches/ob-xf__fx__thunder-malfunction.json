@@ -1,0 +1,129 @@
+{
+  "name": "Thunder Malfunction",
+  "category": "FX",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.15541396,
+  "amp_vel_sens": 0.9794399,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.34848726,
+    "osc1_pulse_width": 0.3299247,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.5606616,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 2.9967642,
+    "sub_level": 0.07809861,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.7180181,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 1373.7534,
+    "resonance": 0.49880365,
+    "svf_morph": 0.0,
+    "drive": 0.96163523,
+    "keytrack": 0.25305614,
+    "env_mod_octaves": 0.9658747,
+    "vel_mod_octaves": 0.081479214,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 800.0,
+    "decay_ms": 25.442131,
+    "sustain": 0.80400395,
+    "release_ms": 319.86996,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 48.12284,
+    "sustain": 1.0,
+    "release_ms": 319.86996,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 10.0,
+    "bias": -0.3,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 15500.0,
+    "per_voice": false,
+    "curve": [
+      -1.1080565,
+      -0.96241826,
+      -1.1081465,
+      -1.0352995,
+      -1.0611161,
+      -0.70804036,
+      -0.6552811,
+      -0.56974834,
+      -0.04194526,
+      0.41856652,
+      0.5569147,
+      0.5799855,
+      0.82332045,
+      1.1080546,
+      0.80082273,
+      0.74860764,
+      0.9933283
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.63978904,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.030811915,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "FX",
+    "role": "fx",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "FX-Low",
+      "FX-Hi"
+    ],
+    "source_synth_id": "ob-xf",
+    "source_synth_name": "OB-Xf",
+    "source_patch_name": "Thunder Malfunction",
+    "source_sha256": "207184c395d57bd1312b03a9f12843f1c61ac0c536dceba0b4b9d393835b8510",
+    "acoustic_fingerprint": "afp1:1fc7f02f764425ec:908e8e91969b9f9b8a7a6f6964605d5a:00e256ff"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "name": "Maximum Drive",
+  "category": "Basses",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.8064775,
+  "amp_vel_sens": 0.32626435,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.27216366,
+    "osc1_pulse_width": 0.26772565,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.5616826,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 3.5368798,
+    "sub_level": 0.12020451,
+    "unison_voices": 1,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.14010185,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 167.09982,
+    "resonance": 0.16578026,
+    "svf_morph": 0.0,
+    "drive": 1.7880423,
+    "keytrack": 1.1,
+    "env_mod_octaves": 0.61447144,
+    "vel_mod_octaves": 0.03127548,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 74.88732,
+    "decay_ms": 128.6405,
+    "sustain": 0.88814735,
+    "release_ms": 9.375093,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 210.22073,
+    "sustain": 0.12,
+    "release_ms": 9.375093,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.6723065,
+    "pre_gain": 13.034252,
+    "bias": -0.012417137,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.99994427,
+      -0.99934566,
+      -0.9964529,
+      -0.9886424,
+      -0.9693723,
+      -0.92123723,
+      -0.7961364,
+      -0.49116078,
+      0.0,
+      0.48655075,
+      0.7925039,
+      0.91949314,
+      0.9686395,
+      0.9883624,
+      0.9963644,
+      0.99932927,
+      0.9999429
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.12591475,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.16865195,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Basses",
+    "role": "bass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Basses-Low",
+      "Basses-Hi"
+    ],
+    "source_synth_id": "vital",
+    "source_synth_name": "Vital",
+    "source_patch_name": "Maximum Drive",
+    "source_pack": "Pack 2",
+    "source_sha256": "c9c8e4b5382324b00e2162c1df64032da4a4ab5a92be5d03b6e3fb5e5b6facb5",
+    "acoustic_fingerprint": "afp1:4d84d4ff644927cd:e3e5ddb2a2a58e7a6e5c4f46403e3e3d:008f99cc"
+  }
+}

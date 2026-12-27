@@ -1,0 +1,130 @@
+{
+  "name": "SAW Scream my name [AF]",
+  "category": "Synths",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.49794587,
+  "amp_vel_sens": 0.18722342,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.4405722,
+    "osc1_pulse_width": 0.2159673,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.6685136,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 3.174817,
+    "sub_level": 0.27626947,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.85,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 16000.0,
+    "resonance": 0.25701976,
+    "svf_morph": 0.0,
+    "drive": 2.3765283,
+    "keytrack": 0.68335736,
+    "env_mod_octaves": 0.4813409,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 66.77723,
+    "decay_ms": 29.35115,
+    "sustain": 0.96779114,
+    "release_ms": 32.039787,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 38.777905,
+    "sustain": 0.6671143,
+    "release_ms": 32.039787,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 28.0,
+    "bias": 0.35,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -1.1150846,
+      -1.1278063,
+      -0.7240546,
+      -1.1919453,
+      -0.91292876,
+      -0.7978866,
+      -0.7764801,
+      -0.55285245,
+      -0.04194526,
+      0.547984,
+      0.6987576,
+      0.7604204,
+      1.0892396,
+      1.1914661,
+      1.1918534,
+      1.1919309,
+      1.1110326
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.746735,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.44296622,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Synths",
+    "role": "lead",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Synths-Low",
+      "Synths-Hi"
+    ],
+    "source_synth_id": "serum",
+    "source_synth_name": "Serum",
+    "source_patch_name": "SAW Scream my name [AF]",
+    "source_pack": "Misc",
+    "source_sha256": "7d83842bb4bf1308bd43eda63a5ec191af9b6d8aa7cddaf9828d5be292c05cb4",
+    "acoustic_fingerprint": "afp1:0c86f06f744827cc:b8b6a7aa9798908a82776c61574f4844:00bf71aa"
+  }
+}

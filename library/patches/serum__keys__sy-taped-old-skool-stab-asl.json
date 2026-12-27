@@ -1,0 +1,130 @@
+{
+  "name": "SY Taped Old Skool Stab [ASL]",
+  "category": "Keys",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.92267466,
+  "amp_vel_sens": 0.09524504,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.5210897,
+    "osc1_pulse_width": 0.19655961,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.86428887,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 1.4861414,
+    "sub_level": 0.32839346,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.65958196,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.14,
+    "attack_burst_ms": 14.0,
+    "bandpass_hz": 2800.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 1222.1908,
+    "resonance": 0.15590076,
+    "svf_morph": 0.0,
+    "drive": 1.6535435,
+    "keytrack": 0.22440965,
+    "env_mod_octaves": 0.65170455,
+    "vel_mod_octaves": 0.2714968,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 12.550683,
+    "decay_ms": 160.56277,
+    "sustain": 0.07839019,
+    "release_ms": 345.28992,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 12.550683,
+    "decay_ms": 68.043,
+    "sustain": 0.05113009,
+    "release_ms": 345.28992,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 10.0,
+    "bias": 0.35,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 4200.0,
+    "per_voice": false,
+    "curve": [
+      -0.998004,
+      -0.99740934,
+      -0.9945354,
+      -0.98677546,
+      -0.96762824,
+      -0.91979027,
+      -0.7953667,
+      -0.4914577,
+      -0.0019406412,
+      0.58764786,
+      0.8383154,
+      0.8914181,
+      0.8782387,
+      0.85110337,
+      0.83990806,
+      0.85727024,
+      0.8960665
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.48991752,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.20374948,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Keys",
+    "role": "keys",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Keys-Low",
+      "Keys-Hi"
+    ],
+    "source_synth_id": "serum",
+    "source_synth_name": "Serum",
+    "source_patch_name": "SY Taped Old Skool Stab [ASL]",
+    "source_pack": "Synth",
+    "source_sha256": "6657f67dc082f9e07cf7443786843740cef821326cefd0b77370c45b3e2b9079",
+    "acoustic_fingerprint": "afp1:e5a4d8f7f03a2acd:d5bbb6aaab9b94847d74645347424141:0058840d"
+  }
+}

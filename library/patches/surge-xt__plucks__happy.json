@@ -1,0 +1,130 @@
+{
+  "name": "Happy",
+  "category": "Plucks",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.22168604,
+  "amp_vel_sens": 0.0,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.779429,
+    "osc1_pulse_width": 0.34081614,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.7425701,
+    "osc2_shape": 0.624,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 4.836843,
+    "sub_level": 0.13811791,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.28387243,
+    "analog_drift_cents": 4.0,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 598.4437,
+    "resonance": 0.02,
+    "svf_morph": 0.0,
+    "drive": 1.3586755,
+    "keytrack": 0.703795,
+    "env_mod_octaves": 0.51014566,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 3.2866826,
+    "decay_ms": 129.0593,
+    "sustain": 0.9573104,
+    "release_ms": 1099.7048,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 3.2866826,
+    "decay_ms": 105.267075,
+    "sustain": 0.12,
+    "release_ms": 1099.7048,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.7499976,
+    "shape": 0.5,
+    "pitch_vibrato_cents": 4.7371354,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.33860475,
+    "pre_gain": 9.393869,
+    "bias": 0.2855247,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9998745,
+      -0.99852705,
+      -0.9920583,
+      -0.97493404,
+      -0.93467253,
+      -0.8445914,
+      -0.6590871,
+      -0.35160458,
+      0.0,
+      0.45293704,
+      0.76435465,
+      0.9054914,
+      0.96266496,
+      0.9860642,
+      0.9956359,
+      0.99919415,
+      0.99993134
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.10648506,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.36204097,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Plucks",
+    "role": "plucked",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Plucks-Low",
+      "Plucks-Hi"
+    ],
+    "source_synth_id": "surge-xt",
+    "source_synth_name": "Surge XT",
+    "source_patch_name": "Happy",
+    "source_pack": "Plucks",
+    "source_sha256": "5c9471e0b49002cb4878814c632ce08b60f2a8c23e328e7198abf4ebb966e64c",
+    "acoustic_fingerprint": "afp1:cda6d43f470667c9:b2bcd4b7ac948d7567635a5754535251:004456bf"
+  }
+}

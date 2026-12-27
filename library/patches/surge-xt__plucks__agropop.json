@@ -1,0 +1,130 @@
+{
+  "name": "Agropop",
+  "category": "Plucks",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.12628372,
+  "amp_vel_sens": 0.32244483,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.37631267,
+    "osc1_pulse_width": 0.31789201,
+    "pwm_depth": 0.38,
+    "osc2_level": 0.803161,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 4.6277018,
+    "sub_level": 0.089344986,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.32058272,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.14,
+    "attack_burst_ms": 14.0,
+    "bandpass_hz": 2800.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 1289.8474,
+    "resonance": 0.2734064,
+    "svf_morph": 0.0,
+    "drive": 1.1627061,
+    "keytrack": 0.8573589,
+    "env_mod_octaves": 1.8062415,
+    "vel_mod_octaves": 1.1025574,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 9.193284,
+    "decay_ms": 248.24368,
+    "sustain": 0.060938492,
+    "release_ms": 587.5723,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 9.193284,
+    "decay_ms": 288.19882,
+    "sustain": 0.12,
+    "release_ms": 587.5723,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 6.449996,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 9.479681,
+    "amp_tremolo": 0.18599796,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.46535555,
+    "pre_gain": 10.776606,
+    "bias": -0.43874997,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.99995756,
+      -0.999502,
+      -0.99729735,
+      -0.99132204,
+      -0.9764369,
+      -0.9383644,
+      -0.83344585,
+      -0.54285014,
+      0.0,
+      0.39266822,
+      0.70577514,
+      0.8733796,
+      0.9483251,
+      0.9804383,
+      0.99383795,
+      0.9988596,
+      0.9999028
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 1.1255764,
+    "mid_peak_db": -0.6294266,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": -0.016243966,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.276945,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.11719644,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Plucks",
+    "role": "plucked",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Plucks-Low",
+      "Plucks-Hi"
+    ],
+    "source_synth_id": "surge-xt",
+    "source_synth_name": "Surge XT",
+    "source_patch_name": "Agropop",
+    "source_pack": "Hi",
+    "source_sha256": "42dc47c7e24a816e7b5b974a4c26abc87063b7caa7f26b15c29b6dc345002914",
+    "acoustic_fingerprint": "afp1:e6a0f8d7f02a2edf:9e999e988f827f7977757371706f6e6d:00658e08"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "name": "FMR Mini Classic Bass 2",
+  "category": "Basses",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 66.85191,
+  "master_gain": 0.36807603,
+  "amp_vel_sens": 0.015182781,
+  "accent_gain_boost": 0.010235846,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.5681778,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 1755.5238,
+    "resonance": 0.23612483,
+    "svf_morph": 0.0,
+    "drive": 3.0268946,
+    "keytrack": 0.12732977,
+    "env_mod_octaves": 1.34831,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.63566566,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 6.548206,
+    "decay_ms": 62.151524,
+    "sustain": 0.6071926,
+    "release_ms": 139.52414,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 6.548206,
+    "decay_ms": 311.3062,
+    "sustain": 0.0,
+    "release_ms": 139.52414,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 8.349996,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 17.690842,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 320.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.5743991,
+    "pre_gain": 4.982305,
+    "bias": 0.18024862,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 15122.558,
+    "per_voice": false,
+    "curve": [
+      -0.9998407,
+      -0.9981319,
+      -0.98995376,
+      -0.9685059,
+      -0.9191759,
+      -0.81379306,
+      -0.61402357,
+      -0.31628948,
+      0.0,
+      0.35761732,
+      0.66629547,
+      0.8492354,
+      0.9369279,
+      0.9758535,
+      0.992357,
+      0.9985829,
+      0.9998792
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 5.7333627,
+    "mid_peak_db": 0.687454,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": 1.327043,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.0,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Basses",
+    "role": "bass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Basses-Low",
+      "Basses-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "FMR Mini Classic Bass 2",
+    "source_pack": "Fernando's hardware factory",
+    "source_sha256": "20dfdcd5290339893fce1d1e59d24383c7a9c62b5cc90a513f3a51fdd4b14695",
+    "acoustic_fingerprint": "afp1:fd85dcbbc1db0588:cecdc6ab9e988b7f776d635a5048413c:b66556b8"
+  }
+}

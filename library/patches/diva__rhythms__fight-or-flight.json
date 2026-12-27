@@ -1,0 +1,130 @@
+{
+  "name": "Fight-Or-Flight",
+  "category": "Rhythms",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.07344209,
+  "amp_vel_sens": 0.13662152,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.53721446,
+    "osc1_pulse_width": 0.34974843,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.7549977,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 7.6070156,
+    "sub_level": 0.29767138,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.45206547,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 16000.0,
+    "resonance": 0.29918778,
+    "svf_morph": 0.0,
+    "drive": 2.4782145,
+    "keytrack": 0.39968687,
+    "env_mod_octaves": 0.70963883,
+    "vel_mod_octaves": 0.44416955,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 20.162697,
+    "decay_ms": 62.678658,
+    "sustain": 0.946752,
+    "release_ms": 8.991418,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 20.162697,
+    "decay_ms": 358.07675,
+    "sustain": 0.12,
+    "release_ms": 8.991418,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.95,
+    "pre_gain": 19.5,
+    "bias": 0.1379394,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9999595,
+      -0.9995246,
+      -0.99741954,
+      -0.9917111,
+      -0.9774708,
+      -0.9409195,
+      -0.8392835,
+      -0.5517553,
+      0.0,
+      0.60612696,
+      0.87162125,
+      0.9544985,
+      0.98287946,
+      0.99373406,
+      0.9980535,
+      0.99964154,
+      0.9999695
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.2276476,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.24416526,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Rhythms",
+    "role": "perc",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Rhythms-Low",
+      "Rhythms-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "Fight-Or-Flight",
+    "source_pack": "1 Experimental FX (A-H)",
+    "source_sha256": "cc43393aefd8e47393f0108ddfd96b8dc8c1c45df30131ebaef4500fef09053e",
+    "acoustic_fingerprint": "afp1:0d86f46f764027cc:9ea7aba498948e877d706c69645c5654:00af5bd6"
+  }
+}

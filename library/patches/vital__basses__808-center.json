@@ -1,0 +1,130 @@
+{
+  "name": "808 Center",
+  "category": "Basses",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.84958845,
+  "amp_vel_sens": 0.11144467,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.47870877,
+    "osc1_pulse_width": 0.18011066,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.7054795,
+    "osc2_shape": 0.624,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 12.050774,
+    "sub_level": 0.25363058,
+    "unison_voices": 1,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.000015393694,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 95.219696,
+    "resonance": 0.14887504,
+    "svf_morph": 0.0,
+    "drive": 1.389529,
+    "keytrack": 0.66131026,
+    "env_mod_octaves": 1.1547785,
+    "vel_mod_octaves": 0.13241626,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 10.553303,
+    "decay_ms": 41.007423,
+    "sustain": 0.98194534,
+    "release_ms": 686.61444,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 10.553303,
+    "decay_ms": 212.85526,
+    "sustain": 0.12,
+    "release_ms": 686.61444,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 1.3500001,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 15.036311,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 10.0,
+    "bias": 0.0,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 15500.0,
+    "per_voice": false,
+    "curve": [
+      -0.99996233,
+      -0.99955744,
+      -0.99759746,
+      -0.99227786,
+      -0.9789804,
+      -0.94467366,
+      -0.8479983,
+      -0.5655284,
+      0.0,
+      0.5655284,
+      0.8479983,
+      0.94467366,
+      0.9789804,
+      0.99227786,
+      0.99759746,
+      0.99955744,
+      0.99996233
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.01694196,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.32482684,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Basses",
+    "role": "bass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Basses-Low",
+      "Basses-Hi"
+    ],
+    "source_synth_id": "vital",
+    "source_synth_name": "Vital",
+    "source_patch_name": "808 Center",
+    "source_pack": "Pack 2",
+    "source_sha256": "d8cf6506cb7c2d486454920c5a706b3262c73ad4823e75dae0ba69cfb0b6528f",
+    "acoustic_fingerprint": "afp1:cd87d47f671a26cd:fffbc5b39d86736459534f4d4d4c4c4c:006e5bc3"
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "name": "Bongolei",
+  "category": "Percussion",
+  "source_family_hint": "fm_4op_harmonic_ep",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.117981754,
+  "amp_vel_sens": 0.7572112,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "fm_operators",
+    "ops": [
+      {
+        "ratio": 14.0,
+        "detune_hz": 0.5,
+        "level": 0.19812576,
+        "carrier_mix": 0.0,
+        "vel_sens": 0.16766371,
+        "key_rate_scale": 0.45,
+        "env": {
+          "attack_ms": 1.2,
+          "decay_ms": 43.978893,
+          "sustain": 0.05,
+          "release_ms": 80.0,
+          "curve": 0.25
+        }
+      },
+      {
+        "ratio": 1.0,
+        "detune_hz": 0.0,
+        "level": 1.0,
+        "carrier_mix": 0.85,
+        "vel_sens": 1.0,
+        "key_rate_scale": 0.25,
+        "env": {
+          "attack_ms": 1.3783306,
+          "decay_ms": 268.7044,
+          "sustain": 0.0,
+          "release_ms": 15.725534,
+          "curve": 0.32
+        }
+      },
+      {
+        "ratio": 2.0,
+        "detune_hz": -0.6,
+        "level": 2.5847633,
+        "carrier_mix": 0.0,
+        "vel_sens": 0.14251415,
+        "key_rate_scale": 0.3,
+        "env": {
+          "attack_ms": 10.0,
+          "decay_ms": 59.563145,
+          "sustain": 0.00006430641,
+          "release_ms": 8.0,
+          "curve": 0.3
+        }
+      },
+      {
+        "ratio": 1.0,
+        "detune_hz": 0.8,
+        "level": 0.95,
+        "carrier_mix": 1.0,
+        "vel_sens": 1.0,
+        "key_rate_scale": 0.2,
+        "env": {
+          "attack_ms": 1.3783306,
+          "decay_ms": 268.7044,
+          "sustain": 0.0,
+          "release_ms": 15.725534,
+          "curve": 0.32
+        }
+      }
+    ],
+    "feedback_op0": 0.09390561,
+    "routing_weights": [
+      1.0,
+      0.15,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_svf2_pole",
+    "cutoff_hz": 7555.0864,
+    "resonance": 0.11402431,
+    "svf_morph": 0.0,
+    "drive": 1.05,
+    "keytrack": 1.0461859,
+    "env_mod_octaves": 3.9145546,
+    "vel_mod_octaves": 0.5,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.13081929
+  },
+  "amp_env": {
+    "attack_ms": 1.3783306,
+    "decay_ms": 268.7044,
+    "sustain": 0.0,
+    "release_ms": 15.725534,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 1.3783306,
+    "decay_ms": 59.563145,
+    "sustain": 0.00006430641,
+    "release_ms": 15.725534,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 0.75000006,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.22498164,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.65,
+    "pre_gain": 3.0,
+    "bias": -0.3,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 15500.0,
+    "per_voice": false,
+    "curve": [
+      -0.85158324,
+      -0.7959996,
+      -0.77194166,
+      -0.7904787,
+      -0.8355955,
+      -0.87030584,
+      -0.8383407,
+      -0.6055858,
+      0.0018193512,
+      0.5333225,
+      0.8251383,
+      0.932507,
+      0.9718102,
+      0.9872332,
+      0.9934337,
+      0.9957228,
+      0.9961959
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.50124335,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.15200458,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Percussion",
+    "role": "perc",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Percussion-Low",
+      "Percussion-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "Bongolei",
+    "source_pack": "6 FX & Hits",
+    "source_sha256": "1841b92962be9dffeb0f3778f5fb231b3ffe6a785326f1f7fab9584e47d8779a",
+    "acoustic_fingerprint": "afp1:e2a0f8d7fa3a2edd:be9d9397888479787473706f6f6e6e6e:00588400"
+  }
+}

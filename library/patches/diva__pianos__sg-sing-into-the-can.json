@@ -1,0 +1,130 @@
+{
+  "name": "SG Sing Into The Can",
+  "category": "Pianos",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.27161062,
+  "amp_vel_sens": 0.94762576,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.62400514,
+    "osc1_pulse_width": 0.1,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.63244355,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 4.0063086,
+    "sub_level": 0.29267874,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.74354327,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 1544.8574,
+    "resonance": 0.199317,
+    "svf_morph": 0.0,
+    "drive": 2.1164892,
+    "keytrack": 1.0839492,
+    "env_mod_octaves": 1.031342,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 22.855404,
+    "decay_ms": 196.2429,
+    "sustain": 0.14111139,
+    "release_ms": 27.522001,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 22.855404,
+    "decay_ms": 198.19063,
+    "sustain": 0.22986363,
+    "release_ms": 27.522001,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 10.0,
+    "bias": 0.0,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 15500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9876282,
+      -0.77610993,
+      -1.1226283,
+      -0.75605154,
+      -0.7170617,
+      -0.6713277,
+      -0.5085108,
+      -0.2429613,
+      0.04194526,
+      0.33102253,
+      0.6002925,
+      0.7503877,
+      0.76202196,
+      0.75653064,
+      1.0839655,
+      0.71198523,
+      0.91076934
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.6527294,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.15850548,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Pianos",
+    "role": "keys",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Pianos-Low",
+      "Pianos-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "SG Sing Into The Can",
+    "source_pack": "Sjoerd van Geffen",
+    "source_sha256": "824c9e579e1d826bb7f6c96ac0db0420ce125735f3ad7ba812411e78a84777bb",
+    "acoustic_fingerprint": "afp1:e7a4f0f7f02a2acd:afafa49c9d969f7f8077685f59555352:007c9d3b"
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "name": "Best Friend",
+  "category": "Synths",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.55541366,
+  "amp_vel_sens": 0.051695794,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.3579911,
+    "osc1_pulse_width": 0.1,
+    "pwm_depth": 0.081778,
+    "osc2_level": 0.55344635,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 4.6684275,
+    "sub_level": 0.1840615,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.36522192,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 1462.2595,
+    "resonance": 0.16850036,
+    "svf_morph": 0.0,
+    "drive": 2.1039643,
+    "keytrack": 0.81348324,
+    "env_mod_octaves": -0.1288588,
+    "vel_mod_octaves": 0.080435984,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 13.87608,
+    "decay_ms": 45.363052,
+    "sustain": 0.51707006,
+    "release_ms": 177.01608,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 13.87608,
+    "decay_ms": 714.2162,
+    "sustain": 0.5426205,
+    "release_ms": 177.01608,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.0,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.162645,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": true,
+    "sync_division": "1/8"
+  },
+  "waveshaper": {
+    "mix": 0.5817853,
+    "pre_gain": 12.046749,
+    "bias": 0.029894527,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 4200.0,
+    "per_voice": false,
+    "curve": [
+      -0.9579917,
+      -0.9573078,
+      -0.95402294,
+      -0.9453556,
+      -0.9247164,
+      -0.8751312,
+      -0.7511272,
+      -0.4664519,
+      -0.04194526,
+      0.38937983,
+      0.6685731,
+      0.8006655,
+      0.881717,
+      0.94563085,
+      0.9929249,
+      1.0214769,
+      1.0348543
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.7797006,
+    "mid_peak_db": -3.6880262,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": -0.15344322,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.3091161,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.20449455,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Synths",
+    "role": "lead",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Synths-Low",
+      "Synths-Hi"
+    ],
+    "source_synth_id": "vital",
+    "source_synth_name": "Vital",
+    "source_patch_name": "Best Friend",
+    "source_pack": "Pack 2",
+    "source_sha256": "ee287e8c74fba32692dd473d4e713ef152d6b64c1de4aac0f41ee6e04166a46b",
+    "acoustic_fingerprint": "afp1:cda4dc7f760a27cd:dfc7c7ccb4b081816759524a4642403e:0044568a"
+  }
+}

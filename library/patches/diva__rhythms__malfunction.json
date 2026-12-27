@@ -1,0 +1,130 @@
+{
+  "name": "Malfunction",
+  "category": "Rhythms",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.35055897,
+  "amp_vel_sens": 0.33995488,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.48292252,
+    "osc1_pulse_width": 0.17725009,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.6754061,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 2.853127,
+    "sub_level": 0.24211772,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.6870641,
+    "analog_drift_cents": 4.0,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 778.26215,
+    "resonance": 0.1819452,
+    "svf_morph": 0.0,
+    "drive": 2.776204,
+    "keytrack": 0.3940903,
+    "env_mod_octaves": -0.64333916,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 19.843458,
+    "decay_ms": 39.925095,
+    "sustain": 0.4290328,
+    "release_ms": 161.83101,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 19.843458,
+    "decay_ms": 70.07271,
+    "sustain": 0.39550692,
+    "release_ms": 161.83101,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 1.6500002,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 38.750977,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 28.0,
+    "bias": 0.0,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9419247,
+      -0.7304189,
+      -1.0770149,
+      -0.7108262,
+      -0.6733989,
+      -0.6327057,
+      -0.48286638,
+      -0.24384853,
+      -0.0018193512,
+      0.23252995,
+      0.44603318,
+      0.5494025,
+      0.5287631,
+      0.5109197,
+      0.854535,
+      0.5305132,
+      0.7972964
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.62204844,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.30318522,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Rhythms",
+    "role": "perc",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Rhythms-Low",
+      "Rhythms-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "Malfunction",
+    "source_pack": "4 Rhythmic",
+    "source_sha256": "0225034941fd92660ea53191b854a89e42d96a74422d185e8184608b9dfbe10f",
+    "acoustic_fingerprint": "afp1:cda6f4ff741a26cd:ccd9c4b3a29592737a5c57524c4a4949:00765b65"
+  }
+}

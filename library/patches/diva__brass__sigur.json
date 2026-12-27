@@ -1,0 +1,130 @@
+{
+  "name": "Sigur",
+  "category": "Brass",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.33433604,
+  "amp_vel_sens": 0.8711438,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.84100795,
+    "osc1_pulse_width": 0.34685302,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.65365446,
+    "osc2_shape": 0.624,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 3.7891438,
+    "sub_level": 0.14455867,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.7801929,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 148.63474,
+    "resonance": 0.08400102,
+    "svf_morph": 0.0,
+    "drive": 1.3751838,
+    "keytrack": 0.46638384,
+    "env_mod_octaves": -1.1973765,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 36.77594,
+    "decay_ms": 26.65728,
+    "sustain": 0.80337095,
+    "release_ms": 32.17934,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 36.77594,
+    "decay_ms": 111.66999,
+    "sustain": 0.5811119,
+    "release_ms": 32.17934,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.35420433,
+    "pre_gain": 9.564047,
+    "bias": 0.07477384,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.99991053,
+      -0.99895,
+      -0.9943232,
+      -0.98195,
+      -0.9521393,
+      -0.88172424,
+      -0.7202755,
+      -0.4065604,
+      0.0,
+      0.43274382,
+      0.7459496,
+      0.895851,
+      0.9584549,
+      0.98442876,
+      0.99511546,
+      0.99909747,
+      0.9999231
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.6437732,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.40640816,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Brass",
+    "role": "brass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Brass-Low",
+      "Brass-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "Sigur",
+    "source_pack": "5 Pads & Colours",
+    "source_sha256": "cc181a0038226f023f4c3f92311a819fb2f17eefc5ca11ae3a8d0904671a4634",
+    "acoustic_fingerprint": "afp1:0e87f46f76582e4d:ceb18279777676767676767676767676:00bb5694"
+  }
+}

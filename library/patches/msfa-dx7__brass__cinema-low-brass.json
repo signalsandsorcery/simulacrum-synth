@@ -1,0 +1,130 @@
+{
+  "name": "Cinema Low Brass",
+  "category": "Brass",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.53799933,
+  "amp_vel_sens": 0.58003855,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.38887107,
+    "osc1_pulse_width": 0.2876402,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.81013614,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 11.463054,
+    "sub_level": 0.2808658,
+    "unison_voices": 1,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 4.0,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 190.84088,
+    "resonance": 0.25200737,
+    "svf_morph": 0.0,
+    "drive": 2.5433614,
+    "keytrack": 1.0909036,
+    "env_mod_octaves": 0.595788,
+    "vel_mod_octaves": 1.5434054,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.17737153
+  },
+  "amp_env": {
+    "attack_ms": 53.963943,
+    "decay_ms": 52.161385,
+    "sustain": 0.7531897,
+    "release_ms": 121.31432,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 133.70782,
+    "sustain": 0.12,
+    "release_ms": 121.31432,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 2.8499994,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 8.796831,
+    "amp_tremolo": 0.38235518,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.0,
+    "pre_gain": 1.0,
+    "bias": 0.0,
+    "pre_hpf_hz": 30.0,
+    "post_lpf_hz": 16000.0,
+    "per_voice": false,
+    "curve": [
+      -1.0,
+      -0.875,
+      -0.75,
+      -0.625,
+      -0.5,
+      -0.375,
+      -0.25,
+      -0.125,
+      0.0,
+      0.125,
+      0.25,
+      0.375,
+      0.5,
+      0.625,
+      0.75,
+      0.875,
+      1.0
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 1.0,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.0,
+    "chorus_mix": 0.0,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Brass",
+    "role": "brass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Brass-Low",
+      "Brass-Hi"
+    ],
+    "source_synth_id": "msfa-dx7",
+    "source_synth_name": "MSFA DX7",
+    "source_patch_name": "Cinema Low Brass",
+    "source_pack": "FM Brass",
+    "source_sha256": "1e9be7e5e992a7bb25440b72ce4c00e6c18fdbfcca11d01b5bcc739e583054ef",
+    "acoustic_fingerprint": "afp1:c4a4dcff761a2ecd:cbc1bfa397817a6b6765636261616160:00767158"
+  }
+}

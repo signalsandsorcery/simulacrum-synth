@@ -1,0 +1,130 @@
+{
+  "name": "Cabinet Office",
+  "category": "Soundscapes",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.049287543,
+  "amp_vel_sens": 0.11431352,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.41769117,
+    "osc1_pulse_width": 0.29537985,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.88056016,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.48657808,
+    "sub_level": 0.07454049,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.4236096,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 982.3281,
+    "resonance": 0.18900628,
+    "svf_morph": 0.0,
+    "drive": 2.5850148,
+    "keytrack": 0.7078482,
+    "env_mod_octaves": -1.3330216,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 800.0,
+    "decay_ms": 33.182304,
+    "sustain": 0.8729025,
+    "release_ms": 411.303,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 75.528915,
+    "sustain": 1.0,
+    "release_ms": 411.303,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 8.949998,
+    "shape": 0.5,
+    "pitch_vibrato_cents": 9.0882,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 10.0,
+    "bias": 0.0,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 4200.0,
+    "per_voice": false,
+    "curve": [
+      -1.1735717,
+      -0.97962785,
+      -0.97636855,
+      -1.1080546,
+      -0.88831586,
+      -0.59207326,
+      -0.56037927,
+      -0.44205248,
+      0.04194526,
+      0.5301137,
+      0.65216094,
+      0.6711333,
+      0.9332762,
+      1.1085339,
+      0.93770564,
+      0.91550314,
+      1.096713
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.43498617,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.4167345,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Soundscapes",
+    "role": "atmospheres",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Soundscapes-Low",
+      "Soundscapes-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "Cabinet Office",
+    "source_pack": "2 Pads",
+    "source_sha256": "4fa49db4e3ac573b1f9f6c186b1a32f4d2609f4feb53e50a69710bcb9ae1d069",
+    "acoustic_fingerprint": "afp1:1cc7d46f760825ed:a7a9afa9a08b7c6f6a69686868686868:00dc56ff"
+  }
+}

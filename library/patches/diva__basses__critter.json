@@ -1,0 +1,131 @@
+{
+  "name": "Critter",
+  "category": "Basses",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 171.57721,
+  "master_gain": 1.0306772,
+  "amp_vel_sens": 0.40152454,
+  "accent_gain_boost": 0.052849233,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.7942491,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 483.67728,
+    "resonance": 0.11115238,
+    "svf_morph": 0.0,
+    "drive": 1.4175248,
+    "keytrack": 0.8598956,
+    "env_mod_octaves": 1.122545,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.3754002,
+    "lfo_mod_octaves": 0.94334966
+  },
+  "amp_env": {
+    "attack_ms": 1.6379498,
+    "decay_ms": 84.356186,
+    "sustain": 0.4816688,
+    "release_ms": 2000.0,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 1.6379498,
+    "decay_ms": 18.0,
+    "sustain": 0.0,
+    "release_ms": 2000.0,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 2.0,
+    "shape": 0.5,
+    "pitch_vibrato_cents": 31.6386,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": true,
+    "sync_division": "1/4"
+  },
+  "waveshaper": {
+    "mix": 0.3026247,
+    "pre_gain": 2.1054652,
+    "bias": 0.13549262,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 15067.921,
+    "per_voice": false,
+    "curve": [
+      -0.9997028,
+      -0.99652326,
+      -0.981498,
+      -0.9435205,
+      -0.86306,
+      -0.71585417,
+      -0.49491596,
+      -0.23713562,
+      0.0,
+      0.2613008,
+      0.5340341,
+      0.7508867,
+      0.88440543,
+      0.95335156,
+      0.98487836,
+      0.9971703,
+      0.9997583
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 2.6502686,
+    "mid_peak_db": -1.3496969,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": 0.006408405,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.13192375,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.4493459,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Basses",
+    "role": "bass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Basses-Low",
+      "Basses-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "Critter",
+    "source_pack": "1 Basses",
+    "source_sha256": "14d68850534893db33168f13e92f71fed56d3164dec68b4b9c582e12d1d976c1",
+    "acoustic_fingerprint": "afp1:ed85dc9fe91b26c9:f8efd5aa9071695e5c5b5a5a5a5a5a5a:8558566a"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "name": "FMR Mini Sync + FM Bells",
+  "category": "Bells",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.34209415,
+  "amp_vel_sens": 0.17758341,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.3676385,
+    "osc1_pulse_width": 0.3759007,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.6582302,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 2.0396192,
+    "sub_level": 0.045953315,
+    "unison_voices": 1,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 1.7336149e-7,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 1348.8569,
+    "resonance": 0.022231592,
+    "svf_morph": 0.0,
+    "drive": 1.2283943,
+    "keytrack": 0.56210595,
+    "env_mod_octaves": 0.6882534,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 23.035728,
+    "decay_ms": 984.4662,
+    "sustain": 0.67190444,
+    "release_ms": 680.5531,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 23.035728,
+    "decay_ms": 325.1458,
+    "sustain": 0.49575612,
+    "release_ms": 680.5531,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 2.5499997,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 3.1529005,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 320.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 10.0,
+    "bias": 0.35,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 15500.0,
+    "per_voice": false,
+    "curve": [
+      -1.2211634,
+      -0.92175454,
+      -0.9272312,
+      -0.6473238,
+      -0.5700454,
+      -0.45455724,
+      -0.28333238,
+      -0.10483814,
+      0.03932368,
+      0.24925387,
+      0.4591746,
+      0.57800764,
+      0.5999468,
+      0.6572858,
+      1.068863,
+      0.7781562,
+      1.0687337
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.007819396,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.2716609,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Bells",
+    "role": "bells",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Bells-Low",
+      "Bells-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "FMR Mini Sync + FM Bells",
+    "source_pack": "Fernando's hardware factory",
+    "source_sha256": "efbd77a043b95e3023e754582a6f573a3d05e7061df8b22372c3a951d061ed74",
+    "acoustic_fingerprint": "afp1:eda6d4fff06803cd:c4c6b8baae9c9d8679706052473f3b39:0082997e"
+  }
+}

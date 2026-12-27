@@ -1,0 +1,130 @@
+{
+  "name": "HS I cant believe its not analogue",
+  "category": "Keys",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.114353694,
+  "amp_vel_sens": 0.11751869,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.45784783,
+    "osc1_pulse_width": 0.42486686,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.74660575,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 4.025508,
+    "sub_level": 0.37026903,
+    "unison_voices": 1,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 2.7392556e-7,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 1862.509,
+    "resonance": 0.10635635,
+    "svf_morph": 0.0,
+    "drive": 2.0274534,
+    "keytrack": 0.6584679,
+    "env_mod_octaves": -1.4133276,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 82.100716,
+    "decay_ms": 187.24954,
+    "sustain": 0.992651,
+    "release_ms": 395.6542,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 794.0683,
+    "sustain": 0.55931455,
+    "release_ms": 395.6542,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.9070184,
+    "pre_gain": 15.594747,
+    "bias": -0.015988516,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.99995583,
+      -0.9994806,
+      -0.997182,
+      -0.99095535,
+      -0.9754644,
+      -0.9359725,
+      -0.8280477,
+      -0.5348309,
+      0.0,
+      0.5287491,
+      0.8238622,
+      0.9340982,
+      0.97469926,
+      0.99066633,
+      0.9970912,
+      0.9994638,
+      0.99995434
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.026843488,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.21623555,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Keys",
+    "role": "keys",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Keys-Low",
+      "Keys-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "HS I cant believe its not analogue",
+    "source_pack": "3 POLY SYNTH",
+    "source_sha256": "45492dc462caa0be56fc8e73e08a27a39fb5deb8deba48e893fdbb77cbb8d5d9",
+    "acoustic_fingerprint": "afp1:0e86f4ef74582fcd:bfbebda29c9992857d70655f564d463f:00da568f"
+  }
+}

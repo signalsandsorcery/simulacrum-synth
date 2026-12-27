@@ -1,0 +1,130 @@
+{
+  "name": "Tremor",
+  "category": "Rhythms",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 3.2,
+  "amp_vel_sens": 0.053053267,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.54094183,
+    "osc1_pulse_width": 0.10904379,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.51289845,
+    "osc2_shape": 0.624,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 10.920324,
+    "sub_level": 0.2543967,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.33562142,
+    "analog_drift_cents": 4.0,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 55.0,
+    "resonance": 0.20656139,
+    "svf_morph": 0.0,
+    "drive": 2.7580302,
+    "keytrack": 0.9771381,
+    "env_mod_octaves": 0.21430945,
+    "vel_mod_octaves": 0.022771455,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.11918566
+  },
+  "amp_env": {
+    "attack_ms": 7.913895,
+    "decay_ms": 32.51028,
+    "sustain": 0.6018205,
+    "release_ms": 530.89417,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 7.913895,
+    "decay_ms": 115.35844,
+    "sustain": 0.12,
+    "release_ms": 530.89417,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 2.6499996,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.7275738,
+    "pre_gain": 13.637169,
+    "bias": 0.04668765,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.99994296,
+      -0.9993297,
+      -0.9963671,
+      -0.98837095,
+      -0.9686618,
+      -0.91954607,
+      -0.79261374,
+      -0.48668924,
+      0.0,
+      0.5042811,
+      0.8061898,
+      0.9259917,
+      0.9713572,
+      0.989399,
+      0.99669176,
+      0.99938995,
+      0.9999481
+    ]
+  },
+  "fx": {
+    "low_shelf_db": -1.0943499,
+    "mid_peak_db": -0.18976237,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": -0.051795386,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.132158,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.3950002,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Rhythms",
+    "role": "perc",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Rhythms-Low",
+      "Rhythms-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "Tremor",
+    "source_pack": "5 FX",
+    "source_sha256": "a4973ddea757ca0a90b4fe35b10ec2f27368a6114f3e66d6e0adc38067df94bb",
+    "acoustic_fingerprint": "afp1:e4a4dcdfee1a2edd:ffddb77d6f6968686868686868686868:00655b3d"
+  }
+}

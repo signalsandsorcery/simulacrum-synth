@@ -1,0 +1,130 @@
+{
+  "name": "FMR JunoJupiter 65 Funk B (MW PWM)",
+  "category": "Plucks",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.21060905,
+  "amp_vel_sens": 0.15071619,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.47776973,
+    "osc1_pulse_width": 0.19342452,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.7432743,
+    "osc2_shape": 0.624,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 7.4173207,
+    "sub_level": 0.4676822,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.21151948,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 14275.966,
+    "resonance": 0.3014908,
+    "svf_morph": 0.0,
+    "drive": 2.1236918,
+    "keytrack": 0.35756895,
+    "env_mod_octaves": 0.565758,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.36878818
+  },
+  "amp_env": {
+    "attack_ms": 57.609135,
+    "decay_ms": 21.982174,
+    "sustain": 0.984489,
+    "release_ms": 17.096508,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 954.7135,
+    "sustain": 0.8373676,
+    "release_ms": 17.096508,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 1.6500002,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 3.8159,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 320.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.65,
+    "pre_gain": 3.0,
+    "bias": 0.35,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 15500.0,
+    "per_voice": false,
+    "curve": [
+      -1.1035084,
+      -1.1377603,
+      -1.1337805,
+      -1.0695349,
+      -0.933365,
+      -0.7264475,
+      -0.47232372,
+      -0.21767566,
+      -0.0019406412,
+      0.27023834,
+      0.5481849,
+      0.7633067,
+      0.89246225,
+      0.9580353,
+      0.98774993,
+      0.99928826,
+      1.0017142
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.08179331,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.24129233,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Plucks",
+    "role": "plucked",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Plucks-Low",
+      "Plucks-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "FMR JunoJupiter 65 Funk B (MW PWM)",
+    "source_pack": "Fernando's hardware factory",
+    "source_sha256": "89f7ba582150de003cc75316b6403583175655acec36ae72baed75f78ab866f1",
+    "acoustic_fingerprint": "afp1:0c87d46f764827cd:b6b7a9a2988a7f777870666966615b56:00c056d6"
+  }
+}

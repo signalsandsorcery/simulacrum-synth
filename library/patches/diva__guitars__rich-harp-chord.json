@@ -1,0 +1,130 @@
+{
+  "name": "Rich Harp - chord",
+  "category": "Guitars",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.113979,
+  "amp_vel_sens": 0.6076454,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.39943478,
+    "osc1_pulse_width": 0.7959092,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.85298383,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 19.834457,
+    "sub_level": 0.12062959,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.4734448,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 1247.3466,
+    "resonance": 0.10818194,
+    "svf_morph": 0.0,
+    "drive": 1.0818675,
+    "keytrack": 0.89325416,
+    "env_mod_octaves": 3.1959229,
+    "vel_mod_octaves": 0.14521183,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 2.2014139,
+    "decay_ms": 59.92193,
+    "sustain": 0.8225801,
+    "release_ms": 431.72757,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 2.2014139,
+    "decay_ms": 67.74485,
+    "sustain": 0.12,
+    "release_ms": 431.72757,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 1.8500003,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 5.440849,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 140.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.48996234,
+    "pre_gain": 11.045044,
+    "bias": 0.048435617,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.99992645,
+      -0.9991365,
+      -0.9953253,
+      -0.9850877,
+      -0.9601472,
+      -0.8997043,
+      -0.75321573,
+      -0.44056287,
+      0.0,
+      0.4580749,
+      0.76885325,
+      0.9077882,
+      0.9636563,
+      0.9864474,
+      0.99575764,
+      0.9992167,
+      0.9999333
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.17087896,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.28407192,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Guitars",
+    "role": "plucked",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Guitars-Low",
+      "Guitars-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "Rich Harp - chord",
+    "source_pack": "1 Keys",
+    "source_sha256": "8b1928cef42ac444496d13ef67f8a78ab4cc3ba8d433fb2c29dfd701fa772fa4",
+    "acoustic_fingerprint": "afp1:8da6d43f770667cd:acb3b8b1a48f937a7765615d5a585656:00586bb6"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "name": "JS Kitchen Sync",
+  "category": "Guitars",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 105.40346,
+  "master_gain": 0.448003,
+  "amp_vel_sens": 0.07636376,
+  "accent_gain_boost": 0.5702795,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.21692984,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 1195.2759,
+    "resonance": 0.17087184,
+    "svf_morph": 0.0,
+    "drive": 2.2167988,
+    "keytrack": 0.8288249,
+    "env_mod_octaves": 0.96916723,
+    "vel_mod_octaves": 0.58067286,
+    "accent_sweep_octaves": 1.4811214,
+    "lfo_mod_octaves": 0.09672023
+  },
+  "amp_env": {
+    "attack_ms": 7.147033,
+    "decay_ms": 207.07048,
+    "sustain": 0.7267851,
+    "release_ms": 720.3835,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 7.147033,
+    "decay_ms": 102.42925,
+    "sustain": 0.0,
+    "release_ms": 720.3835,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 1.9500003,
+    "shape": 0.5,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.5255634,
+    "pre_gain": 8.210938,
+    "bias": -0.17761856,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 17837.693,
+    "per_voice": false,
+    "curve": [
+      -0.99991804,
+      -0.9990384,
+      -0.9947978,
+      -0.9834335,
+      -0.9559099,
+      -0.89011085,
+      -0.73533905,
+      -0.42166066,
+      0.0,
+      0.37786868,
+      0.6896236,
+      0.86375976,
+      0.9438493,
+      0.97864985,
+      0.99326193,
+      0.9987521,
+      0.9998936
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.66144377,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.45,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Guitars",
+    "role": "plucked",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Guitars-Low",
+      "Guitars-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "JS Kitchen Sync",
+    "source_pack": "TREASURE TROVE!",
+    "source_sha256": "3d1fb206e2c60d96d487742c7bce9dc2086a50287ada64d55efc658180cfc7a9",
+    "acoustic_fingerprint": "afp1:fd85dcbfc54b0188:acd1cea4a5908b806e71635b554e4a47:817699c8"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "name": "TH Let's talk about it",
+  "category": "FX",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.48882422,
+  "amp_vel_sens": 0.0,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.24336495,
+    "osc1_pulse_width": 0.20375264,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.69806033,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 5.5844293,
+    "sub_level": 0.075560175,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.7015776,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 596.9735,
+    "resonance": 0.10773699,
+    "svf_morph": 0.0,
+    "drive": 1.0125072,
+    "keytrack": 0.7446746,
+    "env_mod_octaves": -0.05969286,
+    "vel_mod_octaves": 0.05441718,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 175.99521,
+    "decay_ms": 308.33777,
+    "sustain": 0.3650218,
+    "release_ms": 652.91473,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 420.87024,
+    "sustain": 0.26771596,
+    "release_ms": 652.91473,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 1.8500003,
+    "shape": 0.5,
+    "pitch_vibrato_cents": 54.376316,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 320.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 10.0,
+    "bias": 0.0,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 15500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9476254,
+      -0.7361196,
+      -1.0827155,
+      -0.7165255,
+      -0.67908686,
+      -0.63831586,
+      -0.4880426,
+      -0.2470793,
+      0.0019406412,
+      0.25630313,
+      0.51501566,
+      0.6976159,
+      0.7810531,
+      0.8569409,
+      1.2388343,
+      0.87653446,
+      1.0495864
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.4103382,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.377232,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "FX",
+    "role": "fx",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "FX-Low",
+      "FX-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "TH Let's talk about it",
+    "source_pack": "TREASURE TROVE!",
+    "source_sha256": "e3c54693640698c6b7953b4c0fe3ea8d94cebef3f2ee5e261933c079516ae05e",
+    "acoustic_fingerprint": "afp1:e9a4dcff741a2fcf:c5dedbc8ba8b835e5b57535150504f4f:009b9c44"
+  }
+}

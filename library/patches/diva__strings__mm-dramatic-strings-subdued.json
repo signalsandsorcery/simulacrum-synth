@@ -1,0 +1,131 @@
+{
+  "name": "MM Dramatic Strings Subdued",
+  "category": "Strings",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.09781773,
+  "amp_vel_sens": 0.99082917,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.4493378,
+    "osc1_pulse_width": 0.2879169,
+    "pwm_depth": 0.17027405,
+    "osc2_level": 0.72731835,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 3.9121592,
+    "sub_level": 0.013473867,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.4175828,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 1425.3193,
+    "resonance": 0.24605528,
+    "svf_morph": 0.0,
+    "drive": 1.4520347,
+    "keytrack": 0.904391,
+    "env_mod_octaves": 0.4476024,
+    "vel_mod_octaves": 0.003273413,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 293.35608,
+    "decay_ms": 28.234425,
+    "sustain": 0.9985917,
+    "release_ms": 271.9485,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 525.164,
+    "sustain": 0.12,
+    "release_ms": 271.9485,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 6.0,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 18.327263,
+    "amp_tremolo": 0.4088409,
+    "delay_onset_ms": 320.0,
+    "tempo_sync": true,
+    "sync_division": "1/8T"
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 10.0,
+    "bias": -0.3,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 15500.0,
+    "per_voice": false,
+    "curve": [
+      -0.78102326,
+      -0.9921173,
+      -1.14624,
+      -0.7545205,
+      -0.67539996,
+      -0.6524789,
+      -0.5253144,
+      -0.27697048,
+      -0.0018193512,
+      0.21547055,
+      0.42171368,
+      0.5351742,
+      0.5271763,
+      0.49598902,
+      0.7825602,
+      0.5254092,
+      0.64269716
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.36889082,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.1220758,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Strings",
+    "role": "strings",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Strings-Low",
+      "Strings-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "MM Dramatic Strings Subdued",
+    "source_pack": "4 DREAM SYNTH",
+    "source_sha256": "7098a1f25529a99f5ab5605f28d0081842345f352cb53abb3847a73f860a3a1a",
+    "acoustic_fingerprint": "afp1:1dc6f06f764425cc:98a1a9a6a09895857a7367625e5c5c5b:00d17adb"
+  }
+}

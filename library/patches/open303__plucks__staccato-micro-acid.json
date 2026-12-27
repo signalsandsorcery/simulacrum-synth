@@ -1,0 +1,130 @@
+{
+  "name": "Staccato Micro-Acid",
+  "category": "Plucks",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 26.62492,
+  "master_gain": 2.0561962,
+  "amp_vel_sens": 0.07146539,
+  "accent_gain_boost": 0.9401233,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.15814117,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 381.00406,
+    "resonance": 0.41677874,
+    "svf_morph": 0.0,
+    "drive": 1.9196618,
+    "keytrack": 0.3048242,
+    "env_mod_octaves": 3.1358447,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 2.497645,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 0.6,
+    "decay_ms": 833.8477,
+    "sustain": 0.1590419,
+    "release_ms": 15.136971,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 0.6,
+    "decay_ms": 438.41245,
+    "sustain": 0.0,
+    "release_ms": 15.136971,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 0.35,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.29478925,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.17253678,
+    "pre_gain": 1.0956174,
+    "bias": -0.047858894,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 15208.618,
+    "per_voice": false,
+    "curve": [
+      -0.9994932,
+      -0.9940903,
+      -0.9690372,
+      -0.90895647,
+      -0.79447,
+      -0.6174332,
+      -0.39971405,
+      -0.18370427,
+      0.0,
+      0.17747085,
+      0.387842,
+      0.6037689,
+      0.7838487,
+      0.9031689,
+      0.9668593,
+      0.9936572,
+      0.99945563
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.10820932,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Plucks",
+    "role": "plucked",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Plucks-Low",
+      "Plucks-Hi"
+    ],
+    "source_synth_id": "open303",
+    "source_synth_name": "Open303",
+    "source_patch_name": "Staccato Micro-Acid",
+    "source_pack": "acid-arp-pluck",
+    "source_sha256": "b1410583a7ace056de9e8acad0045c3bbcdbe1c4ce174f9009496b5e5a86d596",
+    "acoustic_fingerprint": "afp1:e9a49f9fc83b93cf:c9b8c7c0b5a1998774584d4a49484848:821ab630"
+  }
+}

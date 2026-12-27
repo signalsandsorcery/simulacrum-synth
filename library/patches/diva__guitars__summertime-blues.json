@@ -1,0 +1,130 @@
+{
+  "name": "Summertime Blues",
+  "category": "Guitars",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.16107425,
+  "amp_vel_sens": 0.55701625,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.36270005,
+    "osc1_pulse_width": 0.8348093,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.78143424,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 6.2014923,
+    "sub_level": 0.24370071,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.541925,
+    "analog_drift_cents": 4.0,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.14,
+    "attack_burst_ms": 14.0,
+    "bandpass_hz": 2800.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 669.124,
+    "resonance": 0.1357273,
+    "svf_morph": 0.0,
+    "drive": 2.1320856,
+    "keytrack": 0.62835616,
+    "env_mod_octaves": 3.1037169,
+    "vel_mod_octaves": 0.8432903,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 10.28411,
+    "decay_ms": 186.65219,
+    "sustain": 0.56102437,
+    "release_ms": 154.28738,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 10.28411,
+    "decay_ms": 354.3448,
+    "sustain": 0.12,
+    "release_ms": 154.28738,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 10.0,
+    "bias": -0.3,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 15500.0,
+    "per_voice": false,
+    "curve": [
+      -0.85140914,
+      -0.79396135,
+      -0.7610414,
+      -0.75680065,
+      -0.7520458,
+      -0.6918972,
+      -0.5276414,
+      -0.2699532,
+      0.0018193512,
+      0.22909793,
+      0.481821,
+      0.7030464,
+      0.8535132,
+      0.9370201,
+      0.9767829,
+      0.9925793,
+      0.9959269
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.18041785,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Guitars",
+    "role": "plucked",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Guitars-Low",
+      "Guitars-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "Summertime Blues",
+    "source_pack": "6 Instruments",
+    "source_sha256": "dad0df0271b6d1f84e898d43663afce6aae34b78348f85570da2add83b0cc6f3",
+    "acoustic_fingerprint": "afp1:e5a4dc7ff22a26cd:c0b8bea79c8d8780746e66625953504c:00588169"
+  }
+}

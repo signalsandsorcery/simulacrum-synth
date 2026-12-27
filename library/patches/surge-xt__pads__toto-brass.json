@@ -1,0 +1,130 @@
+{
+  "name": "Toto Brass",
+  "category": "Pads",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.30083627,
+  "amp_vel_sens": 0.13450384,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.4389626,
+    "osc1_pulse_width": 0.3903579,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.61785674,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 3.234331,
+    "sub_level": 0.30419075,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.54802424,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 2040.4678,
+    "resonance": 0.14243288,
+    "svf_morph": 0.0,
+    "drive": 2.3280327,
+    "keytrack": 1.1,
+    "env_mod_octaves": -0.89786243,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 68.53795,
+    "decay_ms": 102.798325,
+    "sustain": 0.90345556,
+    "release_ms": 183.7739,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 568.2024,
+    "sustain": 0.4917642,
+    "release_ms": 183.7739,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 1.6500002,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 6.781417,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.65,
+    "pre_gain": 3.0,
+    "bias": -0.3,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 4200.0,
+    "per_voice": false,
+    "curve": [
+      -0.8196987,
+      -1.018071,
+      -1.1468093,
+      -0.71633446,
+      -0.594282,
+      -0.5422101,
+      -0.4147897,
+      -0.1944033,
+      0.04194526,
+      0.23228319,
+      0.4398039,
+      0.58726865,
+      0.6356544,
+      0.65818864,
+      0.96694666,
+      0.687144,
+      0.749142
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.41764277,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.18919073,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Pads",
+    "role": "pads",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Pads-Low",
+      "Pads-Hi"
+    ],
+    "source_synth_id": "surge-xt",
+    "source_synth_name": "Surge XT",
+    "source_patch_name": "Toto Brass",
+    "source_pack": "Brass",
+    "source_sha256": "361a3ae4d54246813b75e8e5190239611661d052e8e3836d1f0123d44f105b71",
+    "acoustic_fingerprint": "afp1:4da6d4ff74082bcd:bfc5b9a79e968c7e7a695e5854525150:0098967d"
+  }
+}

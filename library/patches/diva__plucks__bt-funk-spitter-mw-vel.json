@@ -1,0 +1,130 @@
+{
+  "name": "BT funk spitter (mw+vel)",
+  "category": "Plucks",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 179.44962,
+  "master_gain": 1.0747463,
+  "amp_vel_sens": 0.06567955,
+  "accent_gain_boost": 0.360773,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.04530698,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.14,
+    "attack_burst_ms": 14.0,
+    "bandpass_hz": 2800.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 309.25925,
+    "resonance": 0.17153092,
+    "svf_morph": 0.0,
+    "drive": 1.520375,
+    "keytrack": 0.5887217,
+    "env_mod_octaves": 2.7004404,
+    "vel_mod_octaves": 1.3728375,
+    "accent_sweep_octaves": 0.26654664,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 1.8960817,
+    "decay_ms": 79.11747,
+    "sustain": 0.38458526,
+    "release_ms": 40.59117,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 1.8960817,
+    "decay_ms": 210.2035,
+    "sustain": 0.0,
+    "release_ms": 40.59117,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.2742788,
+    "pre_gain": 1.1053674,
+    "bias": 0.353001,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 16265.444,
+    "per_voice": false,
+    "curve": [
+      -0.99922585,
+      -0.9910122,
+      -0.9538085,
+      -0.8699218,
+      -0.7268505,
+      -0.5360515,
+      -0.3326797,
+      -0.1494899,
+      0.0,
+      0.19592299,
+      0.4225297,
+      0.6428056,
+      0.8134516,
+      0.9189988,
+      0.9727527,
+      0.9948236,
+      0.9995565
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 3.7239177,
+    "mid_peak_db": 1.2109444,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": -0.012423388,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.050849482,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Plucks",
+    "role": "plucked",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Plucks-Low",
+      "Plucks-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "BT funk spitter (mw+vel)",
+    "source_pack": "Bigtone eco bank",
+    "source_sha256": "85729ad8fdba7924775cb1c24a0b79b93626718e045096e4fe8f406cb53d4937",
+    "acoustic_fingerprint": "afp1:e9849d9ee99b23cb:d5d0c6ad9d998475675d575353535353:b6585b47"
+  }
+}

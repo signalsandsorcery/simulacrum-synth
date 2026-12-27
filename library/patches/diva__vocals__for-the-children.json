@@ -1,0 +1,130 @@
+{
+  "name": "For the Children",
+  "category": "Vocals",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.15373352,
+  "amp_vel_sens": 0.15897149,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.35329697,
+    "osc1_pulse_width": 0.42294136,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.6078588,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 5.445873,
+    "sub_level": 0.0,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.85,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 6030.659,
+    "resonance": 0.20303372,
+    "svf_morph": 0.0,
+    "drive": 2.2443972,
+    "keytrack": 0.8583914,
+    "env_mod_octaves": 4.548776,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 42.153988,
+    "decay_ms": 79.34106,
+    "sustain": 0.17500173,
+    "release_ms": 12.7387295,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 1015.8454,
+    "sustain": 0.12,
+    "release_ms": 12.7387295,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 28.0,
+    "bias": -0.3,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 15500.0,
+    "per_voice": false,
+    "curve": [
+      -0.7428398,
+      -0.95394635,
+      -1.1081465,
+      -0.71681356,
+      -0.63924223,
+      -0.6212701,
+      -0.5065714,
+      -0.28246453,
+      -0.04194526,
+      0.14422198,
+      0.3480222,
+      0.50820863,
+      0.5906941,
+      0.65770954,
+      1.0056095,
+      0.7512687,
+      0.82600087
+    ]
+  },
+  "fx": {
+    "low_shelf_db": -1.2262917,
+    "mid_peak_db": 0.3263109,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": -0.10842074,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.7277703,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.2357064,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Vocals",
+    "role": "vocals",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Vocals-Low",
+      "Vocals-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "For the Children",
+    "source_pack": "4 Polysynths & Voices",
+    "source_sha256": "44e9443a417bff299e57fdd7a18fcb4db4ddf344fa5c8ddd5d9921eebefcc3bb",
+    "acoustic_fingerprint": "afp1:86a6f07776206ecd:9f8b9c949787957f8b7976726663615d:0082765a"
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "name": "Conga",
+  "category": "Percussion",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 1.8293352,
+  "amp_vel_sens": 0.88138855,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.6228956,
+    "osc1_pulse_width": 0.5243818,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.8822603,
+    "osc2_shape": 0.624,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 16.553581,
+    "sub_level": 0.15049301,
+    "unison_voices": 1,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 4.0,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.14,
+    "attack_burst_ms": 14.0,
+    "bandpass_hz": 2800.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 55.0,
+    "resonance": 0.099074945,
+    "svf_morph": 0.0,
+    "drive": 1.1510662,
+    "keytrack": 0.91945356,
+    "env_mod_octaves": -0.6419723,
+    "vel_mod_octaves": 0.17265518,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 8.875689,
+    "decay_ms": 314.04608,
+    "sustain": 0.0,
+    "release_ms": 54.804752,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 8.875689,
+    "decay_ms": 50.316284,
+    "sustain": 0.013065348,
+    "release_ms": 54.804752,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 0.35,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.3145632,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.7557656,
+    "pre_gain": 13.9447155,
+    "bias": 0.16334198,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9999344,
+      -0.99922955,
+      -0.99582654,
+      -0.9866644,
+      -0.9642187,
+      -0.9090957,
+      -0.77143437,
+      -0.4610608,
+      0.0,
+      0.5237503,
+      0.82036155,
+      0.9325174,
+      0.9740517,
+      0.9904214,
+      0.99701405,
+      0.99944955,
+      0.9999531
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.053879216,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.046485383,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Percussion",
+    "role": "perc",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Percussion-Low",
+      "Percussion-Hi"
+    ],
+    "source_synth_id": "ob-xf",
+    "source_synth_name": "OB-Xf",
+    "source_patch_name": "Conga",
+    "source_sha256": "6dd9e21bed1b053f9c1ec8ad0621d952aa7a67cb147f0edf77a8cfbb69d1c2ca",
+    "acoustic_fingerprint": "afp1:e6a0f8d7f83e6edd:bcb8af867b7874727170707070706f6f:0044a103"
+  }
+}

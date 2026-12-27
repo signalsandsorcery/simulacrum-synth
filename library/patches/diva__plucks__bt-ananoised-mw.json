@@ -1,0 +1,131 @@
+{
+  "name": "BT ananoised (mw)",
+  "category": "Plucks",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.22828707,
+  "amp_vel_sens": 0.26600984,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.21060476,
+    "osc1_pulse_width": 0.3160053,
+    "pwm_depth": 0.18701424,
+    "osc2_level": 0.8885704,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 6.7783527,
+    "sub_level": 0.30856362,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.5574955,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 2212.489,
+    "resonance": 0.2564893,
+    "svf_morph": 0.0,
+    "drive": 1.1986953,
+    "keytrack": 0.2504307,
+    "env_mod_octaves": -0.6926131,
+    "vel_mod_octaves": 1.3353115,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 1.5059577,
+    "decay_ms": 181.8938,
+    "sustain": 0.1135545,
+    "release_ms": 648.80206,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 1.5059577,
+    "decay_ms": 318.467,
+    "sustain": 0.10991165,
+    "release_ms": 648.80206,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.0,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 15.614753,
+    "amp_tremolo": 0.32693467,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": true,
+    "sync_division": "1/8"
+  },
+  "waveshaper": {
+    "mix": 0.95,
+    "pre_gain": 17.90309,
+    "bias": 0.43874997,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.99992496,
+      -0.99911904,
+      -0.9952316,
+      -0.9847933,
+      -0.9593906,
+      -0.8979779,
+      -0.74994564,
+      -0.43702012,
+      0.0,
+      0.6185355,
+      0.87827146,
+      0.95717466,
+      0.9839286,
+      0.994124,
+      0.9981754,
+      0.9996641,
+      0.9999714
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.4155306,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.19953188,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Plucks",
+    "role": "plucked",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Plucks-Low",
+      "Plucks-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "BT ananoised (mw)",
+    "source_pack": "Bigtone eco bank",
+    "source_sha256": "35381929e5fa10c5dfa7d9227e8e2ed08923ccdbaae3a5705b15f98a30406ad8",
+    "acoustic_fingerprint": "afp1:e5a4f8f7f0a22add:aaaaa5a0998e89898e7b7a6a56504e4c:0044ac1c"
+  }
+}

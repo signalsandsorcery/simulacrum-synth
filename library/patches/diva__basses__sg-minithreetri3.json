@@ -1,0 +1,130 @@
+{
+  "name": "SG MiniThreeTri3",
+  "category": "Basses",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 81.90436,
+  "master_gain": 1.9746511,
+  "amp_vel_sens": 0.2841812,
+  "accent_gain_boost": 0.26807538,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.2601783,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.14,
+    "attack_burst_ms": 14.0,
+    "bandpass_hz": 2800.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 296.80502,
+    "resonance": 0.21628337,
+    "svf_morph": 0.0,
+    "drive": 2.2134805,
+    "keytrack": 0.8649196,
+    "env_mod_octaves": 3.5052447,
+    "vel_mod_octaves": 1.5,
+    "accent_sweep_octaves": 2.0210624,
+    "lfo_mod_octaves": 0.124027014
+  },
+  "amp_env": {
+    "attack_ms": 35.40248,
+    "decay_ms": 860.5042,
+    "sustain": 0.06452643,
+    "release_ms": 8.368752,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 35.40248,
+    "decay_ms": 63.570755,
+    "sustain": 0.0,
+    "release_ms": 8.368752,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 6.9499955,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 4.3163624,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.20939204,
+    "pre_gain": 1.3280666,
+    "bias": 0.40384364,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 18000.0,
+    "per_voice": false,
+    "curve": [
+      -0.99934447,
+      -0.9923745,
+      -0.96047693,
+      -0.8866117,
+      -0.75465155,
+      -0.56797975,
+      -0.3579802,
+      -0.16213495,
+      0.0,
+      0.2210591,
+      0.46752673,
+      0.6895106,
+      0.8459954,
+      0.93535656,
+      0.9786369,
+      0.9959712,
+      0.9996553
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 3.3351986,
+    "mid_peak_db": -0.34385055,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": 0.28825155,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.033962633,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Basses",
+    "role": "bass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Basses-Low",
+      "Basses-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "SG MiniThreeTri3",
+    "source_pack": "Sjoerd van Geffen",
+    "source_sha256": "e5cacec1a92840430a8c51874ddd6b2ceb109790417198c2677809b0d9e33dc6",
+    "acoustic_fingerprint": "afp1:f994dcdee8db03ce:cfccb7b1a6949a7269635c5752504d4a:b6959231"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "name": "Spacematron",
+  "category": "Synths",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.18324861,
+  "amp_vel_sens": 0.15725261,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.3872003,
+    "osc1_pulse_width": 0.33312154,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.65058136,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 2.566943,
+    "sub_level": 0.17050771,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.85,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 879.3553,
+    "resonance": 0.044405274,
+    "svf_morph": 0.0,
+    "drive": 2.3582582,
+    "keytrack": 0.69449,
+    "env_mod_octaves": -1.5,
+    "vel_mod_octaves": 0.6374747,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 63.001377,
+    "decay_ms": 41.209396,
+    "sustain": 0.8393828,
+    "release_ms": 8.027085,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 205.3927,
+    "sustain": 0.6932243,
+    "release_ms": 8.027085,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.8499975,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 7.2549367,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 320.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.95,
+    "pre_gain": 19.5,
+    "bias": 0.06638481,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 4200.0,
+    "per_voice": false,
+    "curve": [
+      -0.9980228,
+      -0.99763006,
+      -0.99572927,
+      -0.9905688,
+      -0.9776615,
+      -0.94431126,
+      -0.8498988,
+      -0.5705105,
+      -0.0019406412,
+      0.58712155,
+      0.83802027,
+      0.8912973,
+      0.878191,
+      0.8510856,
+      0.83990246,
+      0.8572692,
+      0.89606637
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.7465657,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.18664812,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Synths",
+    "role": "lead",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Synths-Low",
+      "Synths-Hi"
+    ],
+    "source_synth_id": "surge-xt",
+    "source_synth_name": "Surge XT",
+    "source_patch_name": "Spacematron",
+    "source_pack": "Polysynths",
+    "source_sha256": "db71684739d3ad2599a758d348ada367412ee412bf8892f9b5d53495908b6539",
+    "acoustic_fingerprint": "afp1:4da7f47f766421cc:aaadaf968b8c98aca672635a514c4b4b:009b7ab1"
+  }
+}

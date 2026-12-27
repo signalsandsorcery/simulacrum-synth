@@ -1,0 +1,131 @@
+{
+  "name": "Madness",
+  "category": "Synths",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.3339483,
+  "amp_vel_sens": 0.14697874,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.27540976,
+    "osc1_pulse_width": 0.32447714,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.47876638,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 8.87455,
+    "sub_level": 0.20217974,
+    "unison_voices": 1,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 4.0,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 217.00096,
+    "resonance": 0.22237788,
+    "svf_morph": 0.0,
+    "drive": 2.6565075,
+    "keytrack": 0.8691176,
+    "env_mod_octaves": 0.33320785,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.40095383
+  },
+  "amp_env": {
+    "attack_ms": 30.53323,
+    "decay_ms": 32.86948,
+    "sustain": 0.8237387,
+    "release_ms": 33.68336,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 30.53323,
+    "decay_ms": 82.37025,
+    "sustain": 0.12,
+    "release_ms": 33.68336,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 2.0,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 64.594925,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 140.0,
+    "tempo_sync": true,
+    "sync_division": "1/4"
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 10.0,
+    "bias": 0.0,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 15500.0,
+    "per_voice": false,
+    "curve": [
+      -1.0348777,
+      -1.0217512,
+      -0.9944068,
+      -0.95033264,
+      -0.8941099,
+      -0.83069825,
+      -0.7340229,
+      -0.48065782,
+      0.04194526,
+      0.568719,
+      0.8258046,
+      0.90975827,
+      0.93907017,
+      0.95081174,
+      0.9557439,
+      0.95762646,
+      0.95801884
+    ]
+  },
+  "fx": {
+    "low_shelf_db": -4.201352,
+    "mid_peak_db": 0.22423568,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": 0.77097946,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.0,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Synths",
+    "role": "lead",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Synths-Low",
+      "Synths-Hi"
+    ],
+    "source_synth_id": "surge-xt",
+    "source_synth_name": "Surge XT",
+    "source_patch_name": "Madness",
+    "source_pack": "Sequences",
+    "source_sha256": "cbf337f0217e6bc464b868e1a9ca5eba4cec532d3e42dd0862ad97eaf40394fa",
+    "acoustic_fingerprint": "afp1:8c87f4ff761a2fcd:eec4b1b1aa9c8675695f5956524d4b4a:00d7568c"
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "name": "Childhood",
+  "category": "Pads",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.15599327,
+  "amp_vel_sens": 0.0,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.90555155,
+    "osc1_pulse_width": 0.62481487,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.6705899,
+    "osc2_shape": 0.624,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.7951996,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 277.1338,
+    "resonance": 0.2970403,
+    "svf_morph": 0.0,
+    "drive": 2.417392,
+    "keytrack": 0.839582,
+    "env_mod_octaves": -1.0179782,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.14859518
+  },
+  "amp_env": {
+    "attack_ms": 738.1694,
+    "decay_ms": 95.35051,
+    "sustain": 0.9167176,
+    "release_ms": 1043.2607,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 522.3122,
+    "sustain": 1.0,
+    "release_ms": 1043.2607,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 1.4500002,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.36799943,
+    "pre_gain": 9.714539,
+    "bias": 0.02599836,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9999178,
+      -0.9990345,
+      -0.99477726,
+      -0.9833692,
+      -0.9557459,
+      -0.8897432,
+      -0.73466796,
+      -0.42097256,
+      0.0,
+      0.43007192,
+      0.74342537,
+      0.8944978,
+      0.9578575,
+      0.9841955,
+      0.9950411,
+      0.99908364,
+      0.9999219
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.42050028,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.02941885,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Pads",
+    "role": "pads",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Pads-Low",
+      "Pads-Hi"
+    ],
+    "source_synth_id": "ob-xf",
+    "source_synth_name": "OB-Xf",
+    "source_patch_name": "Childhood",
+    "source_sha256": "ea9426b875a1593342e00df29415c30b3c72b2217c0f143e3c394782919a08c2",
+    "acoustic_fingerprint": "afp1:1cc7d46f765c6d6d:b89ab39b9472736f6f6f6f6f6f6f6f6f:00e156ff"
+  }
+}

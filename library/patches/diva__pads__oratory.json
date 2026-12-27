@@ -1,0 +1,131 @@
+{
+  "name": "Oratory",
+  "category": "Pads",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 1.236632,
+  "amp_vel_sens": 0.8148871,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.73816246,
+    "osc1_pulse_width": 0.42718682,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.75905615,
+    "osc2_shape": 0.624,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.84940326,
+    "sub_level": 0.15619901,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.85,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 137.46225,
+    "resonance": 0.3292177,
+    "svf_morph": 0.0,
+    "drive": 1.7945915,
+    "keytrack": 0.9034599,
+    "env_mod_octaves": -1.5,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 610.30994,
+    "decay_ms": 103.92952,
+    "sustain": 0.67432207,
+    "release_ms": 831.09174,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 71.228195,
+    "sustain": 0.6080119,
+    "release_ms": 831.09174,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.0,
+    "shape": 0.5,
+    "pitch_vibrato_cents": 8.107093,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": true,
+    "sync_division": "1/8"
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 10.0,
+    "bias": 0.35,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 15500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9996066,
+      -0.99540466,
+      -0.97572106,
+      -0.9271793,
+      -0.8294633,
+      -0.6652439,
+      -0.44362512,
+      -0.20752448,
+      0.0,
+      0.26931098,
+      0.5464594,
+      0.76140314,
+      0.89052683,
+      0.9560952,
+      0.9858093,
+      0.9973476,
+      0.99977356
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.5685502,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.37753654,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Pads",
+    "role": "pads",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Pads-Low",
+      "Pads-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "Oratory",
+    "source_pack": "Mr Wobble",
+    "source_sha256": "414b6484385680784ed8528ff12f119b160a8421674e3104db576adfecc9cccd",
+    "acoustic_fingerprint": "afp1:0e87f46f76182ecd:b4b2aa998c7f7b72746d6b6a6a6a6a6a:00cf569b"
+  }
+}

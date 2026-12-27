@@ -1,0 +1,131 @@
+{
+  "name": "LD C64 Lead [AS]",
+  "category": "Synths",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 37.525806,
+  "master_gain": 0.43628183,
+  "amp_vel_sens": 0.0,
+  "accent_gain_boost": 0.0367936,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.6702139,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 5457.0195,
+    "resonance": 0.4082739,
+    "svf_morph": 0.0,
+    "drive": 1.1172042,
+    "keytrack": 0.34826732,
+    "env_mod_octaves": 0.7033062,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 1.4531584,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 1.5032083,
+    "decay_ms": 288.96133,
+    "sustain": 0.33204284,
+    "release_ms": 1316.1913,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 1.5032083,
+    "decay_ms": 20.345943,
+    "sustain": 0.0,
+    "release_ms": 1316.1913,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 4.0,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 15.007385,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": true,
+    "sync_division": "1/8"
+  },
+  "waveshaper": {
+    "mix": 0.60172325,
+    "pre_gain": 16.853697,
+    "bias": -0.5744516,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 14880.141,
+    "per_voice": false,
+    "curve": [
+      -0.9999596,
+      -0.99952537,
+      -0.9974242,
+      -0.99172574,
+      -0.9775097,
+      -0.94101596,
+      -0.8395054,
+      -0.55209875,
+      0.0,
+      0.4031494,
+      0.71677315,
+      0.87973344,
+      0.9512351,
+      0.98159254,
+      0.9942086,
+      0.9989287,
+      0.9999088
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.75,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Synths",
+    "role": "lead",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Synths-Low",
+      "Synths-Hi"
+    ],
+    "source_synth_id": "serum",
+    "source_synth_name": "Serum",
+    "source_patch_name": "LD C64 Lead [AS]",
+    "source_pack": "Leads",
+    "source_sha256": "bf06d94ee6bae80b5b277ad2faf7e46f09552d164713dc861489822ff60ef1e2",
+    "acoustic_fingerprint": "afp1:fd86d4bf4449018e:98a0b2a89d9089837b79746c655c544a:84a28c9d"
+  }
+}

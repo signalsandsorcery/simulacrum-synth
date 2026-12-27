@@ -1,4 +1,5 @@
 use std::path::{Path, PathBuf};
+use std::sync::Arc;
 
 use clap::{Parser, Subcommand};
 use serde::{Deserialize, Serialize};
@@ -6,12 +7,13 @@ use simulacrum_core::SimulacrumEngine;
 use simulacrum_foundry::{
     catalog::{
         attach_sands_provenance, classify_sands_category, crawl_preset_bank,
-        pick_validation_sequence, CrawlOptions, QaGateConfig,
+        merge_staged_libraries, pick_validation_sequence, CrawlOptions, QaGateConfig,
     },
     compiler::{compile_patch_from_probes, CompilationReport, CompilerConfig},
     loss::{PerceptualAnalyzer, PerceptualMetrics},
     oracle::{CommandPluginOracle, SimulacrumNativeOracle, TargetOracle, WebAbiSharedLibOracle},
     probe::run_active_probes,
+    vst3_daemon::{unwrap_preset_for_vst3, BoundVst3Oracle, Vst3DaemonPool},
 };
 
 #[derive(Parser)]
@@ -75,6 +77,13 @@ enum Commands {
         /// Path to a WEB_INSTRUMENT_ABI_V1 shared library (.dylib / .so).
         #[arg(long)]
         oracle_lib: Option<PathBuf>,
+        /// Direct macOS `.vst3` instrument bundle path hosted via persistent native `simulacrum-vst3-daemon`
+        /// (supports `.fxp`, `.h2p`, `.vital`, `.nksf`, `.vstpreset`).
+        #[arg(long)]
+        vst3: Option<PathBuf>,
+        /// Path to `simulacrum-vst3-daemon` executable when using `--vst3`.
+        #[arg(long, default_value = "target/oracles/simulacrum-vst3-daemon")]
+        vst3_daemon_bin: PathBuf,
         /// External VST3/AudioUnit host bridge executable (e.g. `./scripts/pedalboard_vst_oracle.py`).
         #[arg(long)]
         oracle_cmd: Option<PathBuf>,
@@ -82,13 +91,19 @@ enum Commands {
         #[arg(long)]
         plugin: Option<PathBuf>,
         /// Comma-separated preset file extensions to include.
-        #[arg(long, default_value = "fxp,dx7,syx,vstpreset,vital,h2p,obxf,json")]
+        #[arg(long, default_value = "fxp,dx7,syx,vstpreset,vital,h2p,nksf,obxf,json")]
         extensions: String,
         /// Optional cap on number of discovered files to process in this run.
         #[arg(long)]
         limit: Option<usize>,
+        /// Zero-based worker shard index when parallelizing a large bank across multiple daemons (`0..shard_count`).
+        #[arg(long, default_value_t = 0)]
+        shard_index: usize,
+        /// Total worker shards (`1` = process all files).
+        #[arg(long, default_value_t = 1)]
+        shard_count: usize,
         /// Optimization generations per candidate topology.
-        #[arg(long, default_value_t = 16)]
+        #[arg(long, default_value_t = 14)]
         generations: usize,
         /// QA gate: maximum allowed held-out Log-ERB perceptual error (dB).
         #[arg(long, default_value_t = 8.5)]
@@ -96,12 +111,32 @@ enum Commands {
         /// QA gate: minimum required held-out timbre cosine similarity (`0.0..=1.0`).
         #[arg(long, default_value_t = 0.90)]
         min_cosine_sim: f32,
+        /// Optional directory to save paired `[Original -> 0.5s pause -> Simulacrum]` A/B WAV renders.
+        #[arg(long)]
+        showcase_ab_dir: Option<PathBuf>,
+        /// Max paired A/B showcase WAVs to save per crawl run when `--showcase-ab-dir` is set.
+        #[arg(long, default_value_t = 5)]
+        showcase_max: usize,
         /// Recompile all discovered presets ignoring existing deduplication ledger entries.
         #[arg(long, default_value_t = false)]
         force: bool,
         /// Keep patches that fail the QA gate (marked `shuffleEligible: false` in manifest).
         #[arg(long, default_value_t = false)]
         keep_rejected: bool,
+    },
+
+    /// Deterministically merge multiple staged crawl directories into a single unified Simulacrum library,
+    /// enforcing two-tier deduplication (`source_sha256` + `afp1`) and same-name collision disambiguation.
+    MergeLibraries {
+        /// Comma-separated or repeated staged library directories containing `preset-manifest.json`.
+        #[arg(long, value_delimiter = ',', required = true)]
+        inputs: Vec<PathBuf>,
+        /// Destination unified library directory.
+        #[arg(long)]
+        out_library: PathBuf,
+        /// Start destination library clean instead of appending to existing `out_library`.
+        #[arg(long, default_value_t = false)]
+        clean_out: bool,
     },
 
     /// Run the full multi-synth cross-architecture validation benchmark (Open303 + MSFA DX7 + OB-Xf).
@@ -309,19 +344,42 @@ fn main() -> Result<(), String> {
             bank_dir,
             out_library,
             oracle_lib,
+            vst3,
+            vst3_daemon_bin,
             oracle_cmd,
             plugin,
             extensions,
             limit,
+            shard_index,
+            shard_count,
             generations,
             max_erb_db,
             min_cosine_sim,
+            showcase_ab_dir,
+            showcase_max,
             force,
             keep_rejected,
         } => {
-            if oracle_lib.is_none() && oracle_cmd.is_none() {
-                return Err("Specify either --oracle-lib <dylib/so> or --oracle-cmd <host_bridge>".to_string());
+            if shard_count == 0 || shard_index >= shard_count {
+                return Err(format!(
+                    "Invalid shard config: shard_index ({shard_index}) must be < shard_count ({shard_count})"
+                ));
             }
+            if oracle_lib.is_none() && vst3.is_none() && oracle_cmd.is_none() {
+                return Err(
+                    "Specify --vst3 <Plugin.vst3>, --oracle-lib <dylib/so>, or --oracle-cmd <host_bridge>"
+                        .to_string(),
+                );
+            }
+            let vst3_pool = if let Some(ref vst3_bundle) = vst3 {
+                Some(Arc::new(Vst3DaemonPool::new(
+                    vst3_daemon_bin,
+                    vst3_bundle.clone(),
+                )?))
+            } else {
+                None
+            };
+
             let allowed_exts: Vec<String> = extensions
                 .split(',')
                 .map(|s| s.trim().trim_start_matches('.').to_ascii_lowercase())
@@ -333,6 +391,8 @@ fn main() -> Result<(), String> {
                 sample_rate,
                 generations,
                 limit,
+                shard_index,
+                shard_count,
                 force_recompile: force,
                 keep_rejected,
                 qa_gate: QaGateConfig {
@@ -340,6 +400,8 @@ fn main() -> Result<(), String> {
                     min_cosine_sim,
                     ..Default::default()
                 },
+                showcase_ab_dir,
+                showcase_max,
             };
 
             println!(
@@ -353,7 +415,14 @@ fn main() -> Result<(), String> {
                 &allowed_exts,
                 &opts,
                 |meta, raw_bytes| {
-                    if let Some(ref lib_path) = oracle_lib {
+                    if let Some(ref pool) = vst3_pool {
+                        let unwrapped = unwrap_preset_for_vst3(&meta.path, raw_bytes)?;
+                        pool.load_state(&unwrapped)?;
+                        Ok(Box::new(BoundVst3Oracle {
+                            label: meta.display_name.clone(),
+                            pool: Arc::clone(pool),
+                        }))
+                    } else if let Some(ref lib_path) = oracle_lib {
                         Ok(Box::new(WebAbiSharedLibOracle::load(
                             &meta.display_name,
                             lib_path,
@@ -401,6 +470,29 @@ fn main() -> Result<(), String> {
                 "    Manifests: {}/preset-manifest.json & {}/desktop-category-manifest.json",
                 out_library.display(),
                 out_library.display()
+            );
+            Ok(())
+        }
+
+        Commands::MergeLibraries {
+            inputs,
+            out_library,
+            clean_out,
+        } => {
+            let rep = merge_staged_libraries(&inputs, &out_library, clean_out)?;
+            println!(
+                "==> Merged {} staged libraries ({} entries examined) -> {} unified presets in {}",
+                rep.inputs_scanned,
+                rep.entries_examined,
+                rep.total_unified_presets,
+                out_library.display()
+            );
+            println!(
+                "    Imported: {} | Skipped exact SHA-256: {} | Skipped acoustic dup: {} | Disambiguated names: {}",
+                rep.imported_into_unified,
+                rep.skipped_exact_source_sha,
+                rep.skipped_acoustic_duplicate,
+                rep.disambiguated_same_name
             );
             Ok(())
         }

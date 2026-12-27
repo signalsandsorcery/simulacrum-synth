@@ -1,0 +1,188 @@
+{
+  "name": "HS Pipes of Peace",
+  "category": "Organs",
+  "source_family_hint": "fm_4op_harmonic_ep",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.6305298,
+  "amp_vel_sens": 0.048306912,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "fm_operators",
+    "ops": [
+      {
+        "ratio": 2.0,
+        "detune_hz": 0.5,
+        "level": 1.7099141,
+        "carrier_mix": 0.0,
+        "vel_sens": 0.1148497,
+        "key_rate_scale": 0.45,
+        "env": {
+          "attack_ms": 1.2,
+          "decay_ms": 302.5857,
+          "sustain": 0.05,
+          "release_ms": 80.0,
+          "curve": 0.25
+        }
+      },
+      {
+        "ratio": 1.0,
+        "detune_hz": 0.0,
+        "level": 1.0,
+        "carrier_mix": 0.85,
+        "vel_sens": 0.0,
+        "key_rate_scale": 0.25,
+        "env": {
+          "attack_ms": 25.135775,
+          "decay_ms": 167.48303,
+          "sustain": 0.6887738,
+          "release_ms": 65.159454,
+          "curve": 0.32
+        }
+      },
+      {
+        "ratio": 3.0,
+        "detune_hz": -0.6,
+        "level": 1.6883166,
+        "carrier_mix": 0.0,
+        "vel_sens": 0.097622246,
+        "key_rate_scale": 0.3,
+        "env": {
+          "attack_ms": 22.0,
+          "decay_ms": 199.1474,
+          "sustain": 0.96578175,
+          "release_ms": 50.6,
+          "curve": 0.3
+        }
+      },
+      {
+        "ratio": 1.0,
+        "detune_hz": 0.8,
+        "level": 0.95,
+        "carrier_mix": 1.0,
+        "vel_sens": 0.0,
+        "key_rate_scale": 0.2,
+        "env": {
+          "attack_ms": 25.135775,
+          "decay_ms": 167.48303,
+          "sustain": 0.6887738,
+          "release_ms": 65.159454,
+          "curve": 0.32
+        }
+      }
+    ],
+    "feedback_op0": 0.70462954,
+    "routing_weights": [
+      1.0,
+      0.15,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_svf2_pole",
+    "cutoff_hz": 252.8273,
+    "resonance": 0.052033972,
+    "svf_morph": 0.0,
+    "drive": 1.05,
+    "keytrack": 0.490602,
+    "env_mod_octaves": -1.0767549,
+    "vel_mod_octaves": 0.5,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.30410135
+  },
+  "amp_env": {
+    "attack_ms": 25.135775,
+    "decay_ms": 167.48303,
+    "sustain": 0.6887738,
+    "release_ms": 65.159454,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 25.135775,
+    "decay_ms": 199.1474,
+    "sustain": 0.96578175,
+    "release_ms": 65.159454,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 1.9500003,
+    "shape": 0.5,
+    "pitch_vibrato_cents": 5.4584618,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.0,
+    "pre_gain": 1.0,
+    "bias": 0.0,
+    "pre_hpf_hz": 30.0,
+    "post_lpf_hz": 16000.0,
+    "per_voice": false,
+    "curve": [
+      -1.0,
+      -0.875,
+      -0.75,
+      -0.625,
+      -0.5,
+      -0.375,
+      -0.25,
+      -0.125,
+      0.0,
+      0.125,
+      0.25,
+      0.375,
+      0.5,
+      0.625,
+      0.75,
+      0.875,
+      1.0
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.66557145,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.25060117,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Organs",
+    "role": "keys",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Organs-Low",
+      "Organs-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "HS Pipes of Peace",
+    "source_pack": "3 POLY SYNTH",
+    "source_sha256": "fb37571dcecde750c3e8700cc78846ebb5d588ef5fbcfb1bb7d6a4cd4617ab9e",
+    "acoustic_fingerprint": "afp1:0d87d43f670e67c9:c5cbc4a89f7a6f716262616161616161:007656f6"
+  }
+}

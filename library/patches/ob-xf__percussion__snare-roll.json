@@ -1,0 +1,129 @@
+{
+  "name": "Snare Roll",
+  "category": "Percussion",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.1580064,
+  "amp_vel_sens": 0.6920314,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.19950382,
+    "osc1_pulse_width": 0.39566827,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.5408737,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 3.9823995,
+    "sub_level": 0.2493981,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.73038554,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 6025.661,
+    "resonance": 0.34289414,
+    "svf_morph": 0.0,
+    "drive": 1.7398232,
+    "keytrack": 0.39752054,
+    "env_mod_octaves": 0.7465389,
+    "vel_mod_octaves": 0.6636671,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 66.07502,
+    "decay_ms": 27.757137,
+    "sustain": 0.76458615,
+    "release_ms": 56.918476,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 301.63687,
+    "sustain": 0.4959671,
+    "release_ms": 56.918476,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 10.0,
+    "bias": 0.0,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 15500.0,
+    "per_voice": false,
+    "curve": [
+      -1.0573901,
+      -0.8761857,
+      -0.89842206,
+      -1.0694197,
+      -0.8948428,
+      -0.6348852,
+      -0.62147856,
+      -0.51053697,
+      -0.03932368,
+      0.42589426,
+      0.53148764,
+      0.56318164,
+      0.87215763,
+      1.1106762,
+      0.9959453,
+      1.0103102,
+      1.2098198
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.675133,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.13724704,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Percussion",
+    "role": "perc",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Percussion-Low",
+      "Percussion-Hi"
+    ],
+    "source_synth_id": "ob-xf",
+    "source_synth_name": "OB-Xf",
+    "source_patch_name": "Snare Roll",
+    "source_sha256": "c7d57426a08dd2a098ab2876392c8fe0c27f1de8c4ba1f1c64ad48b6cc77f7d6",
+    "acoustic_fingerprint": "afp1:86a6f47f760a26cd:aea8a6a4998983807a75716c6661594f:007c567e"
+  }
+}

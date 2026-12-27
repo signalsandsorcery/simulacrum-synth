@@ -274,84 +274,139 @@ pub fn match_metadata_to_sands_category(
     folder_hint: &str,
     patch_name: &str,
 ) -> Option<SandsPresetCategory> {
-    // 1. Check explicit exact or plural/alias match on `raw_category` first (unless generic synth label)
-    if let Some(cat) = match_single_category_token(raw_category, false) {
+    // 1. Check explicit exact or hierarchical `Main:Sub` match on `raw_category` first (unless generic synth label)
+    if let Some(cat) = match_category_expression(raw_category, false) {
         return Some(cat);
     }
 
-    // 2. Check standard commercial preset prefix conventions on `patch_name` and `folder_hint`
-    //    (Serum / Diva / Vital / u-he banks: "BA - Reese", "BS Deep", "LD Screamer", "PD Warm", "PL Kalimba", "KY Rhodes")
+    // 2. Check authoritative commercial role prefixes first (`BA `, `PD `, `FX `, `808 `, `KD `, `SD `, `HH `)
+    //    so e.g. `"BA Analog Pluck"` stays `Basses` and `"PD Bell Pad"` stays `Pads`.
     for text in [patch_name, folder_hint] {
-        if let Some(cat) = match_commercial_prefix(text) {
+        if let Some((cat, true)) = match_commercial_prefix(text) {
             return Some(cat);
         }
     }
 
-    // 3. Check specific instrument nouns in `patch_name` BEFORE compound folders (so "Marimba" inside
-    //    "Bells & Mallets" -> `Mallets`, "Marcato Strings" inside "Pads & Strings" -> `Strings`,
-    //    and "Funky Clav" inside "Plucks & Clavs" -> `Keys`).
+    // 3. Check specific instrument nouns in `patch_name` BEFORE generic prefixes (`SY `, `KY `, `PL `, `PR `)
+    //    and compound folders (so `"SY AnalogBrass"` -> `Brass`, `"KY punchOrgan"` -> `Organs`,
+    //    `"PR 808 Kick Circuit"` -> `808s`, `"PL Big Bells"` -> `Bells`, `"Marimba"` -> `Mallets`).
     if let Some(cat) = match_keywords_in_phrase(patch_name) {
         return Some(cat);
     }
 
-    // 4. Check folder segments (e.g. `patches_factory/E. Pianos/Crystal Tines.dx7` or `FM Brass`)
+    // 4. Check generic commercial prefixes (`SY `, `LD `, `PL `, `KY `, `PR `, `ARP `, `SEQ `, `HV `)
+    for text in [patch_name, folder_hint] {
+        if let Some((cat, _)) = match_commercial_prefix(text) {
+            return Some(cat);
+        }
+    }
+
+    // 5. Check folder segments (e.g. `patches_factory/E. Pianos/Crystal Tines.dx7` or `1 BASS` or `4 DREAM SYNTH`)
     for seg in folder_hint.split(['/', '\\', ':']) {
         if let Some(cat) = match_single_category_token(seg, false) {
             return Some(cat);
         }
     }
 
-    // 5. Fallback keyword scan across folder path, then generic `"Synth"` / `"Lead"` on `raw_category`
+    // 6. Fallback keyword scan across folder path, then generic `"Synth"` / `"Lead"` on `raw_category`
     if let Some(cat) = match_keywords_in_phrase(folder_hint) {
         return Some(cat);
     }
-    match_single_category_token(raw_category, true)
+    match_category_expression(raw_category, true)
 }
 
-fn match_commercial_prefix(text: &str) -> Option<SandsPresetCategory> {
+/// Parses single tokens as well as u-he Diva comma-separated `Main:Sub` category lists
+/// (e.g. `"Keys:Organs"`, `"Keys:Brass"`, `"Pads:Strings"`, `"Seq+Arp:Basslines"`),
+/// preferring specific `:Sub` instrument tags before falling back to `Main`.
+fn match_category_expression(
+    raw_category: &str,
+    allow_generic_synth: bool,
+) -> Option<SandsPresetCategory> {
+    let trimmed = raw_category.trim();
+    if trimmed.is_empty() {
+        return None;
+    }
+    if let Some(cat) = match_single_category_token(trimmed, allow_generic_synth) {
+        return Some(cat);
+    }
+    // Pass 1: check specific `:Sub` tokens across comma-separated `Main:Sub` items
+    // (preserving `Basses` when `Main` is explicitly `Bass`, e.g. `"Bass:Plucks"` or `"Bass:Rhythmic"`).
+    for item in trimmed.split(',') {
+        if let Some((main_p, sub)) = item.split_once(':') {
+            if main_p.trim().eq_ignore_ascii_case("bass") {
+                return Some(SandsPresetCategory::Basses);
+            }
+            if let Some(cat) = match_single_category_token(sub, false) {
+                return Some(cat);
+            }
+        }
+    }
+    // Pass 2: check `Main` tokens across comma-separated items
+    for item in trimmed.split(',') {
+        let main_part = item.split(':').next().unwrap_or(item);
+        if let Some(cat) = match_single_category_token(main_part, allow_generic_synth) {
+            return Some(cat);
+        }
+    }
+    None
+}
+
+/// Returns `(category, is_authoritative_primary_role)`.
+fn match_commercial_prefix(text: &str) -> Option<(SandsPresetCategory, bool)> {
     let trimmed = text.trim();
-    // Extract leading 2..4 uppercase/prefix token before space, '-', or '_'
     let first_tok: String = trimmed
         .chars()
         .take_while(|c| c.is_ascii_alphanumeric())
         .collect();
     let rest = &trimmed[first_tok.len()..];
-    let has_prefix_sep = rest.starts_with(" -")
-        || rest.starts_with('-')
-        || rest.starts_with('_')
-        || (first_tok.len() <= 3
-            && first_tok.chars().all(|c| c.is_ascii_uppercase() || c.is_ascii_digit())
-            && rest.starts_with(' '));
-    if !has_prefix_sep {
+    let explicit_punct_sep =
+        rest.starts_with(" -") || rest.starts_with('-') || rest.starts_with('_');
+    let bare_space_sep = first_tok.len() <= 3
+        && first_tok
+            .chars()
+            .all(|c| c.is_ascii_uppercase() || c.is_ascii_digit())
+        && rest.starts_with(' ');
+    if !explicit_punct_sep && !bare_space_sep {
         return None;
     }
 
-    match first_tok.to_ascii_lowercase().as_str() {
-        "ba" | "bs" | "bas" => Some(SandsPresetCategory::Basses),
-        "808" => Some(SandsPresetCategory::Eights08s),
-        "ld" | "lead" => Some(SandsPresetCategory::Synths),
-        "pd" | "pad" => Some(SandsPresetCategory::Pads),
-        "pl" | "plk" => Some(SandsPresetCategory::Plucks),
-        "ky" | "key" | "ep" => Some(SandsPresetCategory::Keys),
-        "pn" | "pno" => Some(SandsPresetCategory::Pianos),
-        "org" => Some(SandsPresetCategory::Organs),
-        "br" | "brs" => Some(SandsPresetCategory::Brass),
-        "st" | "str" => Some(SandsPresetCategory::Strings),
-        "bl" | "bel" => Some(SandsPresetCategory::Bells),
-        "ml" | "mal" => Some(SandsPresetCategory::Mallets),
-        "gt" | "gtr" => Some(SandsPresetCategory::Guitars),
-        "wn" | "wnd" | "fl" => Some(SandsPresetCategory::Winds),
-        "vo" | "vx" | "vox" | "chr" => Some(SandsPresetCategory::Vocals),
-        "at" | "atm" | "amb" => Some(SandsPresetCategory::Atmospheres),
-        "sc" | "scp" => Some(SandsPresetCategory::Soundscapes),
-        "drn" => Some(SandsPresetCategory::Drones),
-        "arp" | "seq" | "sq" => Some(SandsPresetCategory::Synths),
-        "rhy" => Some(SandsPresetCategory::Rhythms),
-        "fx" | "sfx" => Some(SandsPresetCategory::FX),
-        "kd" | "kck" => Some(SandsPresetCategory::Kicks),
-        "sd" | "snr" => Some(SandsPresetCategory::Snares),
-        "hh" | "hat" => Some(SandsPresetCategory::Hats),
-        "prc" | "perc" => Some(SandsPresetCategory::Percussion),
+    let tok = first_tok.to_ascii_lowercase();
+    // Guard against 2-letter u-he sound-designer author initials (`BS `, `AT `, `SC `, `ST `, `BL `)
+    // when separated only by a space (`"BS Deep Space Diva"` = BrontoScorpio, not Bass).
+    if bare_space_sep
+        && !explicit_punct_sep
+        && matches!(tok.as_str(), "bs" | "at" | "sc" | "st" | "bl")
+    {
+        return None;
+    }
+
+    match tok.as_str() {
+        "ba" | "bs" | "bas" | "mid" => Some((SandsPresetCategory::Basses, true)),
+        "808" => Some((SandsPresetCategory::Eights08s, true)),
+        "pd" | "pad" => Some((SandsPresetCategory::Pads, true)),
+        "fx" | "sfx" => Some((SandsPresetCategory::FX, true)),
+        "kd" | "kck" => Some((SandsPresetCategory::Kicks, true)),
+        "sd" | "snr" => Some((SandsPresetCategory::Snares, true)),
+        "hh" | "hat" => Some((SandsPresetCategory::Hats, true)),
+        "drn" => Some((SandsPresetCategory::Drones, true)),
+        "ld" | "lead" | "hv" => Some((SandsPresetCategory::Synths, false)),
+        "pl" | "plk" => Some((SandsPresetCategory::Plucks, false)),
+        "ky" | "key" | "ep" | "chd" => Some((SandsPresetCategory::Keys, false)),
+        "pn" | "pno" => Some((SandsPresetCategory::Pianos, false)),
+        "org" => Some((SandsPresetCategory::Organs, false)),
+        "br" | "brs" => Some((SandsPresetCategory::Brass, false)),
+        "st" | "str" => Some((SandsPresetCategory::Strings, false)),
+        "bl" | "bel" => Some((SandsPresetCategory::Bells, false)),
+        "ml" | "mal" => Some((SandsPresetCategory::Mallets, false)),
+        "gt" | "gtr" => Some((SandsPresetCategory::Guitars, false)),
+        "wn" | "wnd" | "fl" => Some((SandsPresetCategory::Winds, false)),
+        "vo" | "vx" | "vox" | "chr" => Some((SandsPresetCategory::Vocals, false)),
+        "at" | "atm" | "amb" => Some((SandsPresetCategory::Atmospheres, false)),
+        "sc" | "scp" => Some((SandsPresetCategory::Soundscapes, false)),
+        "arp" | "seq" | "sq" => Some((SandsPresetCategory::Synths, false)),
+        "rhy" => Some((SandsPresetCategory::Rhythms, false)),
+        "prc" | "perc" | "pr" => Some((SandsPresetCategory::Percussion, false)),
+        "sy" | "syn" | "saw" => Some((SandsPresetCategory::Synths, false)),
         _ => None,
     }
 }
@@ -366,6 +421,9 @@ fn match_single_category_token(raw: &str, allow_generic_synth: bool) -> Option<S
         .or_else(|| norm.strip_suffix(" low"))
         .unwrap_or(&norm)
         .trim();
+    // Strip leading u-he / Diva numbered folder prefixes like "1 Bass", "2 Leads", "5 Sequences"
+    let base = base
+        .trim_start_matches(|c: char| c.is_ascii_digit() || c == '.' || c == ' ');
     if base.is_empty() {
         return None;
     }
@@ -376,9 +434,8 @@ fn match_single_category_token(raw: &str, allow_generic_synth: bool) -> Option<S
         "atmosphere" | "atmospheres" | "ambient" | "cinematic" => {
             Some(SandsPresetCategory::Atmospheres)
         }
-        "bass" | "basses" | "fm basses" | "sub" | "sub bass" | "reese" | "acid bass" => {
-            Some(SandsPresetCategory::Basses)
-        }
+        "bass" | "basses" | "bass (hard)" | "basslines" | "bassline" | "fm basses" | "sub"
+        | "sub bass" | "reese" | "acid bass" => Some(SandsPresetCategory::Basses),
         "bell" | "bells" | "chime" | "chimes" | "bells & mallets" | "bells and mallets" => {
             Some(SandsPresetCategory::Bells)
         }
@@ -386,7 +443,9 @@ fn match_single_category_token(raw: &str, allow_generic_synth: bool) -> Option<S
             Some(SandsPresetCategory::Brass)
         }
         "drone" | "drones" => Some(SandsPresetCategory::Drones),
-        "fx" | "sfx" | "effect" | "effects" | "riser" | "risers" | "impacts" | "sweeps" => {
+        "fx" | "sfx" | "effect" | "effects" | "fx & hits" | "experiment" | "experimental"
+        | "experimental fx (a h)" | "experimental fx (i z)" | "second nature fx"
+        | "sound effects" | "riser" | "risers" | "impacts" | "sweeps" => {
             Some(SandsPresetCategory::FX)
         }
         "guitar" | "guitars" => Some(SandsPresetCategory::Guitars),
@@ -401,19 +460,17 @@ fn match_single_category_token(raw: &str, allow_generic_synth: bool) -> Option<S
             Some(SandsPresetCategory::Mallets)
         }
         "organ" | "organs" | "hammond" | "b3" => Some(SandsPresetCategory::Organs),
-        "pad" | "pads" | "warm pad" | "lush pads" | "pads & strings" | "pads and strings" => {
-            Some(SandsPresetCategory::Pads)
-        }
+        "pad" | "pads" | "warm pad" | "lush pads" | "pads & strings" | "pads and strings"
+        | "pads & colours" | "dream synth" => Some(SandsPresetCategory::Pads),
         "perc" | "percussion" | "drum" | "drums" | "toms" => Some(SandsPresetCategory::Percussion),
         "piano" | "pianos" | "grand piano" | "acoustic piano" | "upright piano" => {
             Some(SandsPresetCategory::Pianos)
         }
-        "pluck" | "plucks" | "plucked" | "plucks & clavs" | "plucks and clavs" | "harp"
-        | "pizzicato" => Some(SandsPresetCategory::Plucks),
-        "rhythm" | "rhythms" => Some(SandsPresetCategory::Rhythms),
-        "sequence" | "sequences" | "seq" | "arp" | "arps" | "arpeggio" | "arpeggios" => {
-            Some(SandsPresetCategory::Synths)
-        }
+        "pluck" | "plucks" | "plucked" | "percussive" | "plucks & clavs" | "plucks and clavs"
+        | "harp" | "pizzicato" => Some(SandsPresetCategory::Plucks),
+        "rhythm" | "rhythms" | "rhythmic" => Some(SandsPresetCategory::Rhythms),
+        "sequence" | "sequences" | "seq" | "seq+arp" | "arp" | "arps" | "arpeggio"
+        | "arpeggios" => Some(SandsPresetCategory::Synths),
         "snare" | "snares" | "clap" | "claps" => Some(SandsPresetCategory::Snares),
         "soundscape" | "soundscapes" | "texture" | "textures" => {
             Some(SandsPresetCategory::Soundscapes)
@@ -432,19 +489,33 @@ fn match_single_category_token(raw: &str, allow_generic_synth: bool) -> Option<S
     }
 }
 
-fn match_keywords_in_phrase(phrase: &str) -> Option<SandsPresetCategory> {
-    let lower = phrase.to_ascii_lowercase();
-    let words: Vec<&str> = lower
+fn split_camel_and_words(phrase: &str) -> Vec<String> {
+    let mut spaced = String::with_capacity(phrase.len() + 8);
+    let mut prev_lower = false;
+    for ch in phrase.chars() {
+        if ch.is_ascii_uppercase() && prev_lower {
+            spaced.push(' ');
+        }
+        spaced.push(ch.to_ascii_lowercase());
+        prev_lower = ch.is_ascii_lowercase();
+    }
+    spaced
         .split(|c: char| !c.is_ascii_alphanumeric())
         .filter(|s| !s.is_empty())
-        .collect();
+        .map(ToOwned::to_owned)
+        .collect()
+}
+
+fn match_keywords_in_phrase(phrase: &str) -> Option<SandsPresetCategory> {
+    let owned_words = split_camel_and_words(phrase);
+    let words: Vec<&str> = owned_words.iter().map(String::as_str).collect();
     let has_word = |targets: &[&str]| words.iter().any(|w| targets.contains(w));
 
     // Order from most specific acoustic nouns to broader synth roles:
     if has_word(&["808", "808s", "tr808"]) {
         return Some(SandsPresetCategory::Eights08s);
     }
-    if has_word(&["kick", "kicks", "bd"]) {
+    if has_word(&["kick", "kicks", "kicking", "bd"]) {
         return Some(SandsPresetCategory::Kicks);
     }
     if has_word(&["snare", "snares", "clap", "rimshot"]) {
@@ -453,16 +524,37 @@ fn match_keywords_in_phrase(phrase: &str) -> Option<SandsPresetCategory> {
     if has_word(&["hihat", "hat", "hats", "openhat", "closedhat"]) {
         return Some(SandsPresetCategory::Hats);
     }
-    if has_word(&["marimba", "vibraphone", "vibes", "xylophone", "kalimba", "glockenspiel", "mallet", "mallets"]) {
+    if has_word(&[
+        "marimba",
+        "vibraphone",
+        "vibes",
+        "xylophone",
+        "kalimba",
+        "glockenspiel",
+        "mallet",
+        "mallets",
+        "mallety",
+    ]) {
         return Some(SandsPresetCategory::Mallets);
     }
     if has_word(&["bell", "bells", "chime", "chimes", "tubular", "carillon", "gong"]) {
         return Some(SandsPresetCategory::Bells);
     }
-    if has_word(&["rhodes", "tine", "tines", "wurli", "wurlitzer", "clav", "clavinet", "ep", "epiano"]) {
+    if has_word(&[
+        "rhodes",
+        "tine",
+        "tines",
+        "wurli",
+        "wurly",
+        "wurlitzer",
+        "clav",
+        "clavinet",
+        "ep",
+        "epiano",
+    ]) {
         return Some(SandsPresetCategory::Keys);
     }
-    if has_word(&["organ", "organs", "hammond", "leslie", "b3", "church"]) {
+    if has_word(&["organ", "organs", "drawbar", "hammond", "leslie", "b3", "gammond"]) {
         return Some(SandsPresetCategory::Organs);
     }
     if has_word(&["piano", "pianos", "grand", "upright"]) && !has_word(&["bass", "ep"]) {
@@ -504,7 +596,7 @@ fn match_keywords_in_phrase(phrase: &str) -> Option<SandsPresetCategory> {
     if has_word(&["riser", "downlifter", "sweep", "impact", "whoosh", "zap", "laser", "sfx", "fx"]) {
         return Some(SandsPresetCategory::FX);
     }
-    if has_word(&["perc", "percussion", "bongo", "conga", "tom", "shaker", "drum"]) {
+    if has_word(&["perc", "percussion", "bongo", "conga", "tom", "shaker", "drum", "kit"]) {
         return Some(SandsPresetCategory::Percussion);
     }
     if has_word(&["rhythm", "rhythms"]) {
@@ -719,6 +811,46 @@ mod tests {
         assert_eq!(
             match_metadata_to_sands_category("Polysynth", "Serum/BA - Dubstep", "BA Reese 01"),
             Some(SandsPresetCategory::Basses)
+        );
+        // Authoritative BA prefix wins over Pluck noun in bass plucks
+        assert_eq!(
+            match_metadata_to_sands_category("", "Bass", "BA Analog Pluck [SN]"),
+            Some(SandsPresetCategory::Basses)
+        );
+        // Specific instrument nouns win over generic SY/KY/PR/PL prefixes, including CamelCase
+        assert_eq!(
+            match_metadata_to_sands_category("", "Synth", "SY AnalogBrass [SD]"),
+            Some(SandsPresetCategory::Brass)
+        );
+        assert_eq!(
+            match_metadata_to_sands_category("", "Misc", "KY punchOrgan [GS]"),
+            Some(SandsPresetCategory::Organs)
+        );
+        assert_eq!(
+            match_metadata_to_sands_category("", "Misc", "PR 808 Kick Circuit [SD]"),
+            Some(SandsPresetCategory::Eights08s)
+        );
+        assert_eq!(
+            match_metadata_to_sands_category("", "Plucked", "PL Big Bells [AS]"),
+            Some(SandsPresetCategory::Bells)
+        );
+        // u-he Diva hierarchical `Main:Sub` embedded category tags
+        assert_eq!(
+            match_metadata_to_sands_category("Bass:Analogue, Bass:Plucks", "1 BASS", "MK Bass In Tube"),
+            Some(SandsPresetCategory::Basses)
+        );
+        assert_eq!(
+            match_metadata_to_sands_category("Keys:Organs", "3 POLY SYNTH", "HS Gammond"),
+            Some(SandsPresetCategory::Organs)
+        );
+        assert_eq!(
+            match_metadata_to_sands_category("Pads:Strings", "4 DREAM SYNTH", "IW Ensemble"),
+            Some(SandsPresetCategory::Strings)
+        );
+        // u-he BrontoScorpio `BS ` initial doesn't false-match Basses
+        assert_eq!(
+            match_metadata_to_sands_category("", "4 DREAM SYNTH", "BS Deep Space Diva"),
+            Some(SandsPresetCategory::Pads)
         );
         assert_eq!(
             match_metadata_to_sands_category("", "patches_factory/E. Pianos", "Crystal Tines"),

@@ -1,0 +1,129 @@
+{
+  "name": "Tungsten Sync",
+  "category": "Synths",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.2379776,
+  "amp_vel_sens": 0.14930396,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.25689453,
+    "osc1_pulse_width": 0.43400472,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.617658,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 5.565995,
+    "sub_level": 0.3164741,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.85,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 1990.1155,
+    "resonance": 0.23728083,
+    "svf_morph": 0.0,
+    "drive": 2.3707368,
+    "keytrack": 1.1,
+    "env_mod_octaves": -0.8401591,
+    "vel_mod_octaves": 0.34765056,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 20.23251,
+    "decay_ms": 24.951645,
+    "sustain": 0.41417915,
+    "release_ms": 55.68852,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 20.23251,
+    "decay_ms": 49.391434,
+    "sustain": 0.28371787,
+    "release_ms": 55.68852,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 1.3500001,
+    "shape": 0.5,
+    "pitch_vibrato_cents": 5.2041984,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 140.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.95,
+    "pre_gain": 19.5,
+    "bias": 0.08913741,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9999623,
+      -0.9995568,
+      -0.99759436,
+      -0.9922681,
+      -0.97895443,
+      -0.9446087,
+      -0.84784603,
+      -0.5652825,
+      0.0,
+      0.6001122,
+      0.86830556,
+      0.95314974,
+      0.98234856,
+      0.9935364,
+      0.9979916,
+      0.9996302,
+      0.9999685
+    ]
+  },
+  "fx": {
+    "low_shelf_db": -2.8898616,
+    "mid_peak_db": -2.47984,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": 1.9477807,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.75,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.10293996,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Synths",
+    "role": "lead",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Synths-Low",
+      "Synths-Hi"
+    ],
+    "source_synth_id": "ob-xf",
+    "source_synth_name": "OB-Xf",
+    "source_patch_name": "Tungsten Sync",
+    "source_sha256": "dae9c7a02ee3a4547e281f2b51f098856d97655b293b586b207f94ebb7db8eca",
+    "acoustic_fingerprint": "afp1:c6a4f077f2aa2ecd:afa2ab9b888c988b73777171685f554a:00585b48"
+  }
+}

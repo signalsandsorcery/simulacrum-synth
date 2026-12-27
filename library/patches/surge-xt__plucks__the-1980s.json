@@ -1,0 +1,130 @@
+{
+  "name": "The 1980s",
+  "category": "Plucks",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.24729712,
+  "amp_vel_sens": 0.059826534,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.47820172,
+    "osc1_pulse_width": 0.30732954,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.86362463,
+    "osc2_shape": 0.624,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 17.180895,
+    "sub_level": 0.06726748,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.46802697,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 739.69305,
+    "resonance": 0.024701638,
+    "svf_morph": 0.0,
+    "drive": 1.5268841,
+    "keytrack": 0.4627671,
+    "env_mod_octaves": 1.0140676,
+    "vel_mod_octaves": 0.7365135,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 7.2619896,
+    "decay_ms": 34.25884,
+    "sustain": 0.958336,
+    "release_ms": 547.5585,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 7.2619896,
+    "decay_ms": 1340.0083,
+    "sustain": 0.12,
+    "release_ms": 547.5585,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.7499976,
+    "shape": 0.5,
+    "pitch_vibrato_cents": 7.68815,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.32673734,
+    "pre_gain": 9.264407,
+    "bias": 0.16199991,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.999895,
+      -0.9987681,
+      -0.9933473,
+      -0.9789144,
+      -0.94450885,
+      -0.8651657,
+      -0.691948,
+      -0.37995723,
+      0.0,
+      0.43664837,
+      0.7496004,
+      0.89779484,
+      0.95931023,
+      0.984762,
+      0.9952217,
+      0.99911714,
+      0.9999248
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.08001147,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.37721795,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Plucks",
+    "role": "plucked",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Plucks-Low",
+      "Plucks-Hi"
+    ],
+    "source_synth_id": "surge-xt",
+    "source_synth_name": "Surge XT",
+    "source_patch_name": "The 1980s",
+    "source_pack": "Plucks",
+    "source_sha256": "6209b17890c974db15c8e4d8da3a7d97ccf8af4f50e08d024cc7ed35bb873bb7",
+    "acoustic_fingerprint": "afp1:cda6d43f470627c9:b7bad0bcb18b8c866b645855584b4b4b:004456df"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "name": "FH Rhythm KlingOne",
+  "category": "Rhythms",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.24320717,
+  "amp_vel_sens": 0.5765738,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.46672493,
+    "osc1_pulse_width": 0.16976061,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.5379053,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 3.1187072,
+    "sub_level": 0.15097687,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.75110966,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 2126.1277,
+    "resonance": 0.0732571,
+    "svf_morph": 0.0,
+    "drive": 2.0815926,
+    "keytrack": 1.1,
+    "env_mod_octaves": 0.65633583,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 4.4906225,
+    "decay_ms": 61.990093,
+    "sustain": 0.55381864,
+    "release_ms": 9.859511,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 4.4906225,
+    "decay_ms": 154.23227,
+    "sustain": 0.53791404,
+    "release_ms": 9.859511,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.88673156,
+    "pre_gain": 15.373435,
+    "bias": -0.04888051,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.99995685,
+      -0.9994931,
+      -0.99724954,
+      -0.99116987,
+      -0.9760333,
+      -0.9373702,
+      -0.83119416,
+      -0.5394806,
+      0.0,
+      0.52099854,
+      0.8184108,
+      0.9316312,
+      0.9736877,
+      0.99028367,
+      0.99697065,
+      0.99944156,
+      0.99995244
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.61175776,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.36193863,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Rhythms",
+    "role": "perc",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Rhythms-Low",
+      "Rhythms-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "FH Rhythm KlingOne",
+    "source_pack": "TREASURE TROVE!",
+    "source_sha256": "a00bccf43d0a7e5ca41ebd5d87fdb50968ef21245c73cf9548a2bb795f860e02",
+    "acoustic_fingerprint": "afp1:cda6d43f762a06cd:c5bdabaca2959d9175676f5f4d474341:00586489"
+  }
+}

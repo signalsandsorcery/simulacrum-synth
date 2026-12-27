@@ -1,0 +1,130 @@
+{
+  "name": "FMR JunoJupiter 56 Reed 2",
+  "category": "Plucks",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.2997506,
+  "amp_vel_sens": 0.12576474,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.44288284,
+    "osc1_pulse_width": 0.3055547,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.6704861,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 2.3234823,
+    "sub_level": 0.3746721,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.85,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 870.96265,
+    "resonance": 0.12142378,
+    "svf_morph": 0.0,
+    "drive": 2.6036026,
+    "keytrack": 1.0675051,
+    "env_mod_octaves": -0.3452487,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 38.136906,
+    "decay_ms": 66.65155,
+    "sustain": 0.776971,
+    "release_ms": 249.46667,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 38.136906,
+    "decay_ms": 115.73813,
+    "sustain": 0.12,
+    "release_ms": 249.46667,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 6.249996,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 21.156248,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 28.0,
+    "bias": -0.3,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.8002226,
+      -1.0113112,
+      -1.1653999,
+      -0.7735107,
+      -0.69370747,
+      -0.6685871,
+      -0.53577906,
+      -0.2759803,
+      0.017380731,
+      0.25704253,
+      0.48413357,
+      0.61181504,
+      0.60976416,
+      0.57662064,
+      0.8531071,
+      0.57798004,
+      0.6728787
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.5643446,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.38981068,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Plucks",
+    "role": "plucked",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Plucks-Low",
+      "Plucks-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "FMR JunoJupiter 56 Reed 2",
+    "source_pack": "Fernando's hardware factory",
+    "source_sha256": "a3515a921b5ec542681f685cb89ca664918eb3603ec2abd54ea10c401312eb8e",
+    "acoustic_fingerprint": "afp1:0c87d47f764827cd:d2c9b8b09b977d79856c686550464240:00ad56a9"
+  }
+}

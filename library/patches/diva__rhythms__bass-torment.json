@@ -1,0 +1,130 @@
+{
+  "name": "BASS Torment",
+  "category": "Rhythms",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.94542366,
+  "amp_vel_sens": 0.072591394,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.22739784,
+    "osc1_pulse_width": 0.39817798,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.53540725,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 7.0354495,
+    "sub_level": 0.20342429,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.33252043,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 421.1043,
+    "resonance": 0.02,
+    "svf_morph": 0.0,
+    "drive": 2.4680796,
+    "keytrack": 0.75500125,
+    "env_mod_octaves": -0.96911585,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 185.14296,
+    "decay_ms": 28.965622,
+    "sustain": 0.9706033,
+    "release_ms": 11.963056,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 1117.3704,
+    "sustain": 0.9841382,
+    "release_ms": 11.963056,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.2742238,
+    "pre_gain": 8.691532,
+    "bias": -0.032314055,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.99991447,
+      -0.99899596,
+      -0.9945702,
+      -0.98272127,
+      -0.95409626,
+      -0.8860596,
+      -0.727999,
+      -0.41421336,
+      0.0,
+      0.40327054,
+      0.7168982,
+      0.8798048,
+      0.95126754,
+      0.98160547,
+      0.99421275,
+      0.99892944,
+      0.9999088
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.32931453,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.17071739,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Rhythms",
+    "role": "perc",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Rhythms-Low",
+      "Rhythms-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "BASS Torment",
+    "source_pack": "Tasmodia",
+    "source_sha256": "8e5e2dbe9ba0719c63b4c8c59b0db5fcff04d72125e411c335b1167e775ec490",
+    "acoustic_fingerprint": "afp1:1c87d47f675a274d:ede6d2a28e927565605a575656565656:00be56fb"
+  }
+}

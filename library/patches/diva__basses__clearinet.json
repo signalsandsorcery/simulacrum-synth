@@ -1,0 +1,130 @@
+{
+  "name": "Clearinet",
+  "category": "Basses",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 103.67795,
+  "master_gain": 3.2,
+  "amp_vel_sens": 0.068140194,
+  "accent_gain_boost": 0.20368697,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.522514,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 564.0815,
+    "resonance": 0.61670893,
+    "svf_morph": 0.0,
+    "drive": 1.0584149,
+    "keytrack": 0.7686765,
+    "env_mod_octaves": 1.7426393,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.95509756,
+    "lfo_mod_octaves": 0.23853406
+  },
+  "amp_env": {
+    "attack_ms": 0.6736632,
+    "decay_ms": 220.79909,
+    "sustain": 0.58462983,
+    "release_ms": 2000.0,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 0.6736632,
+    "decay_ms": 39.64507,
+    "sustain": 0.0,
+    "release_ms": 2000.0,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 1.4500002,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 3.5188758,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.09027022,
+    "pre_gain": 1.0,
+    "bias": -0.12084603,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 17580.447,
+    "per_voice": false,
+    "curve": [
+      -0.9994644,
+      -0.99375725,
+      -0.9673615,
+      -0.90449727,
+      -0.7862665,
+      -0.60684747,
+      -0.39049277,
+      -0.17885557,
+      0.0,
+      0.16399854,
+      0.36165777,
+      0.5724977,
+      0.7584499,
+      0.88882077,
+      0.9613417,
+      0.99254954,
+      0.99935967
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 4.620072,
+    "mid_peak_db": 0.48120624,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": 0.0030494372,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.5839592,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.45,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Basses",
+    "role": "bass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Basses-Low",
+      "Basses-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "Clearinet",
+    "source_pack": "TREASURE TROVE!",
+    "source_sha256": "aa4428921481b888b35f272560256d628e3a3f69269e4c2098384fee10ed3a21",
+    "acoustic_fingerprint": "afp1:ed849d9bc91b17c9:e3d3c9beb5a3937d5b4e494848484848:b61a5b93"
+  }
+}

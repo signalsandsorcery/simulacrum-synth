@@ -1,0 +1,130 @@
+{
+  "name": "Zool",
+  "category": "Keys",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.10284287,
+  "amp_vel_sens": 0.19332723,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.25418273,
+    "osc1_pulse_width": 0.5445563,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.9481701,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 1.7904532,
+    "sub_level": 0.45102772,
+    "unison_voices": 1,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.13714305,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 14800.593,
+    "resonance": 0.17568015,
+    "svf_morph": 0.0,
+    "drive": 2.2343047,
+    "keytrack": 1.0866802,
+    "env_mod_octaves": -1.5,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 103.91536,
+    "decay_ms": 55.18667,
+    "sustain": 0.97107935,
+    "release_ms": 10.405269,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 68.73441,
+    "sustain": 0.58916724,
+    "release_ms": 10.405269,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.50934035,
+    "pre_gain": 11.25644,
+    "bias": 0.43874997,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.99986535,
+      -0.99842083,
+      -0.99149185,
+      -0.9731953,
+      -0.9304345,
+      -0.83597946,
+      -0.6460208,
+      -0.3409764,
+      0.0,
+      0.506643,
+      0.80795574,
+      0.926816,
+      0.9716994,
+      0.98952913,
+      0.99673283,
+      0.9993975,
+      0.9999487
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.15288472,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0014734082,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Keys",
+    "role": "keys",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Keys-Low",
+      "Keys-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "Zool",
+    "source_pack": "4 Polysynths & Voices",
+    "source_sha256": "136cb17febe54bcb88a76ce7de1f768f8645390399f87527cb09594bf79b1bc5",
+    "acoustic_fingerprint": "afp1:0c86f47f76082ecd:c0aea9a39589837c78716d67625d5955:009d5696"
+  }
+}

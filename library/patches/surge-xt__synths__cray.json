@@ -1,0 +1,130 @@
+{
+  "name": "Cray",
+  "category": "Synths",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 116.32537,
+  "master_gain": 0.6532968,
+  "amp_vel_sens": 0.0,
+  "accent_gain_boost": 0.19497035,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.10028127,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 1439.3312,
+    "resonance": 0.047766596,
+    "svf_morph": 0.0,
+    "drive": 1.477103,
+    "keytrack": 0.41775343,
+    "env_mod_octaves": 1.4211946,
+    "vel_mod_octaves": 0.9969864,
+    "accent_sweep_octaves": 0.0710277,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 1.6204993,
+    "decay_ms": 177.48062,
+    "sustain": 0.5299894,
+    "release_ms": 221.54771,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 1.6204993,
+    "decay_ms": 181.75017,
+    "sustain": 0.0,
+    "release_ms": 221.54771,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.5458385,
+    "pre_gain": 2.672883,
+    "bias": -0.09047985,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 15843.47,
+    "per_voice": false,
+    "curve": [
+      -0.9998084,
+      -0.99775374,
+      -0.9879505,
+      -0.9624665,
+      -0.9050329,
+      -0.7872448,
+      -0.57852024,
+      -0.2908293,
+      0.0,
+      0.27340436,
+      0.55270565,
+      0.7665824,
+      0.89349455,
+      0.95741355,
+      0.98625475,
+      0.99743223,
+      0.9997808
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 5.566174,
+    "mid_peak_db": 1.0102332,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": 0.21592651,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.4853496,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.13383965,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Synths",
+    "role": "lead",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Synths-Low",
+      "Synths-Hi"
+    ],
+    "source_synth_id": "surge-xt",
+    "source_synth_name": "Surge XT",
+    "source_patch_name": "Cray",
+    "source_pack": "Leads",
+    "source_sha256": "1c20240a614b31936cad01e1e43a64a09822592551c9dcd4824ada1aed46db78",
+    "acoustic_fingerprint": "afp1:ddc7d4bb454b05c8:cfcfd0b1a69c90837b6f6051443c3938:818756ff"
+  }
+}

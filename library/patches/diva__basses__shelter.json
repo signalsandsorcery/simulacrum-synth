@@ -1,0 +1,130 @@
+{
+  "name": "Shelter",
+  "category": "Basses",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 2.6528037,
+  "amp_vel_sens": 0.16672832,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.24335544,
+    "osc1_pulse_width": 0.28630048,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.6503414,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 14.13273,
+    "sub_level": 0.105943315,
+    "unison_voices": 1,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.12321732,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 62.664516,
+    "resonance": 0.023640174,
+    "svf_morph": 0.0,
+    "drive": 1.624203,
+    "keytrack": 0.31301084,
+    "env_mod_octaves": 1.0062056,
+    "vel_mod_octaves": 0.32160708,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 5.7638392,
+    "decay_ms": 147.38869,
+    "sustain": 0.35483956,
+    "release_ms": 206.86404,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 5.7638392,
+    "decay_ms": 147.87857,
+    "sustain": 0.12,
+    "release_ms": 206.86404,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 1.8500003,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 16.210163,
+    "amp_tremolo": 0.85,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.36072394,
+    "pre_gain": 9.63517,
+    "bias": 0.003582279,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 4200.0,
+    "per_voice": false,
+    "curve": [
+      -1.0348349,
+      -1.0212486,
+      -0.9916962,
+      -0.941767,
+      -0.8717508,
+      -0.7777335,
+      -0.6242926,
+      -0.33981112,
+      0.04194526,
+      0.42912105,
+      0.7172768,
+      0.8574468,
+      0.9170012,
+      0.9423596,
+      0.9530695,
+      0.9571307,
+      0.9579765
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.1758997,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.011706933,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Basses",
+    "role": "bass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Basses-Low",
+      "Basses-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "Shelter",
+    "source_pack": "5 Rhythmic",
+    "source_sha256": "0c06b1f8fc81ea0340c1ce5742d3ee350e4012c25c480b608e15f3c0481128f9",
+    "acoustic_fingerprint": "afp1:e4a4dcdfea3a2edd:efcfb69b8f7a6e676463626262626262:00587616"
+  }
+}

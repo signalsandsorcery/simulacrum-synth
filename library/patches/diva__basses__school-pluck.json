@@ -1,0 +1,130 @@
+{
+  "name": "School Pluck",
+  "category": "Basses",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 104.90108,
+  "master_gain": 0.4299121,
+  "amp_vel_sens": 0.07786623,
+  "accent_gain_boost": 0.08924653,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.018753394,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 558.5779,
+    "resonance": 0.30292654,
+    "svf_morph": 0.0,
+    "drive": 3.2176137,
+    "keytrack": 0.7069486,
+    "env_mod_octaves": 1.2481472,
+    "vel_mod_octaves": 0.03843561,
+    "accent_sweep_octaves": 0.3246944,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 23.081547,
+    "decay_ms": 71.46727,
+    "sustain": 0.4802534,
+    "release_ms": 140.21281,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 23.081547,
+    "decay_ms": 99.97043,
+    "sustain": 0.0,
+    "release_ms": 140.21281,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 3.349999,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.341772,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.5879519,
+    "pre_gain": 5.004209,
+    "bias": 0.14234126,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 15303.267,
+    "per_voice": false,
+    "curve": [
+      -0.99984753,
+      -0.9982123,
+      -0.99038136,
+      -0.9698048,
+      -0.9222697,
+      -0.81979275,
+      -0.62245256,
+      -0.32262006,
+      0.0,
+      0.3552349,
+      0.663455,
+      0.8474144,
+      0.936046,
+      0.97549444,
+      0.99224037,
+      0.9985611,
+      0.99987733
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 4.2823424,
+    "mid_peak_db": 0.29194412,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": 0.56695604,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.07752584,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Basses",
+    "role": "bass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Basses-Low",
+      "Basses-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "School Pluck",
+    "source_pack": "5 Sequences",
+    "source_sha256": "f1edc6774c1848b30a65d45450a99b5a540376d94f2a58600cb384b3a6a0b9d8",
+    "acoustic_fingerprint": "afp1:ed84dc9fe91b27c9:e4dad1ad9d8e7d7268615954504d4c4b:85656471"
+  }
+}

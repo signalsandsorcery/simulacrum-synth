@@ -1,0 +1,131 @@
+{
+  "name": "MK Bass Square Repeat",
+  "category": "Rhythms",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.14262518,
+  "amp_vel_sens": 0.10194873,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.44738603,
+    "osc1_pulse_width": 0.19178471,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.60656774,
+    "osc2_shape": 0.624,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 13.375008,
+    "sub_level": 0.4486731,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.31582168,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 914.2962,
+    "resonance": 0.45331308,
+    "svf_morph": 0.0,
+    "drive": 2.5019364,
+    "keytrack": 1.0840926,
+    "env_mod_octaves": -1.2182715,
+    "vel_mod_octaves": 0.5440382,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.120286055
+  },
+  "amp_env": {
+    "attack_ms": 17.373924,
+    "decay_ms": 34.075752,
+    "sustain": 0.80898726,
+    "release_ms": 15.248191,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 17.373924,
+    "decay_ms": 276.06055,
+    "sustain": 0.54638666,
+    "release_ms": 15.248191,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.0,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 14.039499,
+    "amp_tremolo": 0.50873977,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": true,
+    "sync_division": "1/8"
+  },
+  "waveshaper": {
+    "mix": 0.95,
+    "pre_gain": 19.364931,
+    "bias": 0.040216748,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.95159644,
+      -0.9343904,
+      -0.92566854,
+      -0.9275113,
+      -0.9317509,
+      -0.9178593,
+      -0.83944225,
+      -0.5701876,
+      -0.00012129004,
+      0.582521,
+      0.83531356,
+      0.89023393,
+      0.87784016,
+      0.8510303,
+      0.83996844,
+      0.8573803,
+      0.89618677
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.1732413,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.23701619,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Rhythms",
+    "role": "perc",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Rhythms-Low",
+      "Rhythms-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "MK Bass Square Repeat",
+    "source_pack": "6 RHYTHMIC",
+    "source_sha256": "653db20a5ddc4ca8dbe852e2612c0cb35cfe3050b8a00ab3d5b3023704e23227",
+    "acoustic_fingerprint": "afp1:eda6d47fe62226cd:c7c0b99c948f89848076716053494848:00587e8b"
+  }
+}

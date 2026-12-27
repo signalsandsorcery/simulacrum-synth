@@ -1,0 +1,130 @@
+{
+  "name": "Semi-clip",
+  "category": "Synths",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 129.58714,
+  "master_gain": 2.39539,
+  "amp_vel_sens": 0.33056214,
+  "accent_gain_boost": 0.1975686,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.63135266,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 1626.8314,
+    "resonance": 0.3748417,
+    "svf_morph": 0.0,
+    "drive": 0.8065653,
+    "keytrack": 0.92810804,
+    "env_mod_octaves": 0.76422334,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.9849594,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 2.327348,
+    "decay_ms": 45.232586,
+    "sustain": 0.45676056,
+    "release_ms": 205.42253,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 2.327348,
+    "decay_ms": 40.216057,
+    "sustain": 0.0,
+    "release_ms": 205.42253,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.0120039545,
+    "pre_gain": 1.0977983,
+    "bias": 0.22893494,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 15664.984,
+    "per_voice": false,
+    "curve": [
+      -0.9993243,
+      -0.99214274,
+      -0.9593343,
+      -0.88370895,
+      -0.74970394,
+      -0.5621532,
+      -0.35327446,
+      -0.15976007,
+      0.0,
+      0.18970983,
+      0.411004,
+      0.63013333,
+      0.8040898,
+      0.9140934,
+      0.97094774,
+      0.9944682,
+      0.9995258
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.25929478,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Synths",
+    "role": "lead",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Synths-Low",
+      "Synths-Hi"
+    ],
+    "source_synth_id": "surge-xt",
+    "source_synth_name": "Surge XT",
+    "source_patch_name": "Semi-clip",
+    "source_pack": "Leads",
+    "source_sha256": "d56cf0f21a8f812cae097c0ca41a9ec1eb0faff7fc752c6509cb83e8922d4f94",
+    "acoustic_fingerprint": "afp1:e9849c9ee81b03c9:f1bda7bfbba09987725d504844434242:82445b64"
+  }
+}

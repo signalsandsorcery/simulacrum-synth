@@ -1,0 +1,130 @@
+{
+  "name": "Allochiria 2",
+  "category": "Rhythms",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.22625525,
+  "amp_vel_sens": 0.1800757,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.34987417,
+    "osc1_pulse_width": 0.3237505,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.48093414,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 7.7783165,
+    "sub_level": 0.15315302,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.29922947,
+    "analog_drift_cents": 4.0,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 12637.595,
+    "resonance": 0.054280233,
+    "svf_morph": 0.0,
+    "drive": 1.5868192,
+    "keytrack": 0.77506006,
+    "env_mod_octaves": 0.71346164,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 3.3211505,
+    "decay_ms": 43.757626,
+    "sustain": 0.7853457,
+    "release_ms": 238.71878,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 3.3211505,
+    "decay_ms": 811.5396,
+    "sustain": 0.77717996,
+    "release_ms": 238.71878,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 28.0,
+    "bias": -0.3,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": true,
+    "curve": [
+      -1.0016116,
+      -0.8006835,
+      -0.92376006,
+      -0.8730999,
+      -0.952638,
+      -0.6559459,
+      -0.637191,
+      -0.5529358,
+      0.0018193512,
+      0.5011336,
+      0.66743934,
+      0.6902543,
+      0.90443844,
+      1.1462408,
+      0.8002534,
+      0.72265387,
+      0.95465285
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.01955973,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.124693654,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Rhythms",
+    "role": "perc",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Rhythms-Low",
+      "Rhythms-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "Allochiria 2",
+    "source_pack": "1 Experimental FX (A-H)",
+    "source_sha256": "e6ce69138efc50a18719159c2cbe3a630259f04a8b9a60a3fe9655c111c39f38",
+    "acoustic_fingerprint": "afp1:05a6d42f762446c9:9da2a496968f8e9187817867685b504a:004456c6"
+  }
+}

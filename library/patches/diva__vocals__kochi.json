@@ -1,0 +1,130 @@
+{
+  "name": "Kochi",
+  "category": "Vocals",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.037783902,
+  "amp_vel_sens": 0.7330014,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.36903116,
+    "osc1_pulse_width": 0.27766332,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.7140057,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 2.2854872,
+    "sub_level": 0.0,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.6243117,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 635.69965,
+    "resonance": 0.4670201,
+    "svf_morph": 0.0,
+    "drive": 0.95840746,
+    "keytrack": 0.62709725,
+    "env_mod_octaves": -1.3836608,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 797.3019,
+    "decay_ms": 37.49051,
+    "sustain": 0.67459106,
+    "release_ms": 556.1179,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 44.336563,
+    "sustain": 0.7002957,
+    "release_ms": 556.1179,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 13.750016,
+    "shape": 0.5,
+    "pitch_vibrato_cents": 4.9641347,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 28.0,
+    "bias": 0.0,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.7972964,
+      -0.5305132,
+      -0.854535,
+      -0.5109197,
+      -0.5287631,
+      -0.5494025,
+      -0.44603318,
+      -0.23252995,
+      0.0018193512,
+      0.24384853,
+      0.48286638,
+      0.6327057,
+      0.6733989,
+      0.7108262,
+      1.0770149,
+      0.7304189,
+      0.9419247
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.541775,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.34493205,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Vocals",
+    "role": "vocals",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Vocals-Low",
+      "Vocals-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "Kochi",
+    "source_pack": "2 Pads",
+    "source_sha256": "18334db1f6cd3ece8289aa643d542c36e67eb41e21d76d209568d59936c69d11",
+    "acoustic_fingerprint": "afp1:0e87f46f76082ecd:aaafa5958d7b7d71716f6f6f6e6e6e6e:00b756b3"
+  }
+}

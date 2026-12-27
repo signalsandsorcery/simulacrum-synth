@@ -1,0 +1,130 @@
+{
+  "name": "FMR JunoJupiter 31 Bass 1",
+  "category": "Basses",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.84362197,
+  "amp_vel_sens": 0.10093584,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.05455063,
+    "osc1_pulse_width": 0.34157103,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.8232852,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 6.699643,
+    "sub_level": 0.15358916,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.5781718,
+    "analog_drift_cents": 4.0,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 147.18396,
+    "resonance": 0.047766373,
+    "svf_morph": 0.0,
+    "drive": 1.4543414,
+    "keytrack": 0.80606055,
+    "env_mod_octaves": 1.3788624,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 294.3382,
+    "decay_ms": 33.068314,
+    "sustain": 0.7218978,
+    "release_ms": 18.005009,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 137.43445,
+    "sustain": 0.12,
+    "release_ms": 18.005009,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 3.249999,
+    "shape": 0.5,
+    "pitch_vibrato_cents": 33.54993,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 320.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.5806138,
+    "pre_gain": 12.033969,
+    "bias": -0.27932435,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9999557,
+      -0.99947953,
+      -0.9971761,
+      -0.99093634,
+      -0.975414,
+      -0.9358486,
+      -0.82776994,
+      -0.53442365,
+      0.0,
+      0.4352194,
+      0.74826956,
+      0.8970881,
+      0.9589996,
+      0.9846411,
+      0.9951831,
+      0.99911004,
+      0.9999242
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.4250054,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Basses",
+    "role": "bass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Basses-Low",
+      "Basses-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "FMR JunoJupiter 31 Bass 1",
+    "source_pack": "Fernando's hardware factory",
+    "source_sha256": "ac541a84739a8f527742a9473573fd868cceac886d83140d7f2793a2e2c3efb6",
+    "acoustic_fingerprint": "afp1:1c87d4ff761a2fcd:f1cdbdbfa58a7b675d58565655555555:00df56ad"
+  }
+}

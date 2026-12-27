@@ -1,0 +1,130 @@
+{
+  "name": "Mononoke",
+  "category": "Rhythms",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.13001962,
+  "amp_vel_sens": 0.1442343,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.41182482,
+    "osc1_pulse_width": 0.29644734,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.72357666,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.02242405,
+    "sub_level": 0.30595982,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.85,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 3909.26,
+    "resonance": 0.12674657,
+    "svf_morph": 0.0,
+    "drive": 2.4019136,
+    "keytrack": 0.5949514,
+    "env_mod_octaves": -1.3886673,
+    "vel_mod_octaves": 0.12489719,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 106.48829,
+    "decay_ms": 39.73884,
+    "sustain": 1.0,
+    "release_ms": 227.39305,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 56.881363,
+    "sustain": 0.8129648,
+    "release_ms": 227.39305,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.66476506,
+    "pre_gain": 12.951982,
+    "bias": -0.031479537,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9999452,
+      -0.99935687,
+      -0.9965135,
+      -0.9888343,
+      -0.9698749,
+      -0.922437,
+      -0.7986524,
+      -0.49439368,
+      0.0,
+      0.4827457,
+      0.7894655,
+      0.9180235,
+      0.9680201,
+      0.9881253,
+      0.99628943,
+      0.9993154,
+      0.99994177
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.74831384,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.45,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Rhythms",
+    "role": "perc",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Rhythms-Low",
+      "Rhythms-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "Mononoke",
+    "source_pack": "5 Pads & Colours",
+    "source_sha256": "47ae6b9d09fe2fa67fbf536c79a5efc05b2f778c9f34435e66e29b80872b2cb8",
+    "acoustic_fingerprint": "afp1:0c87f46f764827cc:bdb9b49f9c958f807d6d676157544e4d:00dd56cf"
+  }
+}

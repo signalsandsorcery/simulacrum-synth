@@ -1,0 +1,130 @@
+{
+  "name": "In Future Lands",
+  "category": "Synths",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.23545538,
+  "amp_vel_sens": 0.3457364,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.39810443,
+    "osc1_pulse_width": 0.39671814,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.52385837,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.7446579,
+    "sub_level": 0.21939662,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.85,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 14410.1045,
+    "resonance": 0.3580388,
+    "svf_morph": 0.0,
+    "drive": 1.7403717,
+    "keytrack": 0.15392546,
+    "env_mod_octaves": 1.3530436,
+    "vel_mod_octaves": 0.16821547,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 10.258008,
+    "decay_ms": 55.215126,
+    "sustain": 0.73216975,
+    "release_ms": 320.38705,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 10.258008,
+    "decay_ms": 31.998957,
+    "sustain": 0.6280842,
+    "release_ms": 320.38705,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 2.0500002,
+    "shape": 0.5,
+    "pitch_vibrato_cents": 18.077385,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.8675022,
+    "pre_gain": 15.16366,
+    "bias": 0.093066245,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9999468,
+      -0.9993748,
+      -0.99661,
+      -0.98913974,
+      -0.9706761,
+      -0.9243554,
+      -0.8027044,
+      -0.4996707,
+      0.0,
+      0.5355016,
+      0.8285043,
+      0.93617594,
+      0.9755474,
+      0.99098665,
+      0.99719185,
+      0.99948245,
+      0.99995595
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.75,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.4178484,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Synths",
+    "role": "lead",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Synths-Low",
+      "Synths-Hi"
+    ],
+    "source_synth_id": "vital",
+    "source_synth_name": "Vital",
+    "source_patch_name": "In Future Lands",
+    "source_pack": "Pack 2",
+    "source_sha256": "b9fed9c8c60806ddacc1b1c63d1add0bc42439f1e8a68ca57a45ad6c23bd983f",
+    "acoustic_fingerprint": "afp1:85a6d47f762027cd:a8b0a9a69993898a7f7c72665b534f49:006556a0"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "name": "FM Bass 5",
+  "category": "Basses",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.45709902,
+  "amp_vel_sens": 0.101230174,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.2221522,
+    "osc1_pulse_width": 0.23563325,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.6966153,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 14.5281925,
+    "sub_level": 0.26191157,
+    "unison_voices": 1,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 4.0,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 120.38106,
+    "resonance": 0.32415417,
+    "svf_morph": 0.0,
+    "drive": 1.0362786,
+    "keytrack": 0.7264677,
+    "env_mod_octaves": 0.0037373304,
+    "vel_mod_octaves": 0.082599804,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 8.038881,
+    "decay_ms": 266.5765,
+    "sustain": 0.4017001,
+    "release_ms": 24.840364,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 8.038881,
+    "decay_ms": 714.0564,
+    "sustain": 0.5033122,
+    "release_ms": 24.840364,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.77931595,
+    "pre_gain": 14.201629,
+    "bias": 0.082339466,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.99994296,
+      -0.9993305,
+      -0.9963711,
+      -0.9883834,
+      -0.9686945,
+      -0.91962385,
+      -0.7927749,
+      -0.48689252,
+      0.0,
+      0.5182592,
+      0.8164522,
+      0.9307375,
+      0.9733202,
+      0.9901444,
+      0.99692684,
+      0.9994334,
+      0.9999517
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.0043382533,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Basses",
+    "role": "bass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Basses-Low",
+      "Basses-Hi"
+    ],
+    "source_synth_id": "surge-xt",
+    "source_synth_name": "Surge XT",
+    "source_patch_name": "FM Bass 5",
+    "source_pack": "Hi",
+    "source_sha256": "9f0baa0d23f057a8de2bd1c6381333bc85ee73397edede6c921baf477a596764",
+    "acoustic_fingerprint": "afp1:eda4dcffe60b2ecd:ede4d1ab939b88655752525252525252:0044a780"
+  }
+}

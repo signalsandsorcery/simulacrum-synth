@@ -1,0 +1,130 @@
+{
+  "name": "HS Force Majeur mono",
+  "category": "Drones",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 61.15796,
+  "master_gain": 0.8066768,
+  "amp_vel_sens": 0.09716605,
+  "accent_gain_boost": 0.0036818162,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.79605424,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 675.39813,
+    "resonance": 0.07947102,
+    "svf_morph": 0.0,
+    "drive": 1.4144642,
+    "keytrack": 0.8415723,
+    "env_mod_octaves": -0.24025166,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.2546574,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 0.9993572,
+    "decay_ms": 36.234634,
+    "sustain": 0.6717213,
+    "release_ms": 1694.2351,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 0.9993572,
+    "decay_ms": 161.09184,
+    "sustain": 0.0,
+    "release_ms": 1694.2351,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 1.8500003,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 3.5812297,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 140.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.27120584,
+    "pre_gain": 3.8928673,
+    "bias": 0.32641095,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 13425.825,
+    "per_voice": false,
+    "curve": [
+      -0.9997766,
+      -0.9973834,
+      -0.9859973,
+      -0.95665133,
+      -0.8917765,
+      -0.7635776,
+      -0.54907125,
+      -0.27101707,
+      0.0,
+      0.34198213,
+      0.64727527,
+      0.83681726,
+      0.93085,
+      0.9733665,
+      0.99154764,
+      0.9984313,
+      0.99986625
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.051923744,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.45,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Drones",
+    "role": "pads",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Drones-Low",
+      "Drones-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "HS Force Majeur mono",
+    "source_pack": "1 BASS",
+    "source_sha256": "d66a95c4daa365be307d499fa01fbe1c8723481d18e836107906bb425ea87b8e",
+    "acoustic_fingerprint": "afp1:f985dc9fe91b07c9:f0e3d3caab9b816a60534c4847464545:827c568a"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "name": "IW BP Strings Ensemble 2",
+  "category": "Strings",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.14588252,
+  "amp_vel_sens": 0.070006944,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.53711504,
+    "osc1_pulse_width": 0.20033894,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.6003472,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.54390836,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 1339.2412,
+    "resonance": 0.22470196,
+    "svf_morph": 0.0,
+    "drive": 1.1929199,
+    "keytrack": 0.75875604,
+    "env_mod_octaves": -0.5627816,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 304.48877,
+    "decay_ms": 61.00255,
+    "sustain": 0.52408695,
+    "release_ms": 383.04233,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 560.8011,
+    "sustain": 0.4143313,
+    "release_ms": 383.04233,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 2.4499998,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 11.339908,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 10.0,
+    "bias": 0.0,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 4200.0,
+    "per_voice": false,
+    "curve": [
+      -1.0416756,
+      -1.0387963,
+      -1.0251355,
+      -0.9901494,
+      -0.91406757,
+      -0.7686761,
+      -0.5366895,
+      -0.24585041,
+      0.04194526,
+      0.33391163,
+      0.6284712,
+      0.8477361,
+      0.9590278,
+      0.99062854,
+      0.98647255,
+      0.97467166,
+      0.96481675
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.39481017,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.3509466,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Strings",
+    "role": "strings",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Strings-Low",
+      "Strings-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "IW BP Strings Ensemble 2",
+    "source_pack": "Ingo Weidner",
+    "source_sha256": "e255599a0e6db86e50181aba6d6c02e431a858802a22790cfe8be4d6a3b17c98",
+    "acoustic_fingerprint": "afp1:4da6f4ff740823cf:9eb5c8beae98837f72635b5957555554:00b88e6a"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "name": "Pacman Psychedelic Breakfast",
+  "category": "Rhythms",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.08169037,
+  "amp_vel_sens": 0.0,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.78093714,
+    "osc1_pulse_width": 0.1,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.59468144,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 6.431662,
+    "sub_level": 0.37160853,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.85,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 6275.8896,
+    "resonance": 0.045935355,
+    "svf_morph": 0.0,
+    "drive": 1.9841816,
+    "keytrack": 0.06308413,
+    "env_mod_octaves": 2.057794,
+    "vel_mod_octaves": 0.23419675,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 128.95248,
+    "decay_ms": 37.000652,
+    "sustain": 0.75399625,
+    "release_ms": 8.0,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 1050.0394,
+    "sustain": 0.12,
+    "release_ms": 8.0,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.95,
+    "pre_gain": 19.5,
+    "bias": 0.43874997,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 15500.0,
+    "per_voice": false,
+    "curve": [
+      -0.965018,
+      -0.9770234,
+      -0.99895066,
+      -1.0284002,
+      -1.0485462,
+      -1.0218084,
+      -0.8829168,
+      -0.5430469,
+      -0.04194526,
+      0.63780504,
+      0.91188043,
+      0.9965949,
+      1.0255928,
+      1.0362402,
+      1.0402318,
+      1.0416325,
+      1.0419182
+    ]
+  },
+  "fx": {
+    "low_shelf_db": -2.0802395,
+    "mid_peak_db": -1.6893219,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": -0.36072892,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.74256146,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Rhythms",
+    "role": "perc",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Rhythms-Low",
+      "Rhythms-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "Pacman Psychedelic Breakfast",
+    "source_pack": "2 Experimental FX (I-Z)",
+    "source_sha256": "593b389092e35f67f70653cea4db93b0cdabf908d2722ffd6e3a0356097a5da1",
+    "acoustic_fingerprint": "afp1:0ec7f06f76482fed:aa9694a0939080837e7a726f67656260:00de56b5"
+  }
+}

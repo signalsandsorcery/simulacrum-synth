@@ -1,0 +1,130 @@
+{
+  "name": "Prince of Persia 2",
+  "category": "Guitars",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.13937804,
+  "amp_vel_sens": 0.41827667,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.3404469,
+    "osc1_pulse_width": 0.41264927,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.5054051,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 3.7242243,
+    "sub_level": 0.052169774,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.45606667,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 10995.614,
+    "resonance": 0.259754,
+    "svf_morph": 0.0,
+    "drive": 1.2286816,
+    "keytrack": 0.19038132,
+    "env_mod_octaves": 1.8981009,
+    "vel_mod_octaves": 0.07699838,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 12.267422,
+    "decay_ms": 153.14177,
+    "sustain": 0.17373101,
+    "release_ms": 637.40784,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 12.267422,
+    "decay_ms": 655.00964,
+    "sustain": 0.48154962,
+    "release_ms": 637.40784,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 5.7499967,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 6.7679276,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 28.0,
+    "bias": 0.35,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 15500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9999447,
+      -0.99935,
+      -0.996476,
+      -0.9887155,
+      -0.96956366,
+      -0.9216938,
+      -0.7970922,
+      -0.49238506,
+      0.0,
+      0.597799,
+      0.867014,
+      0.9526217,
+      0.98214036,
+      0.99345887,
+      0.99796736,
+      0.99962574,
+      0.9999682
+    ]
+  },
+  "fx": {
+    "low_shelf_db": -0.22625537,
+    "mid_peak_db": 0.458496,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": 2.1954415,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.3387638,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.2661996,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Guitars",
+    "role": "plucked",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Guitars-Low",
+      "Guitars-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "Prince of Persia 2",
+    "source_pack": "6 Instruments",
+    "source_sha256": "156be9cba0aeeb0e8d44db1faa15c2f7f055ff6ccb93abf5e9796b2e8d1dc9c0",
+    "acoustic_fingerprint": "afp1:45a6d077762446dd:929698948f8c8f7f827b74776d69665f:00448a7b"
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "name": "Acid Alloy Bass",
+  "category": "Basses",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.8500116,
+  "amp_vel_sens": 0.5731453,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.60464954,
+    "osc1_pulse_width": 0.5494668,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.99756825,
+    "osc2_shape": 0.624,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 10.8558855,
+    "sub_level": 0.1594356,
+    "unison_voices": 1,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 4.0,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 169.19995,
+    "resonance": 0.13465622,
+    "svf_morph": 0.0,
+    "drive": 0.9008005,
+    "keytrack": 0.79695445,
+    "env_mod_octaves": 0.6462097,
+    "vel_mod_octaves": 0.073212095,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 2.5646396,
+    "decay_ms": 557.9381,
+    "sustain": 0.0652584,
+    "release_ms": 28.06455,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 2.5646396,
+    "decay_ms": 291.87,
+    "sustain": 0.064813145,
+    "release_ms": 28.06455,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.0,
+    "pre_gain": 1.0,
+    "bias": 0.0,
+    "pre_hpf_hz": 30.0,
+    "post_lpf_hz": 16000.0,
+    "per_voice": false,
+    "curve": [
+      -1.0,
+      -0.875,
+      -0.75,
+      -0.625,
+      -0.5,
+      -0.375,
+      -0.25,
+      -0.125,
+      0.0,
+      0.125,
+      0.25,
+      0.375,
+      0.5,
+      0.625,
+      0.75,
+      0.875,
+      1.0
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 1.0,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.0,
+    "chorus_mix": 0.0017988584,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.00621284,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Basses",
+    "role": "bass",
+    "registers": [
+      "Low"
+    ],
+    "desktop_categories": [
+      "Basses-Low"
+    ],
+    "source_synth_id": "msfa-dx7",
+    "source_synth_name": "MSFA DX7",
+    "source_patch_name": "Acid Alloy Bass",
+    "source_pack": "FM Basses",
+    "source_sha256": "c38d09994e7b4343b081e254a468db8380f43918b7045d6582856c1f43dd920e",
+    "acoustic_fingerprint": "afp1:e4a0dcd7ea26eedd:b5aaa786807674737373737373737373:001aa411"
+  }
+}

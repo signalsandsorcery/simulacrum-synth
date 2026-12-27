@@ -1,0 +1,130 @@
+{
+  "name": "HS Vocal Clav",
+  "category": "Pianos",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 31.093466,
+  "master_gain": 0.19285849,
+  "amp_vel_sens": 0.108825,
+  "accent_gain_boost": 0.7509381,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.36405918,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 517.67883,
+    "resonance": 0.40979618,
+    "svf_morph": 0.0,
+    "drive": 1.937526,
+    "keytrack": 0.30431786,
+    "env_mod_octaves": 2.3263738,
+    "vel_mod_octaves": 0.40407375,
+    "accent_sweep_octaves": 0.9667293,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 2.4743876,
+    "decay_ms": 97.37222,
+    "sustain": 0.5397486,
+    "release_ms": 14.657831,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 2.4743876,
+    "decay_ms": 101.03725,
+    "sustain": 0.0,
+    "release_ms": 14.657831,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.82184196,
+    "pre_gain": 8.052604,
+    "bias": 0.35983372,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 9604.028,
+    "per_voice": false,
+    "curve": [
+      -0.99985397,
+      -0.998288,
+      -0.9907837,
+      -0.9710305,
+      -0.9252061,
+      -0.8255543,
+      -0.6306996,
+      -0.3289302,
+      0.0,
+      0.42010337,
+      0.73381835,
+      0.889277,
+      0.95553774,
+      0.9832875,
+      0.9947512,
+      0.9990297,
+      0.9999173
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.1635729,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Pianos",
+    "role": "keys",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Pianos-Low",
+      "Pianos-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "HS Vocal Clav",
+    "source_pack": "3 POLY SYNTH",
+    "source_sha256": "12ba3b2305b41594a175a8e276107e7ea09eac67ac2284609a488019a5322293",
+    "acoustic_fingerprint": "afp1:0de6f42f760007cc:95a492a7b3bea679776b615c59585857:008f56bb"
+  }
+}

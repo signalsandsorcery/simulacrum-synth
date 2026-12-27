@@ -1,0 +1,130 @@
+{
+  "name": "TUC Square Echo Bass",
+  "category": "Basses",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 117.88794,
+  "master_gain": 2.2429502,
+  "amp_vel_sens": 0.17904148,
+  "accent_gain_boost": 0.3402551,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.08739567,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.14,
+    "attack_burst_ms": 14.0,
+    "bandpass_hz": 2800.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 1029.0447,
+    "resonance": 0.1303052,
+    "svf_morph": 0.0,
+    "drive": 1.0178082,
+    "keytrack": 0.55402637,
+    "env_mod_octaves": 2.5413456,
+    "vel_mod_octaves": 0.14991361,
+    "accent_sweep_octaves": 1.4050255,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 0.6,
+    "decay_ms": 392.35236,
+    "sustain": 0.0,
+    "release_ms": 18.220198,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 0.6,
+    "decay_ms": 77.27338,
+    "sustain": 0.0,
+    "release_ms": 18.220198,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 0.35,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.33351374,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.46909833,
+    "pre_gain": 1.2492919,
+    "bias": 0.63668656,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 16309.922,
+    "per_voice": false,
+    "curve": [
+      -0.9990334,
+      -0.98881125,
+      -0.9432666,
+      -0.8447125,
+      -0.68758494,
+      -0.49400204,
+      -0.30101073,
+      -0.13405763,
+      0.0,
+      0.2241887,
+      0.47294402,
+      0.69484335,
+      0.8495226,
+      0.9370668,
+      0.9792404,
+      0.99608797,
+      0.9996654
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 3.7148454,
+    "mid_peak_db": 0.51253855,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": 0.12659483,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.0804725,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.07708219,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Basses",
+    "role": "bass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Basses-Low",
+      "Basses-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "TUC Square Echo Bass",
+    "source_pack": "1 BASS",
+    "source_sha256": "12e03b3cc6f5ce8fb45721281b70e30bf92deefd63599311f61560349840f15f",
+    "acoustic_fingerprint": "afp1:e9b49fdee89b82cf:d0c9bda29792817069625e5c5b5a5a5a:b6449c07"
+  }
+}

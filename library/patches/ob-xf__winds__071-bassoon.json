@@ -1,0 +1,129 @@
+{
+  "name": "071 Bassoon",
+  "category": "Winds",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.17054227,
+  "amp_vel_sens": 0.66502714,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.4267232,
+    "osc1_pulse_width": 0.15159386,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.65184635,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 4.1973467,
+    "sub_level": 0.14781572,
+    "unison_voices": 1,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 1061.139,
+    "resonance": 0.02,
+    "svf_morph": 0.0,
+    "drive": 1.3804367,
+    "keytrack": 0.77757996,
+    "env_mod_octaves": -0.05361128,
+    "vel_mod_octaves": 0.38744718,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 20.841782,
+    "decay_ms": 77.76211,
+    "sustain": 0.5349012,
+    "release_ms": 75.72233,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 20.841782,
+    "decay_ms": 59.321842,
+    "sustain": 0.5357698,
+    "release_ms": 75.72233,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.6825163,
+    "pre_gain": 13.145632,
+    "bias": 0.43874997,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -1.0811543,
+      -1.0799345,
+      -1.0740455,
+      -1.0581357,
+      -1.0194734,
+      -0.9291665,
+      -0.7331069,
+      -0.3859491,
+      0.03932368,
+      0.64268094,
+      0.9755149,
+      1.0808797,
+      1.0773231,
+      1.0305921,
+      0.9808943,
+      0.9466227,
+      0.92879397
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.011572281,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Winds",
+    "role": "winds",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Winds-Low",
+      "Winds-Hi"
+    ],
+    "source_synth_id": "ob-xf",
+    "source_synth_name": "OB-Xf",
+    "source_patch_name": "071 Bassoon",
+    "source_sha256": "5d1c83b39110baae5d8bc8c8bdbfd172114a19125e6b22e0f0f878a18bc004ce",
+    "acoustic_fingerprint": "afp1:c5a6d43f760226cd:b2b5b9aea6a69d8c7970624e4f494746:00655689"
+  }
+}

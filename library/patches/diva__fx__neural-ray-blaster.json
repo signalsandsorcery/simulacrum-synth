@@ -1,0 +1,130 @@
+{
+  "name": "Neural Ray Blaster",
+  "category": "FX",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.25177717,
+  "amp_vel_sens": 0.086392716,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.39450496,
+    "osc1_pulse_width": 0.41525644,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.5705922,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 4.0785675,
+    "sub_level": 0.112778366,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.16993813,
+    "analog_drift_cents": 4.0,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 2164.1125,
+    "resonance": 0.19355345,
+    "svf_morph": 0.0,
+    "drive": 1.924763,
+    "keytrack": 0.8746819,
+    "env_mod_octaves": 2.3130069,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 8.206744,
+    "decay_ms": 220.71974,
+    "sustain": 0.90943575,
+    "release_ms": 17.280699,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 8.206744,
+    "decay_ms": 681.7072,
+    "sustain": 0.12,
+    "release_ms": 17.280699,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 28.0,
+    "bias": -0.3,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": true,
+    "curve": [
+      -0.85140914,
+      -0.79396135,
+      -0.7610414,
+      -0.75680065,
+      -0.7520458,
+      -0.6918972,
+      -0.5276414,
+      -0.2699532,
+      0.0018193512,
+      0.22909793,
+      0.481821,
+      0.7030464,
+      0.8535132,
+      0.9370201,
+      0.9767829,
+      0.9925793,
+      0.9959269
+    ]
+  },
+  "fx": {
+    "low_shelf_db": -3.4223018,
+    "mid_peak_db": -0.9667389,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": -1.9132478,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.046556495,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.19044328,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "FX",
+    "role": "fx",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "FX-Low",
+      "FX-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "Neural Ray Blaster",
+    "source_pack": "2 Experimental FX (I-Z)",
+    "source_sha256": "c60f341d7cb0b8799d1e688e1d69b8da0375a35af4820bd257c26371d4bb905e",
+    "acoustic_fingerprint": "afp1:0dc7f06f764005cc:8ea4a29fa19c968f8a7f73695f544c46:00c064ed"
+  }
+}

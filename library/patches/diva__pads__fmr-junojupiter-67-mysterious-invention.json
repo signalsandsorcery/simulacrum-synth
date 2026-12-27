@@ -1,0 +1,130 @@
+{
+  "name": "FMR JunoJupiter 67 Mysterious Invention",
+  "category": "Pads",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.14232782,
+  "amp_vel_sens": 0.6516292,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.68046176,
+    "osc1_pulse_width": 0.53713566,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.89716274,
+    "osc2_shape": 0.624,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 8.307835,
+    "sub_level": 0.3183258,
+    "unison_voices": 1,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 3964.9934,
+    "resonance": 0.041209124,
+    "svf_morph": 0.0,
+    "drive": 1.2260628,
+    "keytrack": 0.54428935,
+    "env_mod_octaves": 0.9403646,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 51.86298,
+    "decay_ms": 74.571175,
+    "sustain": 0.840206,
+    "release_ms": 453.1703,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 39.17928,
+    "sustain": 0.5642868,
+    "release_ms": 453.1703,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 16.150024,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 28.533764,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.95,
+    "pre_gain": 17.27744,
+    "bias": -0.18134138,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -1.0123332,
+      -1.0064301,
+      -0.9936911,
+      -0.97229505,
+      -0.9423662,
+      -0.9005492,
+      -0.8160824,
+      -0.5616898,
+      0.017380731,
+      0.5251559,
+      0.7893175,
+      0.8598869,
+      0.8548372,
+      0.83133996,
+      0.8217542,
+      0.8397455,
+      0.87867373
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.0,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.119865544,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Pads",
+    "role": "pads",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Pads-Low",
+      "Pads-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "FMR JunoJupiter 67 Mysterious Invention",
+    "source_pack": "Fernando's hardware factory",
+    "source_sha256": "70b48afe6d91613af43fff5e629f3fd1e8640a2ce2400898e9aebbc615fbb061",
+    "acoustic_fingerprint": "afp1:8ca6d47f760a26cd:cebeb4a29991847d79706660565c5041:00925690"
+  }
+}

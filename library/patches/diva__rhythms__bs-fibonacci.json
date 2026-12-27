@@ -1,0 +1,130 @@
+{
+  "name": "BS Fibonacci",
+  "category": "Rhythms",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.15713076,
+  "amp_vel_sens": 0.11000131,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.22944027,
+    "osc1_pulse_width": 0.55184656,
+    "pwm_depth": 0.10035689,
+    "osc2_level": 0.56695443,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 7.1076055,
+    "sub_level": 0.14751536,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.8491779,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 449.33316,
+    "resonance": 0.17377587,
+    "svf_morph": 0.0,
+    "drive": 2.4918027,
+    "keytrack": 1.1,
+    "env_mod_octaves": -0.91802186,
+    "vel_mod_octaves": 0.18859066,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 72.22094,
+    "decay_ms": 72.16052,
+    "sustain": 0.93874186,
+    "release_ms": 11.96887,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 122.66612,
+    "sustain": 0.8569895,
+    "release_ms": 11.96887,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 5.0499973,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 58.09267,
+    "amp_tremolo": 0.21175183,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.9181762,
+    "pre_gain": 15.716467,
+    "bias": -0.18533735,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.85157627,
+      -0.79591817,
+      -0.77150106,
+      -0.78907037,
+      -0.8318159,
+      -0.86072725,
+      -0.8149508,
+      -0.5638097,
+      0.0018193512,
+      0.5062223,
+      0.8059033,
+      0.92375994,
+      0.96821654,
+      0.9858725,
+      0.9930052,
+      0.99564344,
+      0.9961891
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.57993245,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Rhythms",
+    "role": "perc",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Rhythms-Low",
+      "Rhythms-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "BS Fibonacci",
+    "source_pack": "BrontoScorpio",
+    "source_sha256": "fc12a2e2df98df353c1b7a30123cb8eac38449135b05a4b2a7511d450b3108b0",
+    "acoustic_fingerprint": "afp1:0dc7d47f760827cd:ccb8afb1ac9c8b7369625c5856565555:00a856db"
+  }
+}

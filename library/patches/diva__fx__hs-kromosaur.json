@@ -1,0 +1,130 @@
+{
+  "name": "HS Kromosaur",
+  "category": "FX",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.2711742,
+  "amp_vel_sens": 0.08808177,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.33033898,
+    "osc1_pulse_width": 0.10784745,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.7039555,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 4.9795985,
+    "sub_level": 0.1197443,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.69222105,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 940.428,
+    "resonance": 0.25300586,
+    "svf_morph": 0.0,
+    "drive": 1.7161334,
+    "keytrack": 0.6202581,
+    "env_mod_octaves": -0.9992645,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 75.57489,
+    "decay_ms": 30.840769,
+    "sustain": 0.48661757,
+    "release_ms": 301.67136,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 69.73811,
+    "sustain": 0.38360634,
+    "release_ms": 301.67136,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.62574804,
+    "pre_gain": 12.526341,
+    "bias": -0.011275396,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.99994147,
+      -0.9993124,
+      -0.9962733,
+      -0.9880745,
+      -0.9678872,
+      -0.9177088,
+      -0.78881747,
+      -0.4819401,
+      0.0,
+      0.4777831,
+      0.7854475,
+      0.91606486,
+      0.9671918,
+      0.9878079,
+      0.99618894,
+      0.9992967,
+      0.99994004
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.46377012,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.37289855,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "FX",
+    "role": "fx",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "FX-Low",
+      "FX-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "HS Kromosaur",
+    "source_pack": "7 EFFECTS",
+    "source_sha256": "ba7515ea6c7993cbf8f04486f1010560fc9a24fe82e79df95b153dee1d6eb9d3",
+    "acoustic_fingerprint": "afp1:cda4d4ff741a27cd:d0caccbeb1a28b76665d544d4a494949:00825b62"
+  }
+}

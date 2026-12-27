@@ -1,0 +1,130 @@
+{
+  "name": "SG Brassy Bob",
+  "category": "Brass",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.25428414,
+  "amp_vel_sens": 0.2524617,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.4792143,
+    "osc1_pulse_width": 0.33203655,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.8407383,
+    "osc2_shape": 0.624,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 9.2796,
+    "sub_level": 0.24632542,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.3997288,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 2868.5903,
+    "resonance": 0.24122421,
+    "svf_morph": 0.0,
+    "drive": 1.5844481,
+    "keytrack": 1.0799603,
+    "env_mod_octaves": -1.2855886,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 800.0,
+    "decay_ms": 61.35424,
+    "sustain": 0.9663694,
+    "release_ms": 185.73944,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 247.72594,
+    "sustain": 0.8296394,
+    "release_ms": 185.73944,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.61649877,
+    "pre_gain": 12.425441,
+    "bias": 0.1331965,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9999277,
+      -0.99915135,
+      -0.99540544,
+      -0.9853392,
+      -0.96079445,
+      -0.90118575,
+      -0.75604105,
+      -0.44365603,
+      0.0,
+      0.4934996,
+      0.79795915,
+      0.9221071,
+      0.9697369,
+      0.9887816,
+      0.99649686,
+      0.99935377,
+      0.9999449
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.045798205,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.018988539,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Brass",
+    "role": "brass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Brass-Low",
+      "Brass-Hi"
+    ],
+    "source_synth_id": "diva",
+    "source_synth_name": "Diva",
+    "source_patch_name": "SG Brassy Bob",
+    "source_pack": "Sjoerd van Geffen",
+    "source_sha256": "1097898f1a4653c8762fe14e9046609cf92648e2a7b7a18dd719b939e7d05c5f",
+    "acoustic_fingerprint": "afp1:0d87d47f764827cc:cdc5b9b3a8a49680746c5d554c46413e:00bb56d4"
+  }
+}

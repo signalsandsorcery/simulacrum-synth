@@ -54,11 +54,35 @@ afplay target/validation/audio/09_obxf_analog_marimba_simulacrum.wav
 
 ---
 
-## 2. Cloning Commercial macOS VST3 & AudioUnit Patches (Serum, Diva, Surge XT, Vital)
+## 2. Cloning Commercial macOS VST3 Patches Natively (`simulacrum-vst3-daemon`)
 
-On your Mac, any installed `.vst3` (`/Library/Audio/Plug-Ins/VST3/`) or `.component` AudioUnit (`/Library/Audio/Plug-Ins/Components/`) can be probed headlessly at faster-than-realtime speed without opening a DAW.
+Any installed macOS `.vst3` (`/Library/Audio/Plug-Ins/VST3/`) can be hosted directly out-of-process at faster-than-realtime speed via the native Objective-C++ `simulacrum-vst3-daemon` (compiled against the Steinberg VST3 SDK, with automatic vendor preset unwrapping for Serum/Surge XT `.fxp`, u-he Diva `.h2p`, Vital `.vital`, Native Instruments `.nksf`, and Steinberg `.vstpreset`, plus crash isolation and periodic 200-preset daemon recycling):
 
-### Quickest Path (`pedalboard` bridge — already included)
+```bash
+./scripts/build-vst3-daemon.sh
+
+./target/release/simulacrum crawl \
+  --synth "Diva" \
+  --vst3 "/Library/Audio/Plug-Ins/VST3/Diva.vst3" \
+  --bank-dir "/Library/Audio/Presets/u-he/Diva" \
+  --extensions h2p \
+  --out-library library \
+  --showcase-ab-dir target/validation/audio/installed_synths_ab
+```
+
+### Unified Signals & Sorcery Multi-Synth Library (`library/`)
+`library/` now contains **3,369 QA-verified, two-tier deduplicated Simulacrum presets** (28 MB total JSON, `3,369 / 3,369` verified through `simulacrum_abi.wasm`):
+- **u-he Diva** (Factory + Atmos/Deform/Oxide/Performer): **1,575** presets
+- **Surge XT** (S&S Curated `~/Documents/Surge XT` + Factory): **673** presets
+- **OB-Xf** (Oberheim Polyphonic Virtual Analog): **480** presets
+- **Vital**: **297** presets
+- **Xfer Serum**: **278** presets
+- **MSFA DX7** (6-Operator FM): **39** presets
+- **Open303** (TB-303 Diode-Ladder Acid): **27** presets
+- *(Note on Native Instruments Massive X: `.nksf` RIFF `PCHK` unwrapping is built into `vst3_daemon.rs`; run `simulacrum crawl --synth "Massive X" --vst3 "/Library/Audio/Plug-Ins/VST3/Massive X.vst3" --bank-dir "/Users/Shared/Massive X Factory Library" --out-library library` whenever Native Access / `NTKDaemon` is active on the host Mac.)*
+- **Coverage & Fidelity:** Populates **24/24** official S&S categories and **44/44** Desktop `-Low`/`-Hi` register buckets at **`1.68 dB`** mean held-out Multi-Resolution STFT error, **`5.61 dB`** mean Log-ERB error, and **`0.960`** mean timbre cosine similarity.
+
+### Optional Python `pedalboard` Fallback Bridge
 ```bash
 uv venv .venv
 source .venv/bin/activate
@@ -72,20 +96,6 @@ uv pip install pedalboard
   --out-patch patches/velvet_diva_brass.json \
   --out-renders target/ab_listen
 ```
-*(Tip: If invoking `scripts/pedalboard_vst_oracle.py` directly via `--oracle-cmd ./scripts/pedalboard_vst_oracle.py`, ensure `python3` in `PATH` is the `.venv` Python where `pedalboard` is installed, or update line 1's shebang to `#!/usr/bin/env -S uv run --with pedalboard python3`!)*
-
-### Batch-Crawling Entire Preset Banks with Incremental Two-Tier Deduplication
-When importing banks (e.g. Serum, Diva, Vital, Surge XT) and re-importing later as new presets arrive, `simulacrum crawl` deduplicates automatically, maps every preset to Signals & Sorcery's 24 `OFFICIAL_PRESET_CATEGORIES` + 44 `-Low`/`-Hi` Desktop register buckets + Web `InstrumentType` roles, disambiguates distinct same-named presets (`"Reese"` vs `"Reese (Pack B)"`), enforces the held-out sequence QA gate, and writes `preset-manifest.json` + `desktop-category-manifest.json`:
-
-```bash
-./target/release/simulacrum crawl \
-  --synth "Serum" \
-  --oracle-cmd ./.venv/bin/python3 \
-  --plugin "/Library/Audio/Plug-Ins/VST3/Serum.vst3" \
-  --bank-dir "/path/to/Serum Presets" \
-  --out-library target/serum_library
-```
-*(If using `scripts/pedalboard_vst_oracle.py` directly, pass `--oracle-cmd ./scripts/pedalboard_vst_oracle.py`.)*
 
 ---
 

@@ -1,0 +1,130 @@
+{
+  "name": "FM Pluck",
+  "category": "Plucks",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.32603067,
+  "amp_vel_sens": 0.8666098,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.48896483,
+    "osc1_pulse_width": 0.15710987,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.83322966,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 2.272608,
+    "sub_level": 0.12965001,
+    "unison_voices": 1,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.09466998,
+    "analog_drift_cents": 4.0,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.14,
+    "attack_burst_ms": 14.0,
+    "bandpass_hz": 2800.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 589.87415,
+    "resonance": 0.02,
+    "svf_morph": 0.0,
+    "drive": 1.6424024,
+    "keytrack": 0.38998768,
+    "env_mod_octaves": 2.405424,
+    "vel_mod_octaves": 0.9340009,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 9.603348,
+    "decay_ms": 621.07495,
+    "sustain": 0.1302571,
+    "release_ms": 1012.0584,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 9.603348,
+    "decay_ms": 384.84674,
+    "sustain": 0.12,
+    "release_ms": 1012.0584,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.15066001,
+    "pre_gain": 7.3435636,
+    "bias": -0.042611923,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9999004,
+      -0.99883175,
+      -0.9936889,
+      -0.97997475,
+      -0.9471614,
+      -0.8708604,
+      -0.70148873,
+      -0.38867408,
+      0.0,
+      0.3748744,
+      0.686265,
+      0.8617152,
+      0.94288707,
+      0.9782633,
+      0.99313724,
+      0.9987288,
+      0.99989164
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.061251808,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.105944,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Plucks",
+    "role": "plucked",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Plucks-Low",
+      "Plucks-Hi"
+    ],
+    "source_synth_id": "surge-xt",
+    "source_synth_name": "Surge XT",
+    "source_patch_name": "FM Pluck",
+    "source_pack": "Plucks",
+    "source_sha256": "837c6a859b0ee66b2555d2b25e34dfc1c3e1c820ba23991f433bb45df1dd620f",
+    "acoustic_fingerprint": "afp1:e5a4dcf7f02a2ecd:c1b8b8b6a09f8c7971675f5854525050:0044ad34"
+  }
+}

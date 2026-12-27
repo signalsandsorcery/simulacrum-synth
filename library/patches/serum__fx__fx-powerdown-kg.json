@@ -1,0 +1,130 @@
+{
+  "name": "FX PowerDown [KG]",
+  "category": "FX",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.03601224,
+  "amp_vel_sens": 0.19956452,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.2713931,
+    "osc1_pulse_width": 0.29364106,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.74599135,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 2.8851824,
+    "sub_level": 0.17314005,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.85,
+    "analog_drift_cents": 4.0,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 9445.095,
+    "resonance": 0.6051611,
+    "svf_morph": 0.0,
+    "drive": 1.3802621,
+    "keytrack": 0.22337279,
+    "env_mod_octaves": 1.2897887,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 446.21585,
+    "decay_ms": 40.258224,
+    "sustain": 0.81220007,
+    "release_ms": 1101.9913,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 579.9082,
+    "sustain": 0.67359114,
+    "release_ms": 1101.9913,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 28.0,
+    "bias": 0.0,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 4200.0,
+    "per_voice": false,
+    "curve": [
+      -1.1539319,
+      -0.9671439,
+      -0.9781633,
+      -1.1316489,
+      -0.9360556,
+      -0.65618443,
+      -0.62449044,
+      -0.4897922,
+      0.018351052,
+      0.52831894,
+      0.6646449,
+      0.6907732,
+      0.95572567,
+      1.1318585,
+      0.9612482,
+      0.9390893,
+      1.1203061
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.73292035,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.43972757,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "FX",
+    "role": "fx",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "FX-Low",
+      "FX-Hi"
+    ],
+    "source_synth_id": "serum",
+    "source_synth_name": "Serum",
+    "source_patch_name": "FX PowerDown [KG]",
+    "source_pack": "FX",
+    "source_sha256": "1015be266854f5294542e85161b357f430951568099c4b46d6fafdf7e3486c5c",
+    "acoustic_fingerprint": "afp1:0ec3f06f76086ecd:9c8f8387878a8c7e7777777977757471:00ce56ac"
+  }
+}

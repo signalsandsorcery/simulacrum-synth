@@ -1,0 +1,130 @@
+{
+  "name": "Comb Seq",
+  "category": "Synths",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.28928372,
+  "amp_vel_sens": 0.2800818,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.2781907,
+    "osc1_pulse_width": 0.3299116,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.49845895,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 3.5854177,
+    "sub_level": 0.11067567,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.35146528,
+    "analog_drift_cents": 4.0,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 1859.3086,
+    "resonance": 0.28463978,
+    "svf_morph": 0.0,
+    "drive": 1.9197376,
+    "keytrack": 0.18343535,
+    "env_mod_octaves": -0.9030037,
+    "vel_mod_octaves": 0.0005927024,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 29.201223,
+    "decay_ms": 46.955215,
+    "sustain": 0.65758526,
+    "release_ms": 172.69206,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 29.201223,
+    "decay_ms": 96.49007,
+    "sustain": 0.44975603,
+    "release_ms": 172.69206,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.6101064,
+    "pre_gain": 12.355707,
+    "bias": 0.04488428,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 4200.0,
+    "per_voice": false,
+    "curve": [
+      -0.99993575,
+      -0.999246,
+      -0.99591565,
+      -0.98694545,
+      -0.96494764,
+      -0.91079575,
+      -0.7748128,
+      -0.46501228,
+      0.0,
+      0.48162273,
+      0.7885617,
+      0.91758454,
+      0.9678347,
+      0.98805434,
+      0.9962669,
+      0.9993112,
+      0.99994135
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.22673312,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.1329679,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Synths",
+    "role": "lead",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Synths-Low",
+      "Synths-Hi"
+    ],
+    "source_synth_id": "surge-xt",
+    "source_synth_name": "Surge XT",
+    "source_patch_name": "Comb Seq",
+    "source_pack": "Sequences",
+    "source_sha256": "3f30a1416d0dee320e48dbb99827a330e3802a6a19a37b1470b9d05ccc91af9d",
+    "acoustic_fingerprint": "afp1:87a6f07e740823cd:aba4b0c0bfb8a794856c54444444403d:00ac5b73"
+  }
+}

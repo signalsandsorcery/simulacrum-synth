@@ -1,0 +1,130 @@
+{
+  "name": "Koala 1",
+  "category": "Synths",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 21.354553,
+  "master_gain": 0.21805248,
+  "amp_vel_sens": 0.0,
+  "accent_gain_boost": 0.04736896,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.24416149,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 1091.5106,
+    "resonance": 0.49620825,
+    "svf_morph": 0.0,
+    "drive": 4.138595,
+    "keytrack": 0.34042227,
+    "env_mod_octaves": 4.021505,
+    "vel_mod_octaves": 0.13944049,
+    "accent_sweep_octaves": 0.4107056,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 2.206888,
+    "decay_ms": 138.18372,
+    "sustain": 0.7277135,
+    "release_ms": 24.863049,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 2.206888,
+    "decay_ms": 104.0239,
+    "sustain": 0.0,
+    "release_ms": 24.863049,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.80857235,
+    "pre_gain": 17.596165,
+    "bias": 0.20249707,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 17434.502,
+    "per_voice": false,
+    "curve": [
+      -0.9999188,
+      -0.9990466,
+      -0.9948422,
+      -0.9835723,
+      -0.9562643,
+      -0.89090633,
+      -0.7367946,
+      -0.4231584,
+      0.0,
+      0.4791898,
+      0.7865928,
+      0.916625,
+      0.967429,
+      0.9878988,
+      0.9962177,
+      0.999302,
+      0.9999405
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 1.4049791,
+    "mid_peak_db": -0.8626769,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": -0.65554756,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.13861206,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.12587088,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Synths",
+    "role": "lead",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Synths-Low",
+      "Synths-Hi"
+    ],
+    "source_synth_id": "surge-xt",
+    "source_synth_name": "Surge XT",
+    "source_patch_name": "Koala 1",
+    "source_pack": "Leads",
+    "source_sha256": "2d23b0347a2ae449afbac2ee30967ced216fe91244b37abeb3a1d5ac1185f0c9",
+    "acoustic_fingerprint": "afp1:cd87c43b43431788:b3a1a9bc86918d917d756b645d55514e:824456ff"
+  }
+}
