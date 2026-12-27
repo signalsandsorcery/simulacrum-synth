@@ -1,0 +1,20 @@
+[package]
+name = "simulacrum-foundry"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Offline active-probe inverse synth compiler and validation suite for Simulacrum Synth"
+
+[[bin]]
+name = "simulacrum"
+path = "src/main.rs"
+
+[dependencies]
+simulacrum-core = { path = "../simulacrum-core" }
+serde.workspace = true
+serde_json.workspace = true
+rustfft.workspace = true
+rayon.workspace = true
+libloading.workspace = true
+hound.workspace = true
+clap.workspace = true

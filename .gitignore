@@ -1,0 +1,6 @@
+/target
+*.wav
+*.so
+*.dylib
+*.dll
+.DS_Store

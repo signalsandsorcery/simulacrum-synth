@@ -1,0 +1,15 @@
+[package]
+name = "simulacrum-abi"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "WEB_INSTRUMENT_ABI_V1 (0x46574901) C ABI and WebAssembly wrapper for Simulacrum Synth"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+simulacrum-core = { path = "../simulacrum-core" }
+
+[dev-dependencies]
+serde_json.workspace = true
