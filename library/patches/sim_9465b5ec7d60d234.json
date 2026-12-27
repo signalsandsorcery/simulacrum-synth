@@ -1,0 +1,128 @@
+{
+  "name": "HS Albert Hall Mini",
+  "category": "Brass",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 89.616196,
+  "master_gain": 0.9047962,
+  "amp_vel_sens": 0.08591814,
+  "accent_gain_boost": 0.18388872,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.03459976,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 609.92444,
+    "resonance": 0.42092335,
+    "svf_morph": 0.0,
+    "drive": 1.9384196,
+    "keytrack": 0.6493024,
+    "env_mod_octaves": 2.670848,
+    "vel_mod_octaves": 0.30695197,
+    "accent_sweep_octaves": 0.27196538,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 31.808428,
+    "decay_ms": 30.178175,
+    "sustain": 0.9260014,
+    "release_ms": 210.49,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 31.808428,
+    "decay_ms": 217.70909,
+    "sustain": 0.0,
+    "release_ms": 210.49,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.02248235,
+    "pre_gain": 1.0809166,
+    "bias": 0.20194149,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 17622.36,
+    "per_voice": false,
+    "curve": [
+      -0.9993307,
+      -0.9922165,
+      -0.9596979,
+      -0.8846306,
+      -0.75126964,
+      -0.56398994,
+      -0.35475343,
+      -0.16050531,
+      0.0,
+      0.18666874,
+      0.40530524,
+      0.62375844,
+      0.7992912,
+      0.9115433,
+      0.97000194,
+      0.9942813,
+      0.9995097
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.041102696,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.081319556,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Brass",
+    "role": "brass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Brass-Low",
+      "Brass-Hi"
+    ],
+    "source_synth_hash": "s1_fe418dd71583048b",
+    "signature_sha256": "cd2ce637ca0fb7ada11d78ada9510a01c60ba240bd369f6768383017ea78c494",
+    "source_sha256": "6a30378c56dbe6bfde510fbd5a8bfb1850fd6cb827e6e364b6b95b1af707068e",
+    "acoustic_fingerprint": "afp1:ddc5d4bb455b05c8:d1bfd0b9b1938d786a6158534e4b4948:9e9564e9"
+  }
+}

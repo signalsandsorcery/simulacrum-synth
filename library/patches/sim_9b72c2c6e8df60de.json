@@ -1,0 +1,128 @@
+{
+  "name": "TAS Pancake",
+  "category": "Rhythms",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.12332261,
+  "amp_vel_sens": 0.0,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.35560694,
+    "osc1_pulse_width": 0.1,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.7016793,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 4.8398786,
+    "sub_level": 0.4279671,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.85,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 5422.3086,
+    "resonance": 0.030106168,
+    "svf_morph": 0.0,
+    "drive": 1.622334,
+    "keytrack": 0.14959152,
+    "env_mod_octaves": -0.16839635,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 19.144285,
+    "decay_ms": 107.53905,
+    "sustain": 0.52916795,
+    "release_ms": 274.52042,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 19.144285,
+    "decay_ms": 510.96542,
+    "sustain": 0.39426997,
+    "release_ms": 274.52042,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.7499976,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 10.425122,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 10.0,
+    "bias": 0.0,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 15500.0,
+    "per_voice": false,
+    "curve": [
+      -1.2098198,
+      -1.0103102,
+      -0.9959453,
+      -1.1106762,
+      -0.87215763,
+      -0.56318164,
+      -0.53148764,
+      -0.42589426,
+      0.03932368,
+      0.51053697,
+      0.62147856,
+      0.6348852,
+      0.8948428,
+      1.0694197,
+      0.89842206,
+      0.8761857,
+      1.0573901
+    ]
+  },
+  "fx": {
+    "low_shelf_db": -0.0010728199,
+    "mid_peak_db": -1.6044643,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": 0.040739678,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.71005946,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.26286831,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Rhythms",
+    "role": "perc",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Rhythms-Low",
+      "Rhythms-Hi"
+    ],
+    "source_synth_hash": "s1_fe418dd71583048b",
+    "signature_sha256": "3e861a1202e364fc4f1270be73a3dd638d4e2a13827d149c53a52657d247e6f2",
+    "source_sha256": "ec0eaf00b561fc5967ba397dde81b89f94da3d9a6e3eb8bcabe42546e422a9d4",
+    "acoustic_fingerprint": "afp1:cda4d4ff740a2ecd:c5b4bea59a90857a736c66605c585350:007c8465"
+  }
+}

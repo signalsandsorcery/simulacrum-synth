@@ -1,0 +1,128 @@
+{
+  "name": "FMR Juno 39 Glass Bells",
+  "category": "Bells",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.23028581,
+  "amp_vel_sens": 0.097020105,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.36215425,
+    "osc1_pulse_width": 0.3747109,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.6644409,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 3.6575367,
+    "sub_level": 0.0,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.85,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 935.0191,
+    "resonance": 0.25951555,
+    "svf_morph": 0.0,
+    "drive": 2.0839167,
+    "keytrack": 0.55222046,
+    "env_mod_octaves": -0.34150004,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.15904784
+  },
+  "amp_env": {
+    "attack_ms": 35.06275,
+    "decay_ms": 26.164612,
+    "sustain": 0.8061022,
+    "release_ms": 80.95057,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 35.06275,
+    "decay_ms": 44.418114,
+    "sustain": 0.76863444,
+    "release_ms": 80.95057,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 1.4500002,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 8.212151,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 320.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.6937691,
+    "pre_gain": 13.26839,
+    "bias": -0.0051720515,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.999945,
+      -0.9993536,
+      -0.9964957,
+      -0.9887779,
+      -0.96972716,
+      -0.9220841,
+      -0.7979108,
+      -0.4934374,
+      0.0,
+      0.4915097,
+      0.79640913,
+      0.9213676,
+      0.969427,
+      0.98866326,
+      0.99645954,
+      0.99934685,
+      0.9999444
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.75,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.4223316,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Bells",
+    "role": "bells",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Bells-Low",
+      "Bells-Hi"
+    ],
+    "source_synth_hash": "s1_fe418dd71583048b",
+    "signature_sha256": "c683ea17c4d9611905bed3637799d51ccba9b038af5e57e66fc4be28740c3b34",
+    "source_sha256": "acbbcfa28c8533cf300b8c450e5baa91de5f24ffc7c968c98e5bae0818c03599",
+    "acoustic_fingerprint": "afp1:8da6d43f570647cd:a7b3b7bab793a96581615b5a53525150:004476c4"
+  }
+}

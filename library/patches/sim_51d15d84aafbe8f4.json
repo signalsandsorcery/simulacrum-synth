@@ -1,0 +1,128 @@
+{
+  "name": "HS Contrabass Teeth",
+  "category": "Basses",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 180.0,
+  "master_gain": 0.78877586,
+  "amp_vel_sens": 0.05302649,
+  "accent_gain_boost": 0.13295348,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.0,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 2578.115,
+    "resonance": 0.14586276,
+    "svf_morph": 0.0,
+    "drive": 1.7529469,
+    "keytrack": 0.5017289,
+    "env_mod_octaves": -1.5,
+    "vel_mod_octaves": 0.23059279,
+    "accent_sweep_octaves": 0.3490152,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 4.963583,
+    "decay_ms": 33.406044,
+    "sustain": 0.9278639,
+    "release_ms": 8.201255,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 4.963583,
+    "decay_ms": 274.77026,
+    "sustain": 0.0,
+    "release_ms": 8.201255,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 1.8500003,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 5.01624,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.2104479,
+    "pre_gain": 1.0061002,
+    "bias": 0.5318563,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 16104.904,
+    "per_voice": false,
+    "curve": [
+      -0.9988928,
+      -0.9872119,
+      -0.9357793,
+      -0.8276145,
+      -0.6626014,
+      -0.4688511,
+      -0.28285134,
+      -0.1253856,
+      0.0,
+      0.19145095,
+      0.4142498,
+      0.6337318,
+      0.8067721,
+      0.9155082,
+      0.9714703,
+      0.99457127,
+      0.9995347
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 5.6648192,
+    "mid_peak_db": 0.3914814,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": 1.4574454,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.0,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Basses",
+    "role": "bass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Basses-Low",
+      "Basses-Hi"
+    ],
+    "source_synth_hash": "s1_fe418dd71583048b",
+    "signature_sha256": "88f12cc0acb2b2a7356380a55c69565c5c657dc288f492cb93e3b5ed70294582",
+    "source_sha256": "b0a47ada45937ae827d0bf083b35c3141dbf6d3c2decb143c4d363fa93d54a7c",
+    "acoustic_fingerprint": "afp1:fdc5d4bac15b01c8:d1ceccb0a49c908076695e5349433e3c:b6a256bb"
+  }
+}

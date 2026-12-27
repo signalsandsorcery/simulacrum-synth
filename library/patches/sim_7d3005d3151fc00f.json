@@ -1,0 +1,128 @@
+{
+  "name": "TH Rough Rider",
+  "category": "Rhythms",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 62.59974,
+  "master_gain": 0.409447,
+  "amp_vel_sens": 0.05626433,
+  "accent_gain_boost": 0.17619716,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.10949517,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 3931.2341,
+    "resonance": 0.2726633,
+    "svf_morph": 0.0,
+    "drive": 1.864541,
+    "keytrack": 0.73926574,
+    "env_mod_octaves": 0.5846126,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.3139248,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 6.7917037,
+    "decay_ms": 69.063736,
+    "sustain": 0.6274499,
+    "release_ms": 190.00926,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 6.7917037,
+    "decay_ms": 413.765,
+    "sustain": 0.0,
+    "release_ms": 190.00926,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.70552665,
+    "pre_gain": 4.7026687,
+    "bias": 0.21315026,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 14935.711,
+    "per_voice": false,
+    "curve": [
+      -0.9998283,
+      -0.99798644,
+      -0.9891824,
+      -0.9661715,
+      -0.9136625,
+      -0.80327564,
+      -0.5996204,
+      -0.30573517,
+      0.0,
+      0.3540474,
+      0.6620315,
+      0.84649736,
+      0.9356007,
+      0.97531295,
+      0.99218136,
+      0.9985501,
+      0.9998764
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 4.2848253,
+    "mid_peak_db": -0.4124591,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": -0.69653165,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.53156173,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Rhythms",
+    "role": "perc",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Rhythms-Low",
+      "Rhythms-Hi"
+    ],
+    "source_synth_hash": "s1_fe418dd71583048b",
+    "signature_sha256": "fb34bb0072e3e7eca8e756f125ff7a5aceca776de61a3529a7aff665dde69ab5",
+    "source_sha256": "f79e77c5183065b31e847d72bd58b80a741bd946f88f11307a9e744cb744620f",
+    "acoustic_fingerprint": "afp1:ddc7d4be645a21c8:d7bfbdaaa3928b8070645f5852504e4a:82c456ac"
+  }
+}

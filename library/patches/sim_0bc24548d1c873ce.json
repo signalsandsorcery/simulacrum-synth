@@ -1,0 +1,128 @@
+{
+  "name": "Best of Baroque - Unknown",
+  "category": "Organs",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.16222869,
+  "amp_vel_sens": 0.09730389,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.55644727,
+    "osc1_pulse_width": 0.2708754,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.635655,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 1.8169476,
+    "sub_level": 0.123189785,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.818482,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 2381.7974,
+    "resonance": 0.25543472,
+    "svf_morph": 0.0,
+    "drive": 1.9142423,
+    "keytrack": 0.99644375,
+    "env_mod_octaves": -1.0722765,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 116.57122,
+    "decay_ms": 76.22065,
+    "sustain": 0.85386884,
+    "release_ms": 264.18643,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 992.81366,
+    "sustain": 0.63654983,
+    "release_ms": 264.18643,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.5971412,
+    "pre_gain": 12.214268,
+    "bias": -0.02435025,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9999407,
+      -0.99930346,
+      -0.996225,
+      -0.9879219,
+      -0.9674892,
+      -0.9167671,
+      -0.78688395,
+      -0.4795484,
+      0.0,
+      0.47062707,
+      0.7795413,
+      0.9131539,
+      0.9659549,
+      0.987333,
+      0.9960386,
+      0.9992688,
+      0.9999378
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.66846085,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.39724666,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Organs",
+    "role": "keys",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Organs-Low",
+      "Organs-Hi"
+    ],
+    "source_synth_hash": "s1_fe418dd71583048b",
+    "signature_sha256": "f8ccf355f2e7683d68e3d2f3d735398a3aff21b293a7d80e1539660d670cb50a",
+    "source_sha256": "d134112eb630dd476b3048992886754277f24553fc109fb3671bbb9045c99d00",
+    "acoustic_fingerprint": "afp1:0da6f47f746807cc:a9aaa7afa98d9581956f6b6a534c4a4a:00a287a2"
+  }
+}

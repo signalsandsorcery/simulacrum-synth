@@ -1,0 +1,128 @@
+{
+  "name": "FMR Juno 31 Bass 1",
+  "category": "Basses",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.81015944,
+  "amp_vel_sens": 0.13878265,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.85741836,
+    "osc1_pulse_width": 0.23206773,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.94358504,
+    "osc2_shape": 0.624,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 9.452326,
+    "sub_level": 0.45933488,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.85,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 488.66516,
+    "resonance": 0.18383446,
+    "svf_morph": 0.0,
+    "drive": 2.2122142,
+    "keytrack": 0.8765491,
+    "env_mod_octaves": -0.49388468,
+    "vel_mod_octaves": 0.14949533,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 92.641426,
+    "decay_ms": 43.449917,
+    "sustain": 0.75666505,
+    "release_ms": 9.676866,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 667.70074,
+    "sustain": 0.12,
+    "release_ms": 9.676866,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 3.0499992,
+    "shape": 0.5,
+    "pitch_vibrato_cents": 27.434788,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 140.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.15598562,
+    "pre_gain": 7.4016614,
+    "bias": 0.105724044,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9998791,
+      -0.99858105,
+      -0.99234706,
+      -0.97582304,
+      -0.93685305,
+      -0.84908056,
+      -0.66605324,
+      -0.3574135,
+      0.0,
+      0.3920906,
+      0.7051585,
+      0.8730187,
+      0.94815874,
+      0.980372,
+      0.9938167,
+      0.9988556,
+      0.99990255
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.47601932,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Basses",
+    "role": "bass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Basses-Low",
+      "Basses-Hi"
+    ],
+    "source_synth_hash": "s1_fe418dd71583048b",
+    "signature_sha256": "44b2e2a75f6609fe6b189136ee6fb742332334762dfe6b584cce1a93a14d8cea",
+    "source_sha256": "db0c831663a47c4da909298d343eac620418219ef557b9ebf72445cce816e847",
+    "acoustic_fingerprint": "afp1:cc86d4ff741a2fcd:edcbd2b6a18e76675c58565655555555:00c75684"
+  }
+}

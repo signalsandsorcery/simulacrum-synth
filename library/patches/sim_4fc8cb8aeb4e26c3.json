@@ -1,0 +1,128 @@
+{
+  "name": "Van Veeteren",
+  "category": "Pianos",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.051380493,
+  "amp_vel_sens": 0.5728547,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.5111352,
+    "osc1_pulse_width": 0.4540982,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.8183948,
+    "osc2_shape": 0.624,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 9.673866,
+    "sub_level": 0.0,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.36333036,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.14,
+    "attack_burst_ms": 14.0,
+    "bandpass_hz": 2800.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 664.62634,
+    "resonance": 0.22467658,
+    "svf_morph": 0.0,
+    "drive": 1.3458867,
+    "keytrack": 1.0379304,
+    "env_mod_octaves": 1.0865772,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 4.640483,
+    "decay_ms": 509.1725,
+    "sustain": 0.10367097,
+    "release_ms": 18.323557,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 4.640483,
+    "decay_ms": 33.603554,
+    "sustain": 0.24538757,
+    "release_ms": 18.323557,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.9250229,
+    "pre_gain": 15.791159,
+    "bias": 0.09580352,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9999493,
+      -0.99940455,
+      -0.9967708,
+      -0.98964953,
+      -0.97201604,
+      -0.92757964,
+      -0.8095977,
+      -0.508855,
+      0.0,
+      0.54593015,
+      0.8354833,
+      0.93925995,
+      0.9767998,
+      0.9914588,
+      0.9973403,
+      0.99950993,
+      0.9999583
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.114261165,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.2232997,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Pianos",
+    "role": "keys",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Pianos-Low",
+      "Pianos-Hi"
+    ],
+    "source_synth_hash": "s1_fe418dd71583048b",
+    "signature_sha256": "f3c62919b4d16ef73951dffb1c115468d821fca3ab05f434efa4856a0fd449f0",
+    "source_sha256": "84796b7bed053804a6ff9ebc9e8d3f3fa8f505aacd0bcefaf418072da2ecd89f",
+    "acoustic_fingerprint": "afp1:e5a4dcf7f22a6ecd:d1a3afaca68a7f786c66625f5e5d5d5d:0044a13f"
+  }
+}

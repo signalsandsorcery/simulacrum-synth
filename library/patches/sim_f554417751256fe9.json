@@ -1,0 +1,128 @@
+{
+  "name": "FMR MM 65 Funk B (MW PWM)",
+  "category": "Plucks",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.070917904,
+  "amp_vel_sens": 0.5086387,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.4444251,
+    "osc1_pulse_width": 0.113860786,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.28601342,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.41008183,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.24810869,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 14310.093,
+    "resonance": 0.43405727,
+    "svf_morph": 0.0,
+    "drive": 2.640905,
+    "keytrack": 0.40322483,
+    "env_mod_octaves": -0.05022943,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.29154277
+  },
+  "amp_env": {
+    "attack_ms": 5.065731,
+    "decay_ms": 21.117008,
+    "sustain": 0.74085975,
+    "release_ms": 30.213137,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 5.065731,
+    "decay_ms": 33.713844,
+    "sustain": 0.4976045,
+    "release_ms": 30.213137,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 1.6500002,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.95,
+    "pre_gain": 16.15926,
+    "bias": 0.19306713,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9999432,
+      -0.9993332,
+      -0.9963857,
+      -0.9884297,
+      -0.9688155,
+      -0.9199116,
+      -0.7933728,
+      -0.48764738,
+      0.0,
+      0.563627,
+      0.84681743,
+      0.9441691,
+      0.9787781,
+      0.9922021,
+      0.9975736,
+      0.9995531,
+      0.999962
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.041627925,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.32426447,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Plucks",
+    "role": "plucked",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Plucks-Low",
+      "Plucks-Hi"
+    ],
+    "source_synth_hash": "s1_fe418dd71583048b",
+    "signature_sha256": "1374cd1dda2635b97c415b4d0865736f00f5baa0571ae05b9377196930e5eda2",
+    "source_sha256": "a27787af3eb6cce0cb9e71a2b1f88725d956101a8386f8ae73019be5431d7706",
+    "acoustic_fingerprint": "afp1:c5a6d47f762a66cd:b1afaba19a8c8875736f6c6765615c59:0044567f"
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "name": "HS ElecTom",
+  "category": "Percussion",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.32044083,
+  "amp_vel_sens": 0.8700001,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.5626228,
+    "osc1_pulse_width": 0.21929957,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.78983545,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.65004104,
+    "sub_level": 0.21478616,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.45014632,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.14,
+    "attack_burst_ms": 14.0,
+    "bandpass_hz": 2800.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 121.16346,
+    "resonance": 0.20235074,
+    "svf_morph": 0.0,
+    "drive": 1.1511606,
+    "keytrack": 0.6824324,
+    "env_mod_octaves": 1.2325935,
+    "vel_mod_octaves": 0.977897,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 31.371204,
+    "decay_ms": 338.21896,
+    "sustain": 0.10617917,
+    "release_ms": 685.481,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 31.371204,
+    "decay_ms": 623.58496,
+    "sustain": 0.06752742,
+    "release_ms": 685.481,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 28.0,
+    "bias": -0.3,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9960374,
+      -0.99386704,
+      -0.9835214,
+      -0.9567072,
+      -0.8966816,
+      -0.7752004,
+      -0.5644745,
+      -0.28127182,
+      -0.0018193512,
+      0.21777935,
+      0.4449878,
+      0.61974317,
+      0.7088774,
+      0.7371136,
+      0.754303,
+      0.7926736,
+      0.85129863
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.32485592,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.22749504,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Percussion",
+    "role": "perc",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Percussion-Low",
+      "Percussion-Hi"
+    ],
+    "source_synth_hash": "s1_fe418dd71583048b",
+    "signature_sha256": "1bae8cc6948a671b9cbbdd2f95983d52cd01ddf0c9d7d28e7527640c9e770963",
+    "source_sha256": "e3bfddc8a01c790bd04a8b895d19a69fd3416996cd671100fceeb00359b7e891",
+    "acoustic_fingerprint": "afp1:e0a0fcf7fc3a2edd:bbd8bb9a8b78746f6b67666565656565:00769211"
+  }
+}

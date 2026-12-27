@@ -1,0 +1,128 @@
+{
+  "name": "PL Crushed Pluck [AS]",
+  "category": "Plucks",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.6784916,
+  "amp_vel_sens": 0.3085456,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.82299477,
+    "osc1_pulse_width": 0.24540707,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.88650286,
+    "osc2_shape": 0.624,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 2.3826761,
+    "sub_level": 0.11946408,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.85,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.14,
+    "attack_burst_ms": 14.0,
+    "bandpass_hz": 2800.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 7173.0347,
+    "resonance": 0.32608914,
+    "svf_morph": 0.0,
+    "drive": 2.368303,
+    "keytrack": 0.47417375,
+    "env_mod_octaves": 2.6462984,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.38681573
+  },
+  "amp_env": {
+    "attack_ms": 14.940307,
+    "decay_ms": 143.3758,
+    "sustain": 0.056050163,
+    "release_ms": 963.20215,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 14.940307,
+    "decay_ms": 49.596184,
+    "sustain": 0.14434612,
+    "release_ms": 963.20215,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 1.1500001,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.65,
+    "pre_gain": 3.0,
+    "bias": 0.0,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 15500.0,
+    "per_voice": false,
+    "curve": [
+      -1.117939,
+      -1.1479604,
+      -1.1389751,
+      -1.0717174,
+      -0.9399578,
+      -0.7441297,
+      -0.4923598,
+      -0.22109103,
+      0.017380731,
+      0.25233462,
+      0.5074819,
+      0.72135913,
+      0.85960233,
+      0.93345225,
+      0.967882,
+      0.9814316,
+      0.98429286
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 2.9471025,
+    "mid_peak_db": -0.072886676,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": -0.96093345,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.731865,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.34383267,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Plucks",
+    "role": "plucked",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Plucks-Low",
+      "Plucks-Hi"
+    ],
+    "source_synth_hash": "s1_ee3739734d98fdb0",
+    "signature_sha256": "f3ff93041c4238a40994a0283582e9e84f6aa7347d2ec17843266313ea238851",
+    "source_sha256": "b14265e5c73883e1fdb64299ef5f0e80158b228971155f1dc6c7d4ed6c1cf66c",
+    "acoustic_fingerprint": "afp1:e5a4dcf7e2266edd:ceb1b8a1998a857a716b66625d5a5655:001aab25"
+  }
+}

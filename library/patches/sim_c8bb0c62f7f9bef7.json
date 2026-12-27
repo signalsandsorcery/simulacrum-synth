@@ -1,0 +1,128 @@
+{
+  "name": "IW Jupiter Synth Brass 5",
+  "category": "Brass",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.15025696,
+  "amp_vel_sens": 0.85378623,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.050367765,
+    "osc1_pulse_width": 0.30212665,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.5616762,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 8.0696125,
+    "sub_level": 0.0112478575,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.33230704,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 956.0616,
+    "resonance": 0.3965797,
+    "svf_morph": 0.0,
+    "drive": 1.6070476,
+    "keytrack": 0.9614983,
+    "env_mod_octaves": 1.9975789,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 11.372679,
+    "decay_ms": 85.793755,
+    "sustain": 0.38092595,
+    "release_ms": 87.94404,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 11.372679,
+    "decay_ms": 118.22096,
+    "sustain": 0.12,
+    "release_ms": 87.94404,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.64793307,
+    "pre_gain": 12.76836,
+    "bias": -0.23562044,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.99995667,
+      -0.9994904,
+      -0.997235,
+      -0.99112356,
+      -0.9759103,
+      -0.9370676,
+      -0.8305114,
+      -0.5384658,
+      0.0,
+      0.4535419,
+      0.7648881,
+      0.9057649,
+      0.9627833,
+      0.98611,
+      0.9956505,
+      0.9991969,
+      0.9999316
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.11005701,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.18588232,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Brass",
+    "role": "brass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Brass-Low",
+      "Brass-Hi"
+    ],
+    "source_synth_hash": "s1_fe418dd71583048b",
+    "signature_sha256": "a368d34742236b39dfb1661f6772229f72c49e857ff5b7310ad0b37c5475b9db",
+    "source_sha256": "cea2d8fb3241d1f084740ce81bd0f030fbebba62788d4034d44c217b5a18dd24",
+    "acoustic_fingerprint": "afp1:e5a4dc7f722226cd:b3abbbaca4939285776c615c57545250:00587a65"
+  }
+}

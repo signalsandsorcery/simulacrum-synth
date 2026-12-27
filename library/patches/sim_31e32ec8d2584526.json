@@ -1,0 +1,128 @@
+{
+  "name": "BS Dazzled",
+  "category": "Pads",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.098025575,
+  "amp_vel_sens": 0.2261364,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.114807844,
+    "osc1_pulse_width": 0.38313237,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.6391084,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 4.6925106,
+    "sub_level": 0.03675968,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.85,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 6043.164,
+    "resonance": 0.2813424,
+    "svf_morph": 0.0,
+    "drive": 1.9366131,
+    "keytrack": 1.0771055,
+    "env_mod_octaves": 1.3286197,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 452.78732,
+    "decay_ms": 79.29912,
+    "sustain": 0.84440935,
+    "release_ms": 20.25643,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 273.23605,
+    "sustain": 0.7761759,
+    "release_ms": 20.25643,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 3.7499986,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 6.896711,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 140.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 28.0,
+    "bias": 0.35,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.85155636,
+      -0.7956843,
+      -0.770236,
+      -0.7850498,
+      -0.82117534,
+      -0.83468395,
+      -0.75680834,
+      -0.47876304,
+      0.0018193512,
+      0.5954955,
+      0.86356324,
+      0.94891506,
+      0.97838783,
+      0.98969966,
+      0.9942074,
+      0.9958657,
+      0.99620813
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.71724135,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.4387941,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Pads",
+    "role": "pads",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Pads-Low",
+      "Pads-Hi"
+    ],
+    "source_synth_hash": "s1_fe418dd71583048b",
+    "signature_sha256": "9831cc532ef55d9b9ebdea64e1959ac38f6f595be0cf3e4c324efc8ccaeb1318",
+    "source_sha256": "a0cc68a0b5f66a83cdaa34afba0875aee49b8d396efb26051cae0462a29979cc",
+    "acoustic_fingerprint": "afp1:0da6d06f566467cc:8c91ac9f92948e897b7976666a665f5b:00929cc6"
+  }
+}

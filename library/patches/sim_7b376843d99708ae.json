@@ -1,0 +1,186 @@
+{
+  "name": "Euphonium",
+  "category": "Brass",
+  "source_family_hint": "fm_4op_harmonic_ep",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.321561,
+  "amp_vel_sens": 0.8923897,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "fm_operators",
+    "ops": [
+      {
+        "ratio": 14.0,
+        "detune_hz": 0.5,
+        "level": 0.55334467,
+        "carrier_mix": 0.0,
+        "vel_sens": 0.0257028,
+        "key_rate_scale": 0.45,
+        "env": {
+          "attack_ms": 1.2,
+          "decay_ms": 39.71436,
+          "sustain": 0.05,
+          "release_ms": 80.0,
+          "curve": 0.25
+        }
+      },
+      {
+        "ratio": 1.0,
+        "detune_hz": 0.0,
+        "level": 1.0,
+        "carrier_mix": 0.85,
+        "vel_sens": 0.99894726,
+        "key_rate_scale": 0.25,
+        "env": {
+          "attack_ms": 77.18992,
+          "decay_ms": 275.83896,
+          "sustain": 0.9489009,
+          "release_ms": 44.722668,
+          "curve": 0.32
+        }
+      },
+      {
+        "ratio": 2.0,
+        "detune_hz": -0.6,
+        "level": 3.2381725,
+        "carrier_mix": 0.0,
+        "vel_sens": 0.02184738,
+        "key_rate_scale": 0.3,
+        "env": {
+          "attack_ms": 25.0,
+          "decay_ms": 19.37104,
+          "sustain": 0.8862729,
+          "release_ms": 18.4,
+          "curve": 0.3
+        }
+      },
+      {
+        "ratio": 1.0,
+        "detune_hz": 0.8,
+        "level": 0.95,
+        "carrier_mix": 0.8515557,
+        "vel_sens": 0.99894726,
+        "key_rate_scale": 0.2,
+        "env": {
+          "attack_ms": 77.18992,
+          "decay_ms": 275.83896,
+          "sustain": 0.9489009,
+          "release_ms": 44.722668,
+          "curve": 0.32
+        }
+      }
+    ],
+    "feedback_op0": 0.23204842,
+    "routing_weights": [
+      1.0,
+      0.15,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_svf2_pole",
+    "cutoff_hz": 636.56323,
+    "resonance": 0.18102221,
+    "svf_morph": 0.0,
+    "drive": 1.05,
+    "keytrack": 0.60852927,
+    "env_mod_octaves": 2.150321,
+    "vel_mod_octaves": 0.5,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 77.18992,
+    "decay_ms": 275.83896,
+    "sustain": 0.9489009,
+    "release_ms": 44.722668,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 19.37104,
+    "sustain": 0.8862729,
+    "release_ms": 44.722668,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.0,
+    "pre_gain": 1.0,
+    "bias": 0.0,
+    "pre_hpf_hz": 30.0,
+    "post_lpf_hz": 16000.0,
+    "per_voice": false,
+    "curve": [
+      -1.0,
+      -0.875,
+      -0.75,
+      -0.625,
+      -0.5,
+      -0.375,
+      -0.25,
+      -0.125,
+      0.0,
+      0.125,
+      0.25,
+      0.375,
+      0.5,
+      0.625,
+      0.75,
+      0.875,
+      1.0
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.0,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Brass",
+    "role": "brass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Brass-Low",
+      "Brass-Hi"
+    ],
+    "source_synth_hash": "s1_182aaf1d3d8b64e5",
+    "signature_sha256": "3be83b349093df3fa512e4c7955857c3e568e320727f2db10f9d0792ca236f6a",
+    "source_sha256": "4b3b2f372cd972415becb431cc0f6992eef12be7ed28262efb6af3a278e51826",
+    "acoustic_fingerprint": "afp1:1d86d47f764425cc:c3b9c8b7ae9d98846f5f534e4c4c4c4c:00a28ce2"
+  }
+}

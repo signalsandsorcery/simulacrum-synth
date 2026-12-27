@@ -1,0 +1,128 @@
+{
+  "name": "Aqua Nova 7",
+  "category": "Atmospheres",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 19.26014,
+  "master_gain": 0.35963896,
+  "amp_vel_sens": 0.30247715,
+  "accent_gain_boost": 0.563899,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.30674568,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 1655.3976,
+    "resonance": 0.8091582,
+    "svf_morph": 0.0,
+    "drive": 0.8,
+    "keytrack": 0.5308343,
+    "env_mod_octaves": 1.8674598,
+    "vel_mod_octaves": 0.45170903,
+    "accent_sweep_octaves": 1.4846634,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 0.9918788,
+    "decay_ms": 22.09276,
+    "sustain": 0.01608933,
+    "release_ms": 23.97935,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 0.9918788,
+    "decay_ms": 27.086416,
+    "sustain": 0.0,
+    "release_ms": 23.97935,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.044861097,
+    "pre_gain": 6.6434464,
+    "bias": 0.65,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 7700.107,
+    "per_voice": false,
+    "curve": [
+      -0.99975866,
+      -0.99717486,
+      -0.98490226,
+      -0.9534216,
+      -0.8845609,
+      -0.75115097,
+      -0.5343422,
+      -0.26149738,
+      0.0,
+      0.42282996,
+      0.73647594,
+      0.8907324,
+      0.95618683,
+      0.983542,
+      0.99483246,
+      0.99904484,
+      0.99991864
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.26346472,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Atmospheres",
+    "role": "atmospheres",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Atmospheres-Low",
+      "Atmospheres-Hi"
+    ],
+    "source_synth_hash": "s1_fe418dd71583048b",
+    "signature_sha256": "8a6dd817dacbed2aae57850ead0847cb5fd8966df3f54377a1febcc25253e8b2",
+    "source_sha256": "db0d457aadf69122185a9c6968741c0aef97093ec001cb68a321ca0a243c3156",
+    "acoustic_fingerprint": "afp1:06a3f06676382edd:7e7e7e7e7e7e7f7f828181828385807f:00e15b76"
+  }
+}

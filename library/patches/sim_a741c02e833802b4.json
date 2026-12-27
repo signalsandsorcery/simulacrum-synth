@@ -1,0 +1,128 @@
+{
+  "name": "Overdrive Guitar",
+  "category": "Guitars",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.14692123,
+  "amp_vel_sens": 0.95332,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.39103064,
+    "osc1_pulse_width": 0.24743846,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.651154,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 5.579652,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 926.7967,
+    "resonance": 0.13302745,
+    "svf_morph": 0.0,
+    "drive": 1.2321365,
+    "keytrack": 0.57360816,
+    "env_mod_octaves": 0.079554796,
+    "vel_mod_octaves": 0.09071107,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 47.157597,
+    "decay_ms": 128.59657,
+    "sustain": 0.8133235,
+    "release_ms": 84.88345,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 61.34076,
+    "sustain": 0.12,
+    "release_ms": 84.88345,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.8180563,
+    "pre_gain": 14.62425,
+    "bias": 0.25144964,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 4200.0,
+    "per_voice": false,
+    "curve": [
+      -0.9999292,
+      -0.9991686,
+      -0.9954981,
+      -0.9856306,
+      -0.9615453,
+      -0.9029096,
+      -0.7593511,
+      -0.4473188,
+      0.0,
+      0.54571646,
+      0.8353426,
+      0.9391982,
+      0.9767749,
+      0.9914493,
+      0.99733734,
+      0.99950933,
+      0.9999582
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.009947179,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Guitars",
+    "role": "plucked",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Guitars-Low",
+      "Guitars-Hi"
+    ],
+    "source_synth_hash": "s1_182aaf1d3d8b64e5",
+    "signature_sha256": "f30b0343dbc87fb56ff91a8a49d24e78207c4f4f6eb727451441c52367f7edf0",
+    "source_sha256": "64705b0b51d8b05bda71057a81d0be083b59330cb91f20e56296163e7414f9ed",
+    "acoustic_fingerprint": "afp1:4da4d47f526507cd:b1b5b4b1a9a59d91776f5b524c494848:006ea3b1"
+  }
+}

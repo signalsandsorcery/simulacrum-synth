@@ -1,0 +1,186 @@
+{
+  "name": "VT - Analog Mutations Bass 1",
+  "category": "Basses",
+  "source_family_hint": "fm_4op_metallic_bell",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 24.0,
+  "master_gain": 0.72608393,
+  "amp_vel_sens": 0.17067116,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "fm_operators",
+    "ops": [
+      {
+        "ratio": 3.5,
+        "detune_hz": 0.5,
+        "level": 3.9322278,
+        "carrier_mix": 0.0,
+        "vel_sens": 0.8695273,
+        "key_rate_scale": 0.45,
+        "env": {
+          "attack_ms": 1.2,
+          "decay_ms": 15.720028,
+          "sustain": 0.05,
+          "release_ms": 80.0,
+          "curve": 0.25
+        }
+      },
+      {
+        "ratio": 1.0,
+        "detune_hz": 0.0,
+        "level": 1.0,
+        "carrier_mix": 0.85,
+        "vel_sens": 0.11665843,
+        "key_rate_scale": 0.25,
+        "env": {
+          "attack_ms": 1.498667,
+          "decay_ms": 124.31449,
+          "sustain": 0.75394166,
+          "release_ms": 373.33566,
+          "curve": 0.32
+        }
+      },
+      {
+        "ratio": 7.0,
+        "detune_hz": -0.6,
+        "level": 0.18291664,
+        "carrier_mix": 0.0,
+        "vel_sens": 0.7390982,
+        "key_rate_scale": 0.3,
+        "env": {
+          "attack_ms": 25.0,
+          "decay_ms": 200.3732,
+          "sustain": 0.12,
+          "release_ms": 82.799995,
+          "curve": 0.3
+        }
+      },
+      {
+        "ratio": 1.0,
+        "detune_hz": 0.8,
+        "level": 0.95,
+        "carrier_mix": 0.7175421,
+        "vel_sens": 0.11665843,
+        "key_rate_scale": 0.2,
+        "env": {
+          "attack_ms": 1.498667,
+          "decay_ms": 124.31449,
+          "sustain": 0.75394166,
+          "release_ms": 373.33566,
+          "curve": 0.32
+        }
+      }
+    ],
+    "feedback_op0": 1.0568041,
+    "routing_weights": [
+      1.0,
+      0.15,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_svf2_pole",
+    "cutoff_hz": 1895.3735,
+    "resonance": 0.57411855,
+    "svf_morph": 0.0,
+    "drive": 1.05,
+    "keytrack": 0.63846254,
+    "env_mod_octaves": 4.960651,
+    "vel_mod_octaves": 0.5,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 1.498667,
+    "decay_ms": 124.31449,
+    "sustain": 0.75394166,
+    "release_ms": 373.33566,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 1.498667,
+    "decay_ms": 200.3732,
+    "sustain": 0.12,
+    "release_ms": 373.33566,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 1.6500002,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 5.1714745,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.0,
+    "pre_gain": 1.0,
+    "bias": 0.0,
+    "pre_hpf_hz": 30.0,
+    "post_lpf_hz": 16000.0,
+    "per_voice": false,
+    "curve": [
+      -1.0,
+      -0.875,
+      -0.75,
+      -0.625,
+      -0.5,
+      -0.375,
+      -0.25,
+      -0.125,
+      0.0,
+      0.125,
+      0.25,
+      0.375,
+      0.5,
+      0.625,
+      0.75,
+      0.875,
+      1.0
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 1.5703461,
+    "mid_peak_db": 0.23760961,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": 0.2199624,
+    "drive_amount": 1.0,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.0,
+    "chorus_mix": 0.6486361,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.055830467,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Basses",
+    "role": "bass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Basses-Low",
+      "Basses-Hi"
+    ],
+    "source_synth_hash": "s1_9d3a6a07bc59169a",
+    "signature_sha256": "4786097467048f6e52b3f3aa4b2aad5d3565e001c643c636bb34084ea34e0bbc",
+    "source_sha256": "d22fe32f8f8ba67efa0a58d4d0a6fc3e52a2b6632f759da97ef1789cab184236",
+    "acoustic_fingerprint": "afp1:ddc7d4bb655b0549:f1c7d5ac91877b6f686b6056514f4f4e:86b756f0"
+  }
+}

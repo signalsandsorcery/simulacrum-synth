@@ -1,0 +1,128 @@
+{
+  "name": "Kami",
+  "category": "Guitars",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.14163576,
+  "amp_vel_sens": 0.15581971,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.3261735,
+    "osc1_pulse_width": 0.29819068,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.78222156,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 3.3320343,
+    "sub_level": 0.0453908,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.80554795,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.14,
+    "attack_burst_ms": 14.0,
+    "bandpass_hz": 2800.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 14531.394,
+    "resonance": 0.20661058,
+    "svf_morph": 0.0,
+    "drive": 0.84829205,
+    "keytrack": 0.4721883,
+    "env_mod_octaves": 0.82026863,
+    "vel_mod_octaves": 0.877724,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.18948133
+  },
+  "amp_env": {
+    "attack_ms": 5.667245,
+    "decay_ms": 71.33575,
+    "sustain": 0.031146418,
+    "release_ms": 456.81735,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 5.667245,
+    "decay_ms": 178.91687,
+    "sustain": 0.12,
+    "release_ms": 456.81735,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 2.0500002,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.9006092,
+    "pre_gain": 15.524828,
+    "bias": 0.110750064,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9999471,
+      -0.999378,
+      -0.9966275,
+      -0.98919547,
+      -0.9708224,
+      -0.92470646,
+      -0.8034501,
+      -0.5006515,
+      0.0,
+      0.54351985,
+      0.83389056,
+      0.93856025,
+      0.9765163,
+      0.99135196,
+      0.99730676,
+      0.9995037,
+      0.9999578
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.6441359,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.07864921,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Guitars",
+    "role": "plucked",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Guitars-Low",
+      "Guitars-Hi"
+    ],
+    "source_synth_hash": "s1_fe418dd71583048b",
+    "signature_sha256": "50071dd700d2af895072136e96698d30d2afb5f7a28682ca931b560e39066475",
+    "source_sha256": "a4b4f994c13d07891c9b19bb21bfd96f9d6784eb9343b0883c58dc0f62676106",
+    "acoustic_fingerprint": "afp1:e6a0f857f8a22edd:95a7969f87937d837474706d6d6c6b6b:00449210"
+  }
+}

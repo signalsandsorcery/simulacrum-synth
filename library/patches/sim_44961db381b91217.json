@@ -1,0 +1,128 @@
+{
+  "name": "Euphonium Ensemble",
+  "category": "Brass",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.28525448,
+  "amp_vel_sens": 0.75098425,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.83946455,
+    "osc1_pulse_width": 0.2040652,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.39922398,
+    "osc2_shape": 0.624,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 8.319074,
+    "sub_level": 0.024339402,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.7991438,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 993.75,
+    "resonance": 0.0472259,
+    "svf_morph": 0.0,
+    "drive": 2.1285832,
+    "keytrack": 0.80890757,
+    "env_mod_octaves": -0.21934938,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 262.46838,
+    "decay_ms": 291.19922,
+    "sustain": 0.5596567,
+    "release_ms": 8.0,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 69.97162,
+    "sustain": 0.52821594,
+    "release_ms": 8.0,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.65,
+    "pre_gain": 3.0,
+    "bias": 0.0,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 15500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9962023,
+      -0.9957974,
+      -0.9938375,
+      -0.98851866,
+      -0.9752279,
+      -0.940967,
+      -0.84454757,
+      -0.5632249,
+      -0.0018193512,
+      0.55190647,
+      0.80771446,
+      0.8576638,
+      0.8305921,
+      0.7886121,
+      0.77135754,
+      0.7958917,
+      0.851574
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.5857063,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Brass",
+    "role": "brass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Brass-Low",
+      "Brass-Hi"
+    ],
+    "source_synth_hash": "s1_182aaf1d3d8b64e5",
+    "signature_sha256": "fc39c10aadb62289ace8b56a584d8f24f64229bfded1201c2da0935639e836ed",
+    "source_sha256": "5c91ae6cc421e04b02fc5259a7b14d35aa236dd1bf62b74de9a2ba4015cc9e90",
+    "acoustic_fingerprint": "afp1:4da4d4ff740023cd:b8b9c5b4ab9a94827062575250505050:009dae87"
+  }
+}

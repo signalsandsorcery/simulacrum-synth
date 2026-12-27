@@ -9,9 +9,10 @@ use std::path::{Path, PathBuf};
 
 use serde::{Deserialize, Serialize};
 use simulacrum_core::{
-    canonicalize_synth_id, compute_source_preset_sha256, hex_encode,
-    match_metadata_to_sands_category, PatchProvenance, PatchSpec, RegisterRange,
-    SandsPresetCategory, Sha256, VoiceMode,
+    canonicalize_synth_id, compute_obfuscated_preset_id, compute_patch_signature_sha256,
+    compute_source_preset_sha256, compute_synth_id_hash, hex_encode,
+    match_metadata_to_sands_category, sanitize_public_patch_name, PatchProvenance, PatchSpec,
+    RegisterRange, SandsPresetCategory, Sha256, VoiceMode,
 };
 
 use crate::compiler::{compile_patch_from_probes, CompilerConfig};
@@ -347,37 +348,39 @@ pub fn acoustic_fingerprints_match(fp_a: &str, fp_b: &str) -> Option<f32> {
     }
 }
 
-/// Attaches full S&S category mapping, `-Low`/`-Hi` register tags, canonical role, and two-tier signatures to a compiled `PatchSpec`.
+/// Attaches full S&S category mapping, `-Low`/`-Hi` register tags, canonical role, and obfuscated SHA-256 signatures to a compiled `PatchSpec`.
 pub fn attach_sands_provenance(
     patch: &mut PatchSpec,
     synth_name: &str,
     raw_category: &str,
     folder_hint: &str,
-    source_pack: Option<String>,
+    raw_original_name: &str,
     raw_preset_bytes: &[u8],
     session: &ProbeSession,
 ) -> PatchProvenance {
     let sands_category =
-        classify_sands_category(raw_category, folder_hint, &patch.name, &session.forensics);
+        classify_sands_category(raw_category, folder_hint, raw_original_name, &session.forensics);
     let registers = detect_register_eligibility(sands_category, &session.forensics);
     let desktop_categories = sands_category.desktop_categories(&registers);
     let role = sands_category.instrument_role().to_string();
     let source_synth_id = canonicalize_synth_id(synth_name);
+    let source_synth_hash = compute_synth_id_hash(&source_synth_id);
+    let signature_sha256 =
+        compute_patch_signature_sha256(&source_synth_hash, sands_category.as_str(), raw_original_name);
     let source_sha256 = compute_source_preset_sha256(&source_synth_id, raw_preset_bytes);
     let acoustic_fingerprint = compute_acoustic_fingerprint(session);
 
-    // Store official S&S base category directly on `patch.category` so every consumer gets a valid 24-category token!
+    // Store official S&S base category & sanitized display title directly on `patch`
     patch.category = sands_category.as_str().to_string();
+    patch.name = sanitize_public_patch_name(&patch.name);
 
     let prov = PatchProvenance {
         sands_category,
         role,
         registers,
         desktop_categories,
-        source_synth_id,
-        source_synth_name: synth_name.to_string(),
-        source_patch_name: patch.name.clone(),
-        source_pack,
+        source_synth_hash,
+        signature_sha256,
         source_sha256,
         acoustic_fingerprint,
     };
@@ -474,15 +477,12 @@ pub fn evaluate_qa_gate(
     }
 }
 
-/// Entry in Web Lab Schema-v1 `preset-manifest.json`.
+/// Entry in Web Lab Schema-v1 `preset-manifest.json` (source synthesizer names obfuscated via SHA-256 hashes).
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct WebManifestPresetEntry {
     pub id: String,
     pub name: String,
-    pub source: String,
-    pub source_synth_id: String,
-    pub folder: String,
     pub category: String,
     pub role: String,
     pub registers: Vec<RegisterRange>,
@@ -490,6 +490,8 @@ pub struct WebManifestPresetEntry {
     pub patch_path: String,
     pub size_bytes: usize,
     pub sha256: String,
+    pub source_synth_hash: String,
+    pub signature_sha256: String,
     pub source_sha256: String,
     pub acoustic_fingerprint: String,
     pub shuffle_eligible: bool,
@@ -531,7 +533,8 @@ pub struct DesktopPresetRef {
     pub name: String,
     pub category: String,
     pub patch_path: String,
-    pub source_synth_id: String,
+    pub source_synth_hash: String,
+    pub signature_sha256: String,
     pub source_sha256: String,
 }
 
@@ -539,6 +542,7 @@ pub struct DesktopPresetRef {
 pub struct FoundryCatalogLedger {
     pub entries: Vec<WebManifestPresetEntry>,
     by_source_sha: HashMap<String, String>,
+    by_signature_sha: HashMap<String, String>,
     used_ids: HashSet<String>,
     used_names_per_category: HashSet<(String, String)>,
 }
@@ -554,6 +558,7 @@ impl FoundryCatalogLedger {
         Self {
             entries: Vec::new(),
             by_source_sha: HashMap::new(),
+            by_signature_sha: HashMap::new(),
             used_ids: HashSet::new(),
             used_names_per_category: HashSet::new(),
         }
@@ -580,6 +585,11 @@ impl FoundryCatalogLedger {
     fn index_entry(&mut self, entry: WebManifestPresetEntry) {
         self.by_source_sha
             .insert(entry.source_sha256.clone(), entry.id.clone());
+        if !entry.signature_sha256.is_empty() {
+            self.by_signature_sha
+                .entry(entry.signature_sha256.clone())
+                .or_insert_with(|| entry.id.clone());
+        }
         self.used_ids.insert(entry.id.clone());
         self.used_names_per_category.insert((
             entry.category.to_ascii_lowercase(),
@@ -588,21 +598,28 @@ impl FoundryCatalogLedger {
         self.entries.push(entry);
     }
 
-    /// Tier-1 pre-probe fast check (`O(1)`, `< 1 ms`): returns the existing preset ID if `source_sha256` was already imported.
+    /// Tier-1a pre-probe fast check (`O(1)`, `< 1 ms`): returns the existing preset ID if `source_sha256` was already imported.
     pub fn find_exact_source_duplicate(&self, source_sha256: &str) -> Option<&str> {
         self.by_source_sha.get(source_sha256).map(|s| s.as_str())
     }
 
+    /// Tier-1b signature check (`O(1)`): returns the existing preset ID matching `SHA-256(synth_hash + category + patch_name)`.
+    pub fn find_signature_duplicate(&self, signature_sha256: &str) -> Option<&str> {
+        self.by_signature_sha
+            .get(signature_sha256)
+            .map(|s| s.as_str())
+    }
+
     /// Tier-2 post-probe check (before `CMA-ES` compile!): returns `(existing_id, erb_diff_db)` if an acoustically
-    /// identical patch from the same source synth is already in the catalog.
+    /// identical patch from the same source synth (`source_synth_hash`) is already in the catalog.
     pub fn find_acoustic_duplicate(
         &self,
-        source_synth_id: &str,
+        source_synth_id_or_hash: &str,
         candidate_afp: &str,
     ) -> Option<(&str, f32)> {
-        let canon = canonicalize_synth_id(source_synth_id);
+        let target_hash = compute_synth_id_hash(source_synth_id_or_hash);
         for e in &self.entries {
-            if e.source_synth_id == canon {
+            if e.source_synth_hash == target_hash {
                 if let Some(diff_db) =
                     acoustic_fingerprints_match(&e.acoustic_fingerprint, candidate_afp)
                 {
@@ -613,29 +630,27 @@ impl FoundryCatalogLedger {
         None
     }
 
-    /// Disambiguates display name & slug ID when two genuinely distinct patches share the same `(category, patch_name)`.
+    /// Sanitizes display name, disambiguates same-name distinct patches within `sands_category`, and assigns an
+    /// obfuscated deterministic hash ID (`"sim_<16-hex>"`).
     pub fn allocate_unique_name_and_id(
         &self,
-        source_synth_id: &str,
+        source_sha256: &str,
         sands_category: SandsPresetCategory,
         raw_name: &str,
         source_pack: Option<&str>,
     ) -> (String, String) {
         let cat_lower = sands_category.as_str().to_ascii_lowercase();
-        let base_name = raw_name.trim();
-        let clean_name = if base_name.is_empty() {
-            "Untitled Patch"
-        } else {
-            base_name
-        };
+        let clean_name = sanitize_public_patch_name(raw_name);
 
-        let mut chosen_name = clean_name.to_string();
+        let mut chosen_name = clean_name.clone();
         if self
             .used_names_per_category
             .contains(&(cat_lower.clone(), chosen_name.to_ascii_lowercase()))
         {
-            // Try pack/bank disambiguator first (e.g. "Reese (Pack B)")
-            if let Some(pack) = source_pack.map(str::trim).filter(|p| !p.is_empty()) {
+            if let Some(pack) = source_pack
+                .map(sanitize_public_patch_name)
+                .filter(|p| !p.is_empty() && p != "Untitled Patch")
+            {
                 let with_pack = format!("{clean_name} ({pack})");
                 if !self
                     .used_names_per_category
@@ -654,16 +669,11 @@ impl FoundryCatalogLedger {
             }
         }
 
-        let slug_base = format!(
-            "{}/{}/{}",
-            canonicalize_synth_id(source_synth_id),
-            slugify(sands_category.as_str()),
-            slugify(&chosen_name)
-        );
-        let mut chosen_id = slug_base.clone();
+        let hash_base = compute_obfuscated_preset_id(source_sha256);
+        let mut chosen_id = hash_base.clone();
         let mut k = 2usize;
         while self.used_ids.contains(&chosen_id) {
-            chosen_id = format!("{slug_base}-{k}");
+            chosen_id = format!("{hash_base}_{k}");
             k += 1;
         }
 
@@ -690,8 +700,9 @@ impl FoundryCatalogLedger {
             std::fs::create_dir_all(parent).map_err(|e| e.to_string())?;
         }
 
-        // Ensure `patch.category` matches official 24-category string
+        // Ensure `patch.category` matches official 24-category string & name is sanitized
         patch.category = prov.sands_category.as_str().to_string();
+        patch.name = sanitize_public_patch_name(&patch.name);
         let json_bytes = serde_json::to_vec_pretty(&patch).map_err(|e| e.to_string())?;
         let compiled_sha256 = hex_encode(&Sha256::digest(&json_bytes));
         std::fs::write(&full_patch_path, &json_bytes).map_err(|e| e.to_string())?;
@@ -699,12 +710,6 @@ impl FoundryCatalogLedger {
         let entry = WebManifestPresetEntry {
             id: preset_id,
             name: patch.name.clone(),
-            source: prov.source_synth_name.clone(),
-            source_synth_id: prov.source_synth_id.clone(),
-            folder: prov
-                .source_pack
-                .clone()
-                .unwrap_or_else(|| prov.sands_category.as_str().to_string()),
             category: prov.sands_category.as_str().to_string(),
             role: prov.role.clone(),
             registers: prov.registers.clone(),
@@ -712,6 +717,8 @@ impl FoundryCatalogLedger {
             patch_path: rel_patch_path,
             size_bytes: json_bytes.len(),
             sha256: compiled_sha256,
+            source_synth_hash: prov.source_synth_hash,
+            signature_sha256: prov.signature_sha256,
             source_sha256: prov.source_sha256,
             acoustic_fingerprint: prov.acoustic_fingerprint,
             shuffle_eligible: qa_verdict.passed,
@@ -745,7 +752,8 @@ impl FoundryCatalogLedger {
                     name: e.name.clone(),
                     category: dc.clone(),
                     patch_path: e.patch_path.clone(),
-                    source_synth_id: e.source_synth_id.clone(),
+                    source_synth_hash: e.source_synth_hash.clone(),
+                    signature_sha256: e.signature_sha256.clone(),
                     source_sha256: e.source_sha256.clone(),
                 });
                 bucket_map
@@ -1346,12 +1354,12 @@ where
             &session.forensics,
         );
         let (unique_name, preset_id) = ledger.allocate_unique_name_and_id(
-            &synth_id,
+            &source_sha,
             sands_cat,
             &item.display_name,
             item.pack_label.as_deref(),
         );
-        if unique_name != item.display_name {
+        if unique_name != sanitize_public_patch_name(&item.display_name) {
             report.disambiguated_same_name += 1;
         }
 
@@ -1431,14 +1439,10 @@ where
             &opts.synth_name,
             &item.embedded_category,
             &item.folder_hint,
-            item.pack_label.clone(),
+            &item.display_name,
             &raw_bytes,
             &session,
         );
-        // Preserve original pre-disambiguation name in `source_patch_name`
-        if let Some(ref mut p) = compiled_patch.provenance {
-            p.source_patch_name = item.display_name.clone();
-        }
 
         if qa.passed || opts.keep_rejected {
             if qa.passed && report.compiled_accepted < opts.showcase_max {
@@ -1635,8 +1639,16 @@ pub fn merge_staged_libraries(
                 rep.skipped_exact_source_sha += 1;
                 continue;
             }
+            if !entry.signature_sha256.is_empty()
+                && ledger
+                    .find_signature_duplicate(&entry.signature_sha256)
+                    .is_some()
+            {
+                rep.skipped_exact_source_sha += 1;
+                continue;
+            }
             if ledger
-                .find_acoustic_duplicate(&entry.source_synth_id, &entry.acoustic_fingerprint)
+                .find_acoustic_duplicate(&entry.source_synth_hash, &entry.acoustic_fingerprint)
                 .is_some()
             {
                 rep.skipped_acoustic_duplicate += 1;
@@ -1649,36 +1661,16 @@ pub fn merge_staged_libraries(
             let mut patch: PatchSpec = serde_json::from_str(&patch_txt)
                 .map_err(|e| format!("Corrupt staged patch {}: {e}", patch_file.display()))?;
 
-            let Some(mut prov) = patch.provenance.clone() else {
+            let Some(prov) = patch.provenance.clone() else {
                 continue;
             };
-            if prov
-                .source_pack
-                .as_deref()
-                .is_some_and(|p| p.eq_ignore_ascii_case("1 BASS") || p.eq_ignore_ascii_case("1 Basses"))
-                && matches!(
-                    prov.sands_category,
-                    SandsPresetCategory::Plucks | SandsPresetCategory::Rhythms
-                )
-            {
-                prov.sands_category = SandsPresetCategory::Basses;
-                prov.role = SandsPresetCategory::Basses.instrument_role().to_string();
-                prov.desktop_categories =
-                    SandsPresetCategory::Basses.desktop_categories(&prov.registers);
-                patch.category = SandsPresetCategory::Basses.as_str().to_string();
-                patch.provenance = Some(prov.clone());
-            }
-            let base_name = if !prov.source_patch_name.trim().is_empty() {
-                prov.source_patch_name.clone()
-            } else {
-                patch.name.clone()
-            };
+            let base_name = sanitize_public_patch_name(&patch.name);
 
             let (unique_name, preset_id) = ledger.allocate_unique_name_and_id(
-                &prov.source_synth_id,
+                &prov.source_sha256,
                 prov.sands_category,
                 &base_name,
-                prov.source_pack.as_deref(),
+                None,
             );
             if unique_name != base_name {
                 rep.disambiguated_same_name += 1;
@@ -1740,15 +1732,16 @@ mod tests {
 
         let cat_a = classify_sands_category("Polysynth", "Serum/BA - Alpha", "Reese", &session_a.forensics);
         assert_eq!(cat_a, SandsPresetCategory::Basses);
-        let (name_a, id_a) = ledger.allocate_unique_name_and_id("Serum", cat_a, "Reese", Some("Pack Alpha"));
+        let (name_a, id_a) = ledger.allocate_unique_name_and_id(&sha_a1, cat_a, "Reese", Some("Pack Alpha"));
         assert_eq!(name_a, "Reese");
+        assert!(id_a.starts_with("sim_"), "expected obfuscated sim_ hash id, got {id_a}");
         reese_a.name = name_a;
         attach_sands_provenance(
             &mut reese_a,
             "Serum",
             "Polysynth",
             "Serum/BA - Alpha",
-            Some("Pack Alpha".to_string()),
+            "Reese",
             fxp_bytes_a1,
             &session_a,
         );
@@ -1797,8 +1790,9 @@ mod tests {
             ledger2.find_acoustic_duplicate("Serum", &afp_b).is_none(),
             "distinct patch must not collide acoustically"
         );
+        let sha_b = compute_source_preset_sha256("Serum", fxp_bytes_b);
         let (name_b, id_b) = ledger2.allocate_unique_name_and_id(
-            "Serum",
+            &sha_b,
             SandsPresetCategory::Basses,
             "Reese",
             Some("Pack Beta"),
@@ -1811,7 +1805,7 @@ mod tests {
             "Serum",
             "Basses",
             "Serum/Pack Beta",
-            Some("Pack Beta".to_string()),
+            "Reese",
             fxp_bytes_b,
             &session_b,
         );
@@ -1821,8 +1815,24 @@ mod tests {
         ledger2.write_manifests(&tmp_dir).unwrap();
 
         assert_eq!(ledger2.entries.len(), 2);
-        assert!(tmp_dir.join("preset-manifest.json").exists());
-        assert!(tmp_dir.join("desktop-category-manifest.json").exists());
+        let manifest_txt = std::fs::read_to_string(tmp_dir.join("preset-manifest.json")).unwrap();
+        let desktop_txt =
+            std::fs::read_to_string(tmp_dir.join("desktop-category-manifest.json")).unwrap();
+        assert!(
+            !manifest_txt.to_ascii_lowercase().contains("serum"),
+            "manifest must never expose source synth name"
+        );
+        assert!(
+            !desktop_txt.to_ascii_lowercase().contains("serum"),
+            "desktop manifest must never expose source synth name"
+        );
+        for entry in std::fs::read_dir(tmp_dir.join("patches")).unwrap() {
+            let path = entry.unwrap().path();
+            let fname = path.file_name().unwrap().to_string_lossy().to_ascii_lowercase();
+            assert!(!fname.contains("serum"), "patch filename must be obfuscated: {fname}");
+            let body = std::fs::read_to_string(&path).unwrap().to_ascii_lowercase();
+            assert!(!body.contains("serum"), "patch JSON must never expose source synth name");
+        }
 
         let _ = std::fs::remove_dir_all(&tmp_dir);
     }

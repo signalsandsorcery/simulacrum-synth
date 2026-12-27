@@ -166,6 +166,11 @@ pub enum RegisterRange {
 }
 
 /// Signals & Sorcery categorization + two-tier deduplication provenance embedded inside `PatchSpec`.
+/// Signals & Sorcery categorization + three-tier obfuscated deduplication provenance embedded inside `PatchSpec`.
+///
+/// All source synthesizer identifiers and original patch names are stored exclusively as domain-separated SHA-256 hashes
+/// so shipped public patches and manifests never expose third-party synthesizer names while preserving 100% deterministic
+/// incremental deduplication across future preset imports.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct PatchProvenance {
     /// Canonical official S&S base category (one of the 24 `OFFICIAL_PRESET_CATEGORIES`).
@@ -178,19 +183,17 @@ pub struct PatchProvenance {
     /// Pre-formatted 44-bucket Desktop `EnginePresetService` category keys (e.g. `["Basses-Low", "Basses-Hi"]`).
     #[serde(default)]
     pub desktop_categories: Vec<String>,
-    /// Canonical normalized source synthesizer slug (e.g. `"serum"`, `"open303"`, `"msfa-dx7"`, `"ob-xf"`).
-    pub source_synth_id: String,
-    /// Human-readable source synthesizer name (e.g. `"Serum"`, `"Open303"`).
-    pub source_synth_name: String,
-    /// Original patch name in the source bank before any same-name disambiguation.
-    pub source_patch_name: String,
-    /// Optional bank/pack/subfolder label (used to disambiguate distinct patches sharing a name).
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub source_pack: Option<String>,
-    /// Tier-1 exact content signature: `SHA-256("simulacrum:source:v1\0" || source_synth_id || "\0" || raw_preset_bytes)`.
+    /// Obfuscated source synthesizer identifier: `"s1_" || SHA-256("simulacrum:synth-id:v1\0" || canonical_synth_id)[..16]`.
+    #[serde(default)]
+    pub source_synth_hash: String,
+    /// Hashed `(synth + category + original_patch_name)` signature:
+    /// `SHA-256("simulacrum:sig:v1\0" || source_synth_hash || "\0" || sands_category_lower || "\0" || raw_patch_name_lower)`.
+    #[serde(default)]
+    pub signature_sha256: String,
+    /// Tier-1 exact content signature: `SHA-256("simulacrum:source:v1\0" || canonical_synth_id || "\0" || raw_preset_bytes)`.
     /// Independent of `category` and filename so moving or re-categorizing a preset never creates a duplicate.
     pub source_sha256: String,
-    /// Tier-2 deterministic perceptual fingerprint (`"afp1:<16-hex-simhash>:<32-hex-erb16>"`) computed from active probes.
+    /// Tier-2 deterministic perceptual fingerprint (`"afp1:<16-hex-simhash>:<32-hex-erb16>:<8-hex-env>"`) computed from active probes.
     /// Catches identical sounds re-saved across different host/plugin wrapper formats (`.fxp` vs `.vstpreset`).
     pub acoustic_fingerprint: String,
 }
@@ -247,6 +250,102 @@ pub fn canonicalize_synth_id(raw: &str) -> String {
         "unknown-synth".to_string()
     } else {
         clean
+    }
+}
+
+/// Computes an obfuscated deterministic hash of a canonical synthesizer ID (`"s1_<16-hex>"`).
+/// Accepts either a raw/canonical synth name (`"Xfer Serum"`, `"diva"`) or an existing `"s1_<16-hex>"` hash idempotently.
+pub fn compute_synth_id_hash(synth_id_or_hash: &str) -> String {
+    let trimmed = synth_id_or_hash.trim();
+    if trimmed.len() == 19
+        && trimmed.starts_with("s1_")
+        && trimmed[3..].chars().all(|c| c.is_ascii_hexdigit())
+    {
+        return trimmed.to_ascii_lowercase();
+    }
+    let synth_id = canonicalize_synth_id(trimmed);
+    let mut hasher = Sha256::new();
+    hasher.update(b"simulacrum:synth-id:v1\0");
+    hasher.update(synth_id.as_bytes());
+    let digest = hex_encode(&hasher.finalize());
+    format!("s1_{}", &digest[..16])
+}
+
+/// Computes the deterministic `(synth + category + patch_name)` SHA-256 deduplication signature.
+pub fn compute_patch_signature_sha256(
+    synth_id_or_hash: &str,
+    sands_category: &str,
+    raw_patch_name: &str,
+) -> String {
+    let synth_hash = compute_synth_id_hash(synth_id_or_hash);
+    let cat_norm = sands_category.trim().to_ascii_lowercase();
+    let name_norm = raw_patch_name.trim().to_ascii_lowercase();
+    let mut hasher = Sha256::new();
+    hasher.update(b"simulacrum:sig:v1\0");
+    hasher.update(synth_hash.as_bytes());
+    hasher.update(b"\0");
+    hasher.update(cat_norm.as_bytes());
+    hasher.update(b"\0");
+    hasher.update(name_norm.as_bytes());
+    hex_encode(&hasher.finalize())
+}
+
+/// Computes the obfuscated deterministic preset ID (`"sim_<16-hex>"`) from `source_sha256`.
+pub fn compute_obfuscated_preset_id(source_sha256: &str) -> String {
+    let mut hasher = Sha256::new();
+    hasher.update(b"simulacrum:preset-id:v1\0");
+    hasher.update(source_sha256.trim().to_ascii_lowercase().as_bytes());
+    let digest = hex_encode(&hasher.finalize());
+    format!("sim_{}", &digest[..16])
+}
+
+fn replace_case_insensitive(input: &str, needle: &str, replacement: &str) -> String {
+    let needle_lower = needle.to_ascii_lowercase();
+    if needle_lower.is_empty() {
+        return input.to_string();
+    }
+    let mut out = String::with_capacity(input.len());
+    let mut cursor = 0usize;
+    let lower = input.to_ascii_lowercase();
+    while let Some(rel) = lower[cursor..].find(&needle_lower) {
+        let start = cursor + rel;
+        out.push_str(&input[cursor..start]);
+        out.push_str(replacement);
+        cursor = start + needle.len();
+    }
+    out.push_str(&input[cursor..]);
+    out
+}
+
+/// Scrubs third-party synthesizer/vendor names from public display titles while preserving musical descriptors.
+pub fn sanitize_public_patch_name(raw_name: &str) -> String {
+    let mut s = raw_name.trim().to_string();
+    for (needle, repl) in [
+        ("Stra Diva Rius", "Stradivarius"),
+        ("StraDIVAri", "Stradivari"),
+        ("SerumOfGod", "SynthOfGod"),
+        ("Surge XT", "Wave"),
+        ("OB-Xf", "Analog"),
+        ("OBXf", "Analog"),
+        ("Open303", "Acid"),
+        ("MSFA", "FM"),
+        ("DX7", "FM"),
+        ("u-he", "Classic"),
+        ("Xfer", "Modern"),
+        ("Diva", "Prima"),
+        ("Serum", "Synth"),
+        ("Surge", "Wave"),
+        ("Vital", "Spectral"),
+    ] {
+        if s.to_ascii_lowercase().contains(&needle.to_ascii_lowercase()) {
+            s = replace_case_insensitive(&s, needle, repl);
+        }
+    }
+    let collapsed = s.split_whitespace().collect::<Vec<_>>().join(" ");
+    if collapsed.is_empty() {
+        "Untitled Patch".to_string()
+    } else {
+        collapsed
     }
 }
 

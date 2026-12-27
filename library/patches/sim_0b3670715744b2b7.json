@@ -1,0 +1,186 @@
+{
+  "name": "FMR MM 21 Piano 1",
+  "category": "Pianos",
+  "source_family_hint": "fm_4op_harmonic_ep",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.4383094,
+  "amp_vel_sens": 0.10204684,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "fm_operators",
+    "ops": [
+      {
+        "ratio": 14.0,
+        "detune_hz": 0.5,
+        "level": 0.62389797,
+        "carrier_mix": 0.0,
+        "vel_sens": 0.06227636,
+        "key_rate_scale": 0.45,
+        "env": {
+          "attack_ms": 1.2,
+          "decay_ms": 76.985596,
+          "sustain": 0.05,
+          "release_ms": 80.0,
+          "curve": 0.25
+        }
+      },
+      {
+        "ratio": 1.0,
+        "detune_hz": 0.0,
+        "level": 1.0,
+        "carrier_mix": 0.85,
+        "vel_sens": 0.0,
+        "key_rate_scale": 0.25,
+        "env": {
+          "attack_ms": 2.3448348,
+          "decay_ms": 201.33948,
+          "sustain": 0.839939,
+          "release_ms": 97.022736,
+          "curve": 0.32
+        }
+      },
+      {
+        "ratio": 2.0,
+        "detune_hz": -0.6,
+        "level": 4.026314,
+        "carrier_mix": 0.0,
+        "vel_sens": 0.052934907,
+        "key_rate_scale": 0.3,
+        "env": {
+          "attack_ms": 6.0,
+          "decay_ms": 30.40025,
+          "sustain": 0.7910653,
+          "release_ms": 27.599998,
+          "curve": 0.3
+        }
+      },
+      {
+        "ratio": 1.0,
+        "detune_hz": 0.8,
+        "level": 0.95,
+        "carrier_mix": 0.88727725,
+        "vel_sens": 0.0,
+        "key_rate_scale": 0.2,
+        "env": {
+          "attack_ms": 2.3448348,
+          "decay_ms": 201.33948,
+          "sustain": 0.839939,
+          "release_ms": 97.022736,
+          "curve": 0.32
+        }
+      }
+    ],
+    "feedback_op0": 0.1671889,
+    "routing_weights": [
+      1.0,
+      0.15,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_svf2_pole",
+    "cutoff_hz": 262.392,
+    "resonance": 0.25403416,
+    "svf_morph": 0.0,
+    "drive": 1.05,
+    "keytrack": 0.8595709,
+    "env_mod_octaves": 1.5800424,
+    "vel_mod_octaves": 0.5,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 2.3448348,
+    "decay_ms": 201.33948,
+    "sustain": 0.839939,
+    "release_ms": 97.022736,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 2.3448348,
+    "decay_ms": 30.40025,
+    "sustain": 0.7910653,
+    "release_ms": 97.022736,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 0.35,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.1014551,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.0,
+    "pre_gain": 1.0,
+    "bias": 0.0,
+    "pre_hpf_hz": 30.0,
+    "post_lpf_hz": 16000.0,
+    "per_voice": false,
+    "curve": [
+      -1.0,
+      -0.875,
+      -0.75,
+      -0.625,
+      -0.5,
+      -0.375,
+      -0.25,
+      -0.125,
+      0.0,
+      0.125,
+      0.25,
+      0.375,
+      0.5,
+      0.625,
+      0.75,
+      0.875,
+      1.0
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.0,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Pianos",
+    "role": "keys",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Pianos-Low",
+      "Pianos-Hi"
+    ],
+    "source_synth_hash": "s1_fe418dd71583048b",
+    "signature_sha256": "d307b51e8cf4c2f9cee7df39d58f9d38b64ba8bc16a55c07be9c8312a0b144ea",
+    "source_sha256": "493b406f20e272d7dec3e4c6f185ad6cbcf2fa2209f26a4d1fa87b9d602fc8f6",
+    "acoustic_fingerprint": "afp1:cda4dc7f460747cd:bcc4d5bdb1948a7a625c545251505050:0044b3ca"
+  }
+}

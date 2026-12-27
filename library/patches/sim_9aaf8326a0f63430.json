@@ -1,0 +1,128 @@
+{
+  "name": "Night Swamp",
+  "category": "Atmospheres",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.2102291,
+  "amp_vel_sens": 0.33239204,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.3381452,
+    "osc1_pulse_width": 0.40607503,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.6984729,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 7.709088,
+    "sub_level": 0.11053916,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.4055601,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.14,
+    "attack_burst_ms": 14.0,
+    "bandpass_hz": 2800.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 1948.1818,
+    "resonance": 0.26453325,
+    "svf_morph": 0.0,
+    "drive": 1.3327172,
+    "keytrack": 1.0451463,
+    "env_mod_octaves": 0.7783754,
+    "vel_mod_octaves": 0.050912958,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.38691184
+  },
+  "amp_env": {
+    "attack_ms": 218.79367,
+    "decay_ms": 29.731628,
+    "sustain": 0.0009973934,
+    "release_ms": 14.619324,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 269.70267,
+    "sustain": 1.4829494e-05,
+    "release_ms": 14.619324,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 2.35,
+    "shape": 0.5,
+    "pitch_vibrato_cents": 21.420889,
+    "amp_tremolo": 0.85,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 10.0,
+    "bias": 0.35,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 15500.0,
+    "per_voice": false,
+    "curve": [
+      -1.14624,
+      -1.14624,
+      -0.71710396,
+      -1.1462408,
+      -0.8243057,
+      -0.6802046,
+      -0.6590539,
+      -0.46567848,
+      -0.0018193512,
+      0.5375527,
+      0.63628,
+      0.63849515,
+      0.9009411,
+      0.9463342,
+      0.92376006,
+      0.9463342,
+      0.92070085
+    ]
+  },
+  "fx": {
+    "low_shelf_db": -2.0471818,
+    "mid_peak_db": -0.7224677,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": -0.34771,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.3104447,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0035785898,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Atmospheres",
+    "role": "atmospheres",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Atmospheres-Low",
+      "Atmospheres-Hi"
+    ],
+    "source_synth_hash": "s1_fe418dd71583048b",
+    "signature_sha256": "4d75dccd08b0b29801fec2b8caa43bb52e27944f17dc1412b71bafb1745dc148",
+    "source_sha256": "4378244983ac2f00b89429cdcbf3949cf94ff71d1e3968bb2285176bc1895e78",
+    "acoustic_fingerprint": "afp1:82a2f0f670b82acf:958a8a998d81878f9183817069656463:00c75b00"
+  }
+}

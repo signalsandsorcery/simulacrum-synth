@@ -1,0 +1,128 @@
+{
+  "name": "FMR Mini Steel Drum 1",
+  "category": "Mallets",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.31659883,
+  "amp_vel_sens": 0.19960701,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.8766918,
+    "osc1_pulse_width": 0.28148448,
+    "pwm_depth": 0.052970883,
+    "osc2_level": 0.6491893,
+    "osc2_shape": 0.624,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 8.479006,
+    "sub_level": 0.031950045,
+    "unison_voices": 1,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 3.943765e-07,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.14,
+    "attack_burst_ms": 14.0,
+    "bandpass_hz": 2800.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 165.21236,
+    "resonance": 0.07463378,
+    "svf_morph": 0.0,
+    "drive": 0.87886125,
+    "keytrack": 0.8409583,
+    "env_mod_octaves": 1.2673221,
+    "vel_mod_octaves": 0.032496445,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 8.285746,
+    "decay_ms": 235.57309,
+    "sustain": 0.0,
+    "release_ms": 12.118098,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 8.285746,
+    "decay_ms": 1590.5508,
+    "sustain": 0.0019709335,
+    "release_ms": 12.118098,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 0.35,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.29320723,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.92,
+    "pre_gain": 10.0,
+    "bias": 0.0,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 15500.0,
+    "per_voice": false,
+    "curve": [
+      -0.7972964,
+      -0.5305132,
+      -0.854535,
+      -0.5109197,
+      -0.5287631,
+      -0.5494025,
+      -0.44603318,
+      -0.23252995,
+      0.0018193512,
+      0.24384853,
+      0.48286638,
+      0.6327057,
+      0.6733989,
+      0.7108262,
+      1.0770149,
+      0.7304189,
+      0.9419247
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.00034855586,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Mallets",
+    "role": "bells",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Mallets-Low",
+      "Mallets-Hi"
+    ],
+    "source_synth_hash": "s1_fe418dd71583048b",
+    "signature_sha256": "ca181115762c0b73f320818e3a367e166053d9618aa9dc8b4b7a0906167b8840",
+    "source_sha256": "63f5dec9de751aeba0cfc89de102975120bd82d0ffd84efa61c25d376ec941aa",
+    "acoustic_fingerprint": "afp1:e6a0fcd7fc3a2edf:b3bfca958c706d6c6b6b6b6b6b6b6b6b:00769201"
+  }
+}

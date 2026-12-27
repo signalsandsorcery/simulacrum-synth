@@ -1,0 +1,128 @@
+{
+  "name": "Ghibli 1",
+  "category": "Guitars",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.13817489,
+  "amp_vel_sens": 0.47885203,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.38401043,
+    "osc1_pulse_width": 0.29809123,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.46941936,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 3.5614514,
+    "sub_level": 0.22092924,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.41041392,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.14,
+    "attack_burst_ms": 14.0,
+    "bandpass_hz": 2800.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 1338.3032,
+    "resonance": 0.16050398,
+    "svf_morph": 0.0,
+    "drive": 1.8203309,
+    "keytrack": 0.79925746,
+    "env_mod_octaves": 2.4265397,
+    "vel_mod_octaves": 0.8840042,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.098123826
+  },
+  "amp_env": {
+    "attack_ms": 14.358497,
+    "decay_ms": 256.9179,
+    "sustain": 0.05090569,
+    "release_ms": 348.24783,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 14.358497,
+    "decay_ms": 673.9427,
+    "sustain": 0.12,
+    "release_ms": 348.24783,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 0.35,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.14139192,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.91631556,
+    "pre_gain": 15.69617,
+    "bias": -0.06950953,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9999592,
+      -0.99951947,
+      -0.9973923,
+      -0.99162436,
+      -0.97723997,
+      -0.940348,
+      -0.83797127,
+      -0.5497318,
+      0.0,
+      0.52347314,
+      0.8201658,
+      0.93242866,
+      0.9740153,
+      0.9904076,
+      0.9970097,
+      0.9994488,
+      0.9999531
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.27529103,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.005305238,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Guitars",
+    "role": "plucked",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Guitars-Low",
+      "Guitars-Hi"
+    ],
+    "source_synth_hash": "s1_fe418dd71583048b",
+    "signature_sha256": "cb3f8a7d8b41cdbdbf2eec2bbb5ea9d72c76438ae7f27fd4a06769ed00ba4d3b",
+    "source_sha256": "580c26b1a29145c58f5a97a7f1e1badbb66c796345bb6c713f79103779cbd04a",
+    "acoustic_fingerprint": "afp1:e5a4dc77e22746dd:beb8b9a29d908b817875636157544f4b:001ab558"
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "name": "Benzeen!",
+  "category": "Pianos",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.8716868,
+  "amp_vel_sens": 0.5518028,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.32789832,
+    "osc1_pulse_width": 0.44488308,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.63125354,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 3.0394495,
+    "sub_level": 0.093307585,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.25175267,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 16000.0,
+    "resonance": 0.3257527,
+    "svf_morph": 0.0,
+    "drive": 1.0457634,
+    "keytrack": 0.62329197,
+    "env_mod_octaves": 2.1317925,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 28.42855,
+    "decay_ms": 45.481743,
+    "sustain": 0.8319945,
+    "release_ms": 145.46524,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 28.42855,
+    "decay_ms": 49.591526,
+    "sustain": 0.48880625,
+    "release_ms": 145.46524,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 7.9499946,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 14.655938,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 320.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.65,
+    "pre_gain": 3.0,
+    "bias": -0.3,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.7847833,
+      -0.9958773,
+      -1.15,
+      -0.7582797,
+      -0.6791525,
+      -0.6561855,
+      -0.52876514,
+      -0.27927387,
+      0.0,
+      0.22909254,
+      0.4619976,
+      0.62218404,
+      0.67556465,
+      0.69965476,
+      1.0088001,
+      0.72907495,
+      0.7910855
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.22208536,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.12605849,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Pianos",
+    "role": "keys",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Pianos-Low",
+      "Pianos-Hi"
+    ],
+    "source_synth_hash": "s1_fe418dd71583048b",
+    "signature_sha256": "934bf587f288274a87d1c39a656a00f0871fe062fe559e43417a228b0561fc11",
+    "source_sha256": "470dabeaa3ffe26a103ff02d615cfd5627172d7a4c4b64ce613f06bc003ceb40",
+    "acoustic_fingerprint": "afp1:8ea6f47f760826cd:abafab9a9d92937a80746c635f5b5652:009d5b7d"
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "name": "Keep 'em Coming",
+  "category": "Keys",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.19067949,
+  "amp_vel_sens": 0.0025436506,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.5957021,
+    "osc1_pulse_width": 0.71524584,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.87167263,
+    "osc2_shape": 0.624,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 12.087075,
+    "sub_level": 0.20830859,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.22143768,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 3491.0884,
+    "resonance": 0.18584195,
+    "svf_morph": 0.0,
+    "drive": 1.76073,
+    "keytrack": 1.0344647,
+    "env_mod_octaves": -0.3574009,
+    "vel_mod_octaves": 0.62613803,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 13.5024,
+    "decay_ms": 41.5671,
+    "sustain": 1.0,
+    "release_ms": 24.712717,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 13.5024,
+    "decay_ms": 97.10788,
+    "sustain": 0.71517015,
+    "release_ms": 24.712717,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 5.149997,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 13.236622,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.42664427,
+    "pre_gain": 10.354301,
+    "bias": 0.013665218,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.99992454,
+      -0.9991144,
+      -0.9952064,
+      -0.98471415,
+      -0.95918745,
+      -0.8975155,
+      -0.74907386,
+      -0.4360822,
+      0.0,
+      0.44093338,
+      0.75355554,
+      0.8998829,
+      0.9602254,
+      0.9851181,
+      0.99533504,
+      0.9991383,
+      0.9999266
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.16858488,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.09625221,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Keys",
+    "role": "keys",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Keys-Low",
+      "Keys-Hi"
+    ],
+    "source_synth_hash": "s1_ae49c499659db655",
+    "signature_sha256": "932c1383358c83bb4f75af1e9e6c8268357482ec7b4641c354fdff072cafcbdf",
+    "source_sha256": "df91fdcb2f24304e2fc7ee72794a52c5efa6f893b16ce46e05942376f95230c5",
+    "acoustic_fingerprint": "afp1:0da6d47f760447cd:a2b2b8a6a89b93857a70686058514d49:00657eb6"
+  }
+}

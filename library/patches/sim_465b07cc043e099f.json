@@ -1,0 +1,128 @@
+{
+  "name": "SF 80ies Massive n Juicy Bass 01",
+  "category": "Basses",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 160.08504,
+  "master_gain": 1.1689866,
+  "amp_vel_sens": 0.009123161,
+  "accent_gain_boost": 0.05880741,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.49815628,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 407.48776,
+    "resonance": 0.2146242,
+    "svf_morph": 0.0,
+    "drive": 1.7101673,
+    "keytrack": 0.5028379,
+    "env_mod_octaves": 1.2362752,
+    "vel_mod_octaves": 0.35505787,
+    "accent_sweep_octaves": 0.11361964,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 12.1363535,
+    "decay_ms": 124.015915,
+    "sustain": 0.66316074,
+    "release_ms": 21.00426,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 12.1363535,
+    "decay_ms": 289.32822,
+    "sustain": 0.0,
+    "release_ms": 21.00426,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 4.0499983,
+    "shape": 0.5,
+    "pitch_vibrato_cents": 4.606332,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 140.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.30053192,
+    "pre_gain": 2.0294242,
+    "bias": 0.14841461,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 16057.455,
+    "per_voice": false,
+    "curve": [
+      -0.9996881,
+      -0.9963521,
+      -0.98060846,
+      -0.94096714,
+      -0.85766053,
+      -0.70736796,
+      -0.48591706,
+      -0.23178251,
+      0.0,
+      0.25789055,
+      0.5286625,
+      0.7462509,
+      0.88166595,
+      0.9521129,
+      0.98445636,
+      0.9970898,
+      0.9997514
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 5.006176,
+    "mid_peak_db": 1.8952192,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": 0.156952,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.0,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Basses",
+    "role": "bass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Basses-Low",
+      "Basses-Hi"
+    ],
+    "source_synth_hash": "s1_fe418dd71583048b",
+    "signature_sha256": "eb4812a17560fec95eaa6b204f402c2a004c7150758f2c793adf73828e52b30e",
+    "source_sha256": "1412e21baec419eed9ecaab4d8395ea1480617de27021e1f5328545c01a8859b",
+    "acoustic_fingerprint": "afp1:d9c5dcbe6d5a214e:e2dad1bfaa9983706358514d4a494848:b6d9568e"
+  }
+}

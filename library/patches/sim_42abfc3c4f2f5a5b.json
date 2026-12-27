@@ -1,0 +1,128 @@
+{
+  "name": "SYN faraway bells II SM",
+  "category": "Bells",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.25702813,
+  "amp_vel_sens": 0.17668848,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.6305243,
+    "osc1_pulse_width": 0.121650614,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.47188616,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 1.0060166,
+    "sub_level": 0.13347095,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.6664186,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 1683.5707,
+    "resonance": 0.2937025,
+    "svf_morph": 0.0,
+    "drive": 1.567554,
+    "keytrack": 0.62689364,
+    "env_mod_octaves": -0.5676683,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 50.87373,
+    "decay_ms": 88.94473,
+    "sustain": 0.23254311,
+    "release_ms": 466.73117,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 1358.9218,
+    "sustain": 0.49839845,
+    "release_ms": 466.73117,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 2.35,
+    "shape": 0.5,
+    "pitch_vibrato_cents": 15.998796,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 140.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.7415348,
+    "pre_gain": 13.789471,
+    "bias": -0.19935673,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.9999588,
+      -0.99951637,
+      -0.9973754,
+      -0.99157053,
+      -0.977097,
+      -0.9399943,
+      -0.83716106,
+      -0.54848874,
+      0.0,
+      0.47551224,
+      0.7835877,
+      0.9151524,
+      0.9668048,
+      0.98765945,
+      0.9961419,
+      0.999288,
+      0.9999393
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.4947591,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.38611755,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Bells",
+    "role": "bells",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Bells-Low",
+      "Bells-Hi"
+    ],
+    "source_synth_hash": "s1_fe418dd71583048b",
+    "signature_sha256": "08cba20d558b57bf16971106535e523661afce09493dae364ac7560a893b794d",
+    "source_sha256": "3c4d3d090ab0a89d0868e4d9f534c813f04d93c6c2d21cfcfb1af59ff3efc565",
+    "acoustic_fingerprint": "afp1:cda4d47f522407cd:a89eb4b6b093aa8e7f6963594f4c4b4b:0065a07f"
+  }
+}

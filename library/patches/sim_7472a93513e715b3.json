@@ -1,0 +1,128 @@
+{
+  "name": "Foreboding",
+  "category": "Drones",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.4883271,
+  "amp_vel_sens": 0.21333613,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.58460367,
+    "osc1_pulse_width": 0.3136841,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.8866639,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.010659657,
+    "sub_level": 0.12648997,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.51163185,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 471.71436,
+    "resonance": 0.042219605,
+    "svf_morph": 0.0,
+    "drive": 2.21589,
+    "keytrack": 0.80647075,
+    "env_mod_octaves": 0.33669233,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.123056374
+  },
+  "amp_env": {
+    "attack_ms": 800.0,
+    "decay_ms": 34.843136,
+    "sustain": 0.7311441,
+    "release_ms": 587.3521,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 714.6455,
+    "sustain": 0.6353905,
+    "release_ms": 587.3521,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 2.7499995,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 55.581043,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 140.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.8164966,
+    "pre_gain": 14.607236,
+    "bias": -0.06312483,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 4200.0,
+    "per_voice": false,
+    "curve": [
+      -1.0454118,
+      -1.0617491,
+      -1.0662675,
+      -1.0530274,
+      -1.0203693,
+      -0.9613959,
+      -0.8375777,
+      -0.53486407,
+      -0.00084903056,
+      0.50714296,
+      0.8087808,
+      0.9276815,
+      0.9725598,
+      0.9903831,
+      0.9975835,
+      1.0002469,
+      1.0007977
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 1.2615479,
+    "mid_peak_db": 0.25557324,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": -0.0865643,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.41430807,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.39366284,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Drones",
+    "role": "pads",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Drones-Low",
+      "Drones-Hi"
+    ],
+    "source_synth_hash": "s1_fe418dd71583048b",
+    "signature_sha256": "66baa5bb686e6bb46b5c0e59b8981d393bd4ea1ef4e64c2059fbd0fd706b6e86",
+    "source_sha256": "f757023f003b9ecaec9f04bd0c7a6f4f9de9c953848a79bbe2a6714c2e1f5cd5",
+    "acoustic_fingerprint": "afp1:8d86d4ff741823cd:cbcccecec4ae9781746150433b373534:00ca56a2"
+  }
+}

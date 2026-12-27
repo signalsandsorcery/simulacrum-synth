@@ -295,7 +295,7 @@ fn main() -> Result<(), String> {
                 &synth,
                 &category,
                 &folder_hint,
-                None,
+                &name,
                 &raw_preset_bytes,
                 &session,
             );
@@ -696,7 +696,7 @@ fn run_benchmark(
             t.synth_name,
             t.raw_category,
             t.preset_rel_path,
-            None,
+            t.simulacrum_name,
             &preset_bytes,
             &session,
         );

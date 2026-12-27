@@ -16,9 +16,10 @@ pub use patch::{
     VoiceGeneratorSpec, VoiceMode, WaveshaperSpec, WavetableSpec, WAVESHAPER_POINTS,
 };
 pub use taxonomy::{
-    canonicalize_synth_id, compute_source_preset_sha256, hex_encode,
-    match_metadata_to_sands_category, PatchProvenance, RegisterRange, SandsPresetCategory, Sha256,
-    ALL_SANDS_CATEGORIES,
+    canonicalize_synth_id, compute_obfuscated_preset_id, compute_patch_signature_sha256,
+    compute_source_preset_sha256, compute_synth_id_hash, hex_encode,
+    match_metadata_to_sands_category, sanitize_public_patch_name, PatchProvenance, RegisterRange,
+    SandsPresetCategory, Sha256, ALL_SANDS_CATEGORIES,
 };
 
 #[cfg(test)]

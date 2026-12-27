@@ -1,0 +1,128 @@
+{
+  "name": "BT valerie dore",
+  "category": "Strings",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.19988646,
+  "amp_vel_sens": 0.06759583,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.4543513,
+    "osc1_pulse_width": 0.7464705,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.9749807,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 9.309172,
+    "sub_level": 0.18229692,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.85,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 2240.3428,
+    "resonance": 0.07271086,
+    "svf_morph": 0.0,
+    "drive": 1.2375815,
+    "keytrack": 1.0617589,
+    "env_mod_octaves": 1.1619129,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 120.80318,
+    "decay_ms": 121.80542,
+    "sustain": 0.8933675,
+    "release_ms": 432.33685,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 929.884,
+    "sustain": 0.53809375,
+    "release_ms": 432.33685,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 4.7499976,
+    "shape": 0.5,
+    "pitch_vibrato_cents": 14.936705,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.65,
+    "pre_gain": 3.0,
+    "bias": 0.0,
+    "pre_hpf_hz": 28.0,
+    "post_lpf_hz": 15500.0,
+    "per_voice": false,
+    "curve": [
+      -1.2098198,
+      -1.0103102,
+      -0.9959453,
+      -1.1106762,
+      -0.87215763,
+      -0.56318164,
+      -0.53148764,
+      -0.42589426,
+      0.03932368,
+      0.51053697,
+      0.62147856,
+      0.6348852,
+      0.8948428,
+      1.0694197,
+      0.89842206,
+      0.8761857,
+      1.0573901
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.6698711,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.4044052,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Strings",
+    "role": "strings",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Strings-Low",
+      "Strings-Hi"
+    ],
+    "source_synth_hash": "s1_fe418dd71583048b",
+    "signature_sha256": "b63c52b452e5ff0795d0a58e7e792d05ae22cf35a9a11af3b464452458c9d2d7",
+    "source_sha256": "affef1d45edba2830a072cdd0dc04de548eac19108eda56ec71c51947dbdf12e",
+    "acoustic_fingerprint": "afp1:cda6d4ff760a26cd:b9bebd94938b8f7d7c726b645b55514f:00876489"
+  }
+}

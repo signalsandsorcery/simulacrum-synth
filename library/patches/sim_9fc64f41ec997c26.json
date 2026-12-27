@@ -1,0 +1,128 @@
+{
+  "name": "TUC Funk Buzzes",
+  "category": "Basses",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 96.47898,
+  "master_gain": 1.3063196,
+  "amp_vel_sens": 0.0973022,
+  "accent_gain_boost": 0.16312298,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.0,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 875.1103,
+    "resonance": 0.28443748,
+    "svf_morph": 0.0,
+    "drive": 1.4525881,
+    "keytrack": 0.60786974,
+    "env_mod_octaves": -0.6447151,
+    "vel_mod_octaves": 0.36879405,
+    "accent_sweep_octaves": 0.34701744,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 48.590336,
+    "decay_ms": 24.63217,
+    "sustain": 0.9481073,
+    "release_ms": 152.29974,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 70.38006,
+    "sustain": 0.0,
+    "release_ms": 152.29974,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 4.5,
+    "shape": 0.0,
+    "pitch_vibrato_cents": 0.0,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.18098238,
+    "pre_gain": 1.8948303,
+    "bias": 0.24458265,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 18000.0,
+    "per_voice": false,
+    "curve": [
+      -0.9996294,
+      -0.9956696,
+      -0.9770823,
+      -0.9309792,
+      -0.83707815,
+      -0.676276,
+      -0.45434362,
+      -0.2135403,
+      0.0,
+      0.25549394,
+      0.5248584,
+      0.7429347,
+      0.87969065,
+      0.9512156,
+      0.98414993,
+      0.9970313,
+      0.99974644
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 4.0253153,
+    "mid_peak_db": 1.061296,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": -0.037990887,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.025200365,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Basses",
+    "role": "bass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Basses-Low",
+      "Basses-Hi"
+    ],
+    "source_synth_hash": "s1_fe418dd71583048b",
+    "signature_sha256": "fb27b66f3a577aa0319c968757f3ca197bb21ae543e08113ec7bcbe9f4637693",
+    "source_sha256": "587d770ce67f44af522a5bdb4539bc71de7141ed1e3b8d04fc3878582cf4c186",
+    "acoustic_fingerprint": "afp1:ddc5d4bb655b05c8:e8e1d4b6a7a797826c594a413e3e3d3d:818f56e5"
+  }
+}

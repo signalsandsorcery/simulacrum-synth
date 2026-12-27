@@ -1,0 +1,128 @@
+{
+  "name": "FH Getcha On Ma Nurv Lead",
+  "category": "Synths",
+  "source_family_hint": "mono_acid_diode_303",
+  "voice_mode": "mono_legato_acid",
+  "glide_ms": 30.194534,
+  "master_gain": 0.62477314,
+  "amp_vel_sens": 0.3155387,
+  "accent_gain_boost": 0.23201862,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.23534192,
+    "osc1_pulse_width": 0.5,
+    "pwm_depth": 0.0,
+    "osc2_level": 0.0,
+    "osc2_shape": 0.0,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 0.0,
+    "sub_level": 0.0,
+    "unison_voices": 1,
+    "unison_detune_cents": 0.0,
+    "stereo_spread": 0.0,
+    "analog_drift_cents": 1.5,
+    "phase_reset": true
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "acid_diode_ladder",
+    "cutoff_hz": 8282.64,
+    "resonance": 0.0482507,
+    "svf_morph": 0.0,
+    "drive": 1.6189818,
+    "keytrack": 0.789963,
+    "env_mod_octaves": 2.3742497,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.66345793,
+    "lfo_mod_octaves": 0.0
+  },
+  "amp_env": {
+    "attack_ms": 0.6,
+    "decay_ms": 707.976,
+    "sustain": 0.3075135,
+    "release_ms": 261.9135,
+    "curve": 0.25
+  },
+  "mod_env": {
+    "attack_ms": 0.6,
+    "decay_ms": 49.776985,
+    "sustain": 0.0,
+    "release_ms": 261.9135,
+    "curve": 0.22
+  },
+  "lfo": {
+    "rate_hz": 14.85002,
+    "shape": 0.5,
+    "pitch_vibrato_cents": 9.14499,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.43771368,
+    "pre_gain": 2.8875942,
+    "bias": 0.30468464,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 16525.771,
+    "per_voice": false,
+    "curve": [
+      -0.9997266,
+      -0.99679935,
+      -0.9829369,
+      -0.9476802,
+      -0.871982,
+      -0.7301997,
+      -0.5105354,
+      -0.2466034,
+      0.0,
+      0.30741635,
+      0.60194427,
+      0.80499554,
+      0.91457194,
+      0.9665583,
+      0.9893105,
+      0.99801064,
+      0.9998303
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 3.225781,
+    "mid_peak_db": 1.2440488,
+    "mid_peak_hz": 1150.0,
+    "high_shelf_db": -0.012879211,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.7459916,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.0,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Synths",
+    "role": "lead",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Synths-Low",
+      "Synths-Hi"
+    ],
+    "source_synth_hash": "s1_fe418dd71583048b",
+    "signature_sha256": "9b9a6fe5947254abcdb654d97fa6aeeb5f634803a15de0101723f0d43d0686ad",
+    "source_sha256": "ccb6d39349470863b7e5e9a13410e134d6309852d0b2cb3d7706f1c01e816f87",
+    "acoustic_fingerprint": "afp1:c9c7d4bef0da03c8:b8ad9fa2a49b998480706b645d4d4c49:849d5b8d"
+  }
+}

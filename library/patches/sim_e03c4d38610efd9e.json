@@ -1,0 +1,128 @@
+{
+  "name": "FMR MM 66 Space Sound 1",
+  "category": "Rhythms",
+  "source_family_hint": "analog_dual_poly_ob",
+  "voice_mode": "polyphonic",
+  "glide_ms": 0.0,
+  "master_gain": 0.4677298,
+  "amp_vel_sens": 0.20600462,
+  "accent_gain_boost": 0.0,
+  "generator": {
+    "arch": "virtual_analog",
+    "osc1_saw_pulse": 0.44965315,
+    "osc1_pulse_width": 0.113224484,
+    "pwm_depth": 0.12,
+    "osc2_level": 0.58419025,
+    "osc2_shape": 0.14400001,
+    "osc2_semitones": 0.0,
+    "osc2_detune_cents": 4.629213,
+    "sub_level": 0.26902452,
+    "unison_voices": 2,
+    "unison_detune_cents": 10.0,
+    "stereo_spread": 0.85,
+    "analog_drift_cents": 4.0,
+    "phase_reset": false
+  },
+  "transient": {
+    "sustain_noise_level": 0.0,
+    "attack_burst_level": 0.0,
+    "attack_burst_ms": 15.0,
+    "bandpass_hz": 2500.0,
+    "pitch_chirp_semitones": 0.0
+  },
+  "filter": {
+    "topology": "zdf_ladder4_pole",
+    "cutoff_hz": 984.385,
+    "resonance": 0.143281,
+    "svf_morph": 0.0,
+    "drive": 1.8674629,
+    "keytrack": 1.1,
+    "env_mod_octaves": -0.6111355,
+    "vel_mod_octaves": 0.0,
+    "accent_sweep_octaves": 0.0,
+    "lfo_mod_octaves": 0.106669374
+  },
+  "amp_env": {
+    "attack_ms": 43.618343,
+    "decay_ms": 36.838726,
+    "sustain": 0.6360987,
+    "release_ms": 218.87921,
+    "curve": 0.32
+  },
+  "mod_env": {
+    "attack_ms": 40.0,
+    "decay_ms": 78.707436,
+    "sustain": 0.46627778,
+    "release_ms": 218.87921,
+    "curve": 0.3
+  },
+  "lfo": {
+    "rate_hz": 3.0499992,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 11.609909,
+    "amp_tremolo": 0.0,
+    "delay_onset_ms": 10.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.3682695,
+    "pre_gain": 9.717485,
+    "bias": 0.018814152,
+    "pre_hpf_hz": 40.0,
+    "post_lpf_hz": 9500.0,
+    "per_voice": false,
+    "curve": [
+      -0.99991864,
+      -0.99904424,
+      -0.9948291,
+      -0.9835314,
+      -0.9561598,
+      -0.8906717,
+      -0.7363648,
+      -0.4227153,
+      0.0,
+      0.42929637,
+      0.7426887,
+      0.89410144,
+      0.9576822,
+      0.984127,
+      0.99501926,
+      0.9990796,
+      0.99992156
+    ]
+  },
+  "fx": {
+    "low_shelf_db": 0.0,
+    "mid_peak_db": 0.0,
+    "mid_peak_hz": 1200.0,
+    "high_shelf_db": 0.0,
+    "drive_amount": 2.2,
+    "drive_asymmetry": 0.0,
+    "drive_mix": 0.35,
+    "chorus_mix": 0.75,
+    "chorus_rate_hz": 0.85,
+    "chorus_depth_ms": 3.2,
+    "delay_mix": 0.0,
+    "delay_time_ms": 280.0,
+    "delay_feedback": 0.25,
+    "reverb_mix": 0.043734618,
+    "reverb_decay": 0.45,
+    "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Rhythms",
+    "role": "perc",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Rhythms-Low",
+      "Rhythms-Hi"
+    ],
+    "source_synth_hash": "s1_fe418dd71583048b",
+    "signature_sha256": "abe38351fd25e9027c4b7f6896e234635ee2037daf8724e6cbb7917699a6a5c8",
+    "source_sha256": "032597ed97f6dadb099d51a827a1d18c4b0d69dfe081b42f493274c167580306",
+    "acoustic_fingerprint": "afp1:cda4d47f761a26cd:d3bbb6aeafa09a886f59514f4e4e4e4e:007c7177"
+  }
+}
