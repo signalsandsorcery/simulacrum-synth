@@ -15,6 +15,7 @@ Usage:
 """
 
 import json
+import os
 import pathlib
 import sys
 
@@ -42,6 +43,12 @@ def main() -> int:
     from pedalboard.io import AudioFile
 
     inst = load_plugin(plugin_path)
+    probe_bpm = os.environ.get("SIMULACRUM_PROBE_BPM")
+    if probe_bpm and hasattr(inst, "tempo"):
+        try:
+            inst.tempo = float(probe_bpm)
+        except Exception:
+            pass
     if preset_path:
         raw = pathlib.Path(preset_path).read_bytes()
         if hasattr(inst, "raw_data"):

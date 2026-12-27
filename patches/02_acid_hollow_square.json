@@ -1,15 +1,15 @@
 {
   "name": "Hollow Box Pulse",
-  "category": "Acid",
+  "category": "Basses",
   "source_family_hint": "mono_acid_diode_303",
   "voice_mode": "mono_legato_acid",
-  "glide_ms": 37.859203,
-  "master_gain": 1.1102532,
-  "amp_vel_sens": 0.19480139,
-  "accent_gain_boost": 0.6623478,
+  "glide_ms": 56.098045,
+  "master_gain": 2.0561388,
+  "amp_vel_sens": 0.045759242,
+  "accent_gain_boost": 0.74564743,
   "generator": {
     "arch": "virtual_analog",
-    "osc1_saw_pulse": 0.7839607,
+    "osc1_saw_pulse": 0.721423,
     "osc1_pulse_width": 0.5,
     "pwm_depth": 0.0,
     "osc2_level": 0.0,
@@ -32,28 +32,28 @@
   },
   "filter": {
     "topology": "acid_diode_ladder",
-    "cutoff_hz": 729.3055,
-    "resonance": 0.57742095,
+    "cutoff_hz": 703.678,
+    "resonance": 0.5235154,
     "svf_morph": 0.0,
-    "drive": 1.5301664,
-    "keytrack": 0.07667722,
-    "env_mod_octaves": 1.3630805,
+    "drive": 0.95134306,
+    "keytrack": 0.050426237,
+    "env_mod_octaves": 1.4217625,
     "vel_mod_octaves": 0.0,
-    "accent_sweep_octaves": 1.1673548,
+    "accent_sweep_octaves": 0.6926219,
     "lfo_mod_octaves": 0.0
   },
   "amp_env": {
-    "attack_ms": 1.9238216,
-    "decay_ms": 40.512638,
-    "sustain": 0.66213,
-    "release_ms": 9.577355,
+    "attack_ms": 9.613085,
+    "decay_ms": 101.52811,
+    "sustain": 0.6359543,
+    "release_ms": 13.030001,
     "curve": 0.25
   },
   "mod_env": {
-    "attack_ms": 1.9238216,
-    "decay_ms": 726.4079,
+    "attack_ms": 9.613085,
+    "decay_ms": 614.1164,
     "sustain": 0.0,
-    "release_ms": 9.577355,
+    "release_ms": 13.030001,
     "curve": 0.22
   },
   "lfo": {
@@ -61,17 +61,45 @@
     "shape": 0.0,
     "pitch_vibrato_cents": 0.0,
     "amp_tremolo": 0.0,
-    "delay_onset_ms": 150.0
+    "delay_onset_ms": 25.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.16207257,
+    "pre_gain": 1.2444601,
+    "bias": 0.023857415,
+    "pre_hpf_hz": 44.0,
+    "post_lpf_hz": 11497.408,
+    "per_voice": false,
+    "curve": [
+      -0.9995374,
+      -0.99460226,
+      -0.9716278,
+      -0.91593546,
+      -0.8075848,
+      -0.6348272,
+      -0.41524202,
+      -0.19198453,
+      0.0,
+      0.19532968,
+      0.42143595,
+      0.6416157,
+      0.8125825,
+      0.91854715,
+      0.97258735,
+      0.99479115,
+      0.99955374
+    ]
   },
   "fx": {
     "low_shelf_db": 0.0,
     "mid_peak_db": 0.0,
     "mid_peak_hz": 1200.0,
     "high_shelf_db": 0.0,
-    "drive_amount": 2.4521809,
-    "drive_asymmetry": 0.18,
-    "drive_mix": 0.3840603,
-    "chorus_mix": 0.050120518,
+    "drive_amount": 1.4,
+    "drive_asymmetry": 0.12,
+    "drive_mix": 0.15,
+    "chorus_mix": 0.059160784,
     "chorus_rate_hz": 0.85,
     "chorus_depth_ms": 3.2,
     "delay_mix": 0.0,
@@ -80,5 +108,22 @@
     "reverb_mix": 0.0,
     "reverb_decay": 0.45,
     "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Basses",
+    "role": "bass",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Basses-Low",
+      "Basses-Hi"
+    ],
+    "source_synth_id": "open303",
+    "source_synth_name": "Open303",
+    "source_patch_name": "Hollow Box Pulse",
+    "source_sha256": "c430366283ab297fc33affeb7e7829b11dd3c8f38702fde6faf39eb7f4f843c1",
+    "acoustic_fingerprint": "afp1:ed84dcbbc05b1388:d5baceb9b6b3a1946051484544444444:8258a2a4"
   }
 }

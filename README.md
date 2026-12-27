@@ -19,9 +19,9 @@ Instead of forcing every external preset into a monolithic 500-parameter synthes
 
 | Crate | Description |
 | :--- | :--- |
-| `crates/simulacrum-core` | `#![forbid(unsafe_code)]`, realtime-safe composable synth engine (mip-mapped 2D harmonic wavetables, dual PolyBLEP VA oscillators, 4-operator FM with feedback, nonlinear ZDF SVF/Ladder/Acid-Diode filters, curved envelopes, mono-legato slide/accent circuits, 3-band `BodyEq`, `Overdrive`, stereo BBD `Chorus`, `Delay`, 4-ch Householder FDN `Reverb`, and 8 MIDI CC Macros). |
+| `crates/simulacrum-core` | `#![forbid(unsafe_code)]`, realtime-safe composable synth engine (mip-mapped 2D harmonic wavetables, dual PolyBLEP VA oscillators, 4-operator FM with feedback, nonlinear ZDF SVF/Ladder/Acid-Diode filters with feedback HPF, 2x-oversampled 17-knot `NonlinearWaveshaper`, curved envelopes, mono-legato slide/accent circuits, 3-band `BodyEq`, `Overdrive`, stereo BBD `Chorus`, `Delay`, 4-ch Householder FDN `Reverb`, 8 MIDI CC Macros, and Signals & Sorcery 24/44 category taxonomy + SHA-256 provenance). |
 | `crates/simulacrum-abi` | Exports Signals & Sorcery `WEB_INSTRUMENT_ABI_V1` (`0x46574901`) as both a native shared library (`.so`/`.dylib`) and a `wasm32-unknown-unknown` WebAssembly module (`web/simulacrum_headless.worklet.mjs`). |
-| `crates/simulacrum-foundry` | Cross-platform `TargetOracle` loader, 6-part Diagnostic MIDI Probe Suite, Log-ERB / Multi-Resolution STFT perceptual analyzer, Bi-Level Inverse Compiler, and held-out musical sequence validator (`simulacrum` CLI). |
+| `crates/simulacrum-foundry` | Cross-platform `TargetOracle` loader, Diagnostic MIDI Probe Suite (with LFO/vibrato/tempo-sync extraction), Log-ERB / Multi-Resolution STFT perceptual analyzer, Bi-Level Inverse Compiler, two-tier deduplicating batch crawler (`simulacrum crawl`), and held-out musical sequence validator (`simulacrum` CLI). |
 
 ---
 
@@ -42,13 +42,25 @@ Outputs:
 - Held-out A/B WAV renders in `target/validation/audio/`
 - Full objective perceptual metrics table in `target/validation/VALIDATION_REPORT.md`
 
-### 2. Clone Any Installed macOS / Linux VST3 or AudioUnit Patch
-On macOS (or Linux), you can point `simulacrum compile` at any installed `.vst3` or `.component` AudioUnit instrument (Serum, Diva, Surge XT, Vital, etc.) using `Summoner` or the included `pedalboard` bridge (`uv pip install pedalboard`):
+### 2. Batch-Import & Deduplicate External Preset Banks (`simulacrum crawl`)
+Crawl an entire preset folder (`.fxp`, `.dx7`, `.syx`, `.vstpreset`, `.vital`, `.h2p`, `.json`), automatically mapping presets to Signals & Sorcery's 24 `OFFICIAL_PRESET_CATEGORIES` + 44 `-Low`/`-Hi` Desktop register buckets + Web `InstrumentType` track roles, gating on held-out musical sequences, and deduplicating incremental re-imports via two-tier signatures (`source_sha256` pre-probe + `afp1` acoustic fingerprint post-probe):
+
+```bash
+cargo run --release -p simulacrum-foundry -- crawl \
+  --synth "Serum" \
+  --oracle-cmd ./scripts/pedalboard_vst_oracle.py \
+  --plugin "/Library/Audio/Plug-Ins/VST3/Serum.vst3" \
+  --bank-dir "/path/to/Serum Presets" \
+  --out-library target/serum_library
+```
+
+Or compile a single patch directly (`simulacrum compile`):
 
 ```bash
 chmod +x ./scripts/pedalboard_vst_oracle.py
 cargo run --release -p simulacrum-foundry -- compile \
   --name "Transmuted Brass" \
+  --synth "Surge XT" \
   --category "Brass" \
   --oracle-cmd ./scripts/pedalboard_vst_oracle.py \
   --preset "/Library/Audio/Plug-Ins/VST3/Surge XT.vst3::/path/to/preset.fxp" \

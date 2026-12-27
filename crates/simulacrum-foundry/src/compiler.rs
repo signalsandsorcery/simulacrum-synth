@@ -10,9 +10,9 @@
 use rayon::prelude::*;
 use serde::{Deserialize, Serialize};
 use simulacrum_core::{
-    dsp::Rng32, AdsrSpec, FilterSpec, FilterTopology, FmGroupSpec, FmOperatorSpec, LfoSpec,
-    MasterFxSpec, PatchSpec, TransientNoiseSpec, VirtualAnalogSpec, VoiceGeneratorSpec, VoiceMode,
-    WavetableSpec,
+    default_waveshaper_curve, dsp::Rng32, AdsrSpec, FilterSpec, FilterTopology, FmGroupSpec,
+    FmOperatorSpec, MasterFxSpec, PatchSpec, TransientNoiseSpec, VirtualAnalogSpec,
+    VoiceGeneratorSpec, VoiceMode, WaveshaperSpec, WavetableSpec, WAVESHAPER_POINTS,
 };
 
 use crate::loss::{NUM_ERB_BANDS, PerceptualAnalyzer, PerceptualMetrics, PrecomputedTarget};
@@ -161,7 +161,8 @@ pub fn compile_patch_from_probes(
         best_metrics = final_after_mut;
     }
 
-    // Run short post-mutation fine polish on continuous FX + filter + envelope balance
+    // Run short post-mutation fine polish on continuous FX + filter + envelope balance FIRST,
+    // then run 17-knot NonlinearWaveshaper curve fitting last so custom spline knots are never overwritten!
     let polish_cfg = CompilerConfig {
         generations: 8,
         population: 12,
@@ -180,6 +181,20 @@ pub fn compile_patch_from_probes(
         winner = polished;
         best_metrics = polished_metrics;
     }
+    if session.forensics.distortion_index > 0.38 || best_metrics.erb_envelope_db > 3.8 {
+        fit_waveshaper_transfer_curve(
+            &mut winner,
+            &session.forensics,
+            session.sample_rate,
+            &analyzer,
+            &prepared,
+            &mut mutations,
+        );
+        let after_ws = evaluate_patch(&winner, session.sample_rate, &analyzer, &prepared);
+        if after_ws.total_loss < best_metrics.total_loss {
+            best_metrics = after_ws;
+        }
+    }
     calibrate_master_gain(&mut winner, session.sample_rate, &prepared);
 
     let report = CompilationReport {
@@ -192,6 +207,37 @@ pub fn compile_patch_from_probes(
     };
 
     (winner, report)
+}
+
+/// Synthesizes a smooth 17-knot transfer curve over `s = x / (1 + |x|) in [-1, +1]`
+/// parameterized by `hardness` (`1.0` = soft rational, `6.0` = hard diode/op-amp clip),
+/// `neg_asym` (`-0.5..=0.5` negative-rail compression/expansion), and `fold` (`0.0..=0.6` wavefold).
+pub fn synthesize_waveshaper_curve(
+    hardness: f32,
+    neg_asym: f32,
+    fold: f32,
+) -> [f32; WAVESHAPER_POINTS] {
+    let mut curve = default_waveshaper_curve();
+    let h = hardness.clamp(0.6, 8.0);
+    let asym = neg_asym.clamp(-0.65, 0.65);
+    let fld = fold.clamp(0.0, 0.75);
+
+    for (k, slot) in curve.iter_mut().enumerate() {
+        let s = -1.0 + (k as f32) * (2.0 / (WAVESHAPER_POINTS - 1) as f32);
+        // Invert `s = x / (1 + |x|)` safely inside `[-0.96, +0.96]` so knots represent physical input amplitude
+        let sc = s.clamp(-0.96, 0.96);
+        let x = sc / (1.0 - sc.abs());
+        let side_gain = if x < 0.0 { 1.0 - asym } else { 1.0 + asym * 0.5 };
+        let u = x * h * side_gain;
+        let sat = u / (1.0 + u * u).sqrt();
+        let folded = if fld > 1e-4 {
+            sat - fld * (u * 0.65).sin() * (sat.abs().powi(2))
+        } else {
+            sat
+        };
+        *slot = folded.clamp(-1.15, 1.15);
+    }
+    curve
 }
 
 /// Symbolic Architect: chooses and warm-starts the top 3-4 distinct micro-synth architectures for the probed sound.
@@ -216,6 +262,20 @@ fn architect_propose_topologies(
         drive_mix: if f.chord_nonlinearity > 0.18 { 0.35 } else { 0.0 },
         drive_amount: if f.chord_nonlinearity > 0.18 { 2.2 } else { 1.0 },
         ..Default::default()
+    };
+
+    let seed_waveshaper = if f.distortion_index > 0.48 {
+        WaveshaperSpec {
+            mix: ((f.distortion_index - 0.35) * 1.1).clamp(0.15, 0.95),
+            pre_gain: (1.5 + f.distortion_index * 12.0).clamp(1.5, 32.0),
+            bias: (f.waveform_asymmetry * 0.45).clamp(-0.55, 0.55),
+            pre_hpf_hz: 40.0,
+            post_lpf_hz: 9500.0,
+            per_voice: f.detected_voice_mode == VoiceMode::Polyphonic && f.chord_nonlinearity < 0.25,
+            curve: synthesize_waveshaper_curve(1.8 + f.distortion_index * 2.2, f.waveform_asymmetry * 0.3, 0.0),
+        }
+    } else {
+        WaveshaperSpec::default()
     };
 
     // 1. Always include Extracted 2D Harmonic Wavetable + ZDF Filter (strongest general spectral prior)
@@ -256,12 +316,14 @@ fn architect_propose_topologies(
             env_mod_octaves: f.brightness_sweep_octaves.clamp(-1.0, 4.5),
             vel_mod_octaves: f.vel_brightness_octaves.clamp(0.0, 2.5),
             accent_sweep_octaves: (f.accent_jump_score * 0.9).clamp(0.0, 2.5),
-            lfo_mod_octaves: 0.0,
+            lfo_mod_octaves: f.extracted_lfo_filter_octaves,
         },
         amp_env: f.amp_adsr,
         mod_env: f.mod_adsr,
-        lfo: LfoSpec::default(),
+        lfo: f.extracted_lfo.clone(),
+        waveshaper: seed_waveshaper,
         fx: base_fx,
+        provenance: None,
     };
     list.push((TopologyKind::ExtractedWavetableZdf, wt_patch));
 
@@ -280,7 +342,7 @@ fn architect_propose_topologies(
             generator: VoiceGeneratorSpec::VirtualAnalog(VirtualAnalogSpec {
                 osc1_saw_pulse: saw_pulse,
                 osc1_pulse_width: 0.50,
-                pwm_depth: 0.0,
+                pwm_depth: f.extracted_pwm_depth,
                 osc2_level: 0.0,
                 osc2_shape: 0.0,
                 osc2_semitones: 0.0,
@@ -303,7 +365,7 @@ fn architect_propose_topologies(
                 env_mod_octaves: f.brightness_sweep_octaves.clamp(0.5, 4.5),
                 vel_mod_octaves: f.vel_brightness_octaves.clamp(0.0, 1.5),
                 accent_sweep_octaves: (f.accent_jump_score * 1.25).clamp(0.5, 3.0),
-                lfo_mod_octaves: 0.0,
+                lfo_mod_octaves: f.extracted_lfo_filter_octaves,
             },
             amp_env: AdsrSpec {
                 attack_ms: f.amp_adsr.attack_ms.clamp(1.0, 15.0),
@@ -319,14 +381,36 @@ fn architect_propose_topologies(
                 release_ms: 40.0,
                 curve: 0.22,
             },
-            lfo: LfoSpec::default(),
+            lfo: f.extracted_lfo.clone(),
+            waveshaper: WaveshaperSpec {
+                mix: if f.distortion_index > 0.35 {
+                    (f.distortion_index * 0.95).clamp(0.25, 1.0)
+                } else {
+                    0.18
+                },
+                pre_gain: if f.distortion_index > 0.45 {
+                    (2.0 + f.distortion_index * 18.0).clamp(2.0, 42.0)
+                } else {
+                    1.6
+                },
+                bias: (f.waveform_asymmetry * 0.5).clamp(-0.6, 0.6),
+                pre_hpf_hz: 44.0,
+                post_lpf_hz: 11_000.0,
+                per_voice: false,
+                curve: synthesize_waveshaper_curve(
+                    1.6 + f.distortion_index * 2.5,
+                    f.waveform_asymmetry * 0.35,
+                    0.0,
+                ),
+            },
             fx: MasterFxSpec {
-                drive_amount: 1.8,
-                drive_asymmetry: 0.18,
-                drive_mix: 0.35,
+                drive_amount: 1.4,
+                drive_asymmetry: 0.12,
+                drive_mix: 0.15,
                 chorus_mix: (f.stereo_width * 0.9).clamp(0.0, 0.5),
                 ..base_fx
             },
+            provenance: None,
         };
         list.push((TopologyKind::MonoAcidDiode303, acid_patch));
     }
@@ -346,7 +430,13 @@ fn architect_propose_topologies(
             generator: VoiceGeneratorSpec::VirtualAnalog(VirtualAnalogSpec {
                 osc1_saw_pulse: saw_pulse,
                 osc1_pulse_width: 0.48,
-                pwm_depth: if f.phase_determinism < 0.7 { 0.12 } else { 0.0 },
+                pwm_depth: if f.extracted_pwm_depth > 0.03 {
+                    f.extracted_pwm_depth
+                } else if f.phase_determinism < 0.7 {
+                    0.12
+                } else {
+                    0.0
+                },
                 osc2_level: 0.75,
                 osc2_shape: saw_pulse * 0.8,
                 osc2_semitones: 0.0,
@@ -369,12 +459,14 @@ fn architect_propose_topologies(
                 env_mod_octaves: f.brightness_sweep_octaves.clamp(-1.0, 4.5),
                 vel_mod_octaves: f.vel_brightness_octaves.clamp(0.0, 2.5),
                 accent_sweep_octaves: 0.0,
-                lfo_mod_octaves: 0.0,
+                lfo_mod_octaves: f.extracted_lfo_filter_octaves,
             },
             amp_env: f.amp_adsr,
             mod_env: f.mod_adsr,
-            lfo: LfoSpec::default(),
+            lfo: f.extracted_lfo.clone(),
+            waveshaper: seed_waveshaper,
             fx: base_fx,
+            provenance: None,
         };
         list.push((TopologyKind::AnalogDualPolyOb, ob_patch));
     }
@@ -483,12 +575,14 @@ fn build_fm_seed(
             env_mod_octaves: f.brightness_sweep_octaves.clamp(0.0, 2.5),
             vel_mod_octaves: 0.5,
             accent_sweep_octaves: 0.0,
-            lfo_mod_octaves: 0.0,
+            lfo_mod_octaves: f.extracted_lfo_filter_octaves,
         },
         amp_env: f.amp_adsr,
         mod_env: f.mod_adsr,
-        lfo: LfoSpec::default(),
+        lfo: f.extracted_lfo.clone(),
+        waveshaper: WaveshaperSpec::default(),
         fx: base_fx,
+        provenance: None,
     }
 }
 
@@ -522,8 +616,8 @@ fn inv_log_lerp(min_v: f32, max_v: f32, v: f32) -> f32 {
 impl ParamCodec {
     fn new(kind: TopologyKind) -> Self {
         let dim = match kind {
-            TopologyKind::ExtractedWavetableZdf => 16,
-            TopologyKind::MonoAcidDiode303 => 17,
+            TopologyKind::ExtractedWavetableZdf => 18,
+            TopologyKind::MonoAcidDiode303 => 20,
             TopologyKind::AnalogDualPolyOb => 18,
             TopologyKind::Fm4OpHarmonicEp | TopologyKind::Fm4OpMetallicBell => 18,
         };
@@ -550,16 +644,21 @@ impl ParamCodec {
                 x[11] = inv_lerp(0.0, 1.0, wt.frame_pos);
                 x[12] = inv_lerp(-1.0, 1.0, wt.env_to_frame);
                 x[13] = inv_lerp(0.0, 35.0, wt.unison_detune_cents);
-                x[14] = inv_lerp(0.8, 3.8, p.filter.drive);
+                x[14] = inv_lerp(0.8, 5.5, p.filter.drive);
                 x[15] = inv_lerp(0.0, 0.50, p.fx.reverb_mix);
+                x[16] = inv_lerp(0.0, 1.0, p.waveshaper.mix);
+                x[17] = inv_log_lerp(1.0, 48.0, p.waveshaper.pre_gain.max(1.0));
             }
             (TopologyKind::MonoAcidDiode303, VoiceGeneratorSpec::VirtualAnalog(va)) => {
                 x[11] = inv_lerp(0.0, 1.0, va.osc1_saw_pulse);
-                x[12] = inv_log_lerp(8.0, 180.0, p.glide_ms.max(8.0));
+                x[12] = inv_log_lerp(6.0, 180.0, p.glide_ms.max(6.0));
                 x[13] = inv_lerp(0.0, 3.5, p.filter.accent_sweep_octaves);
                 x[14] = inv_lerp(0.0, 1.0, p.accent_gain_boost);
-                x[15] = inv_lerp(0.8, 4.5, p.filter.drive);
-                x[16] = inv_lerp(0.0, 0.85, p.fx.drive_mix);
+                x[15] = inv_lerp(0.8, 7.5, p.filter.drive);
+                x[16] = inv_lerp(0.0, 1.0, p.waveshaper.mix);
+                x[17] = inv_log_lerp(1.0, 56.0, p.waveshaper.pre_gain.max(1.0));
+                x[18] = inv_lerp(-0.65, 0.65, p.waveshaper.bias);
+                x[19] = inv_log_lerp(1500.0, 18_000.0, p.waveshaper.post_lpf_hz);
             }
             (TopologyKind::AnalogDualPolyOb, VoiceGeneratorSpec::VirtualAnalog(va)) => {
                 x[11] = inv_lerp(0.0, 1.0, va.osc1_saw_pulse);
@@ -608,17 +707,26 @@ impl ParamCodec {
                 wt.frame_pos = lerp(0.0, 1.0, x[11]);
                 wt.env_to_frame = lerp(-1.0, 1.0, x[12]);
                 wt.unison_detune_cents = lerp(0.0, 35.0, x[13]);
-                p.filter.drive = lerp(0.8, 3.8, x[14]);
+                p.filter.drive = lerp(0.8, 5.5, x[14]);
                 p.fx.reverb_mix = lerp(0.0, 0.50, x[15]);
+                p.waveshaper.mix = lerp(0.0, 1.0, x[16]);
+                p.waveshaper.pre_gain = log_lerp(1.0, 48.0, x[17]);
             }
             (TopologyKind::MonoAcidDiode303, VoiceGeneratorSpec::VirtualAnalog(va)) => {
                 va.osc1_saw_pulse = lerp(0.0, 1.0, x[11]);
-                p.glide_ms = log_lerp(8.0, 180.0, x[12]);
+                p.glide_ms = log_lerp(6.0, 180.0, x[12]);
                 p.filter.accent_sweep_octaves = lerp(0.0, 3.5, x[13]);
                 p.accent_gain_boost = lerp(0.0, 1.0, x[14]);
-                p.filter.drive = lerp(0.8, 4.5, x[15]);
-                p.fx.drive_mix = lerp(0.0, 0.85, x[16]);
-                p.fx.drive_amount = 1.3 + p.fx.drive_mix * 3.0;
+                p.filter.drive = lerp(0.8, 7.5, x[15]);
+                p.waveshaper.mix = lerp(0.0, 1.0, x[16]);
+                p.waveshaper.pre_gain = log_lerp(1.0, 56.0, x[17]);
+                p.waveshaper.bias = lerp(-0.65, 0.65, x[18]);
+                p.waveshaper.post_lpf_hz = log_lerp(1500.0, 18_000.0, x[19]);
+                p.waveshaper.curve = synthesize_waveshaper_curve(
+                    1.2 + (p.waveshaper.pre_gain.ln() * 0.85),
+                    p.waveshaper.bias * 0.5,
+                    0.0,
+                );
             }
             (TopologyKind::AnalogDualPolyOb, VoiceGeneratorSpec::VirtualAnalog(va)) => {
                 va.osc1_saw_pulse = lerp(0.0, 1.0, x[11]);
@@ -844,12 +952,144 @@ fn mutate_from_residual_forensics(
         trial.transient.attack_burst_level = 0.14;
         trial.transient.attack_burst_ms = 14.0;
         trial.transient.bandpass_hz = 2800.0;
-        calibrate_master_gain(&mut trial, sr, probes);
+        calibrate_master_gain(&mut trial, sr, analyzer_ref_probes(probes));
         let m = evaluate_patch(&trial, sr, analyzer, probes);
         if m.total_loss < current.total_loss {
             *patch = trial;
             mutations.push("Added parallel 14ms bandpass attack transient exciter".to_string());
         }
+    }
+}
+
+#[inline]
+fn analyzer_ref_probes(probes: &[PreparedProbe]) -> &[PreparedProbe] {
+    probes
+}
+
+/// Parallel multi-family & knot-basis search over the 17-point `WaveshaperSpec` transfer curve.
+/// Tests asymmetric diode/tube saturation, hard op-amp clipping, and wavefolding curves in parallel,
+/// then refines individual symmetric/asymmetric spline basis knots if total perceptual loss improves.
+fn fit_waveshaper_transfer_curve(
+    patch: &mut PatchSpec,
+    forensics: &ProbeForensics,
+    sr: f32,
+    analyzer: &PerceptualAnalyzer,
+    probes: &[PreparedProbe],
+    mutations: &mut Vec<String>,
+) {
+    let mut best_metrics = evaluate_patch(patch, sr, analyzer, probes);
+    let initial_loss = best_metrics.total_loss;
+
+    // Stage A: Parallel grid over physical distortion transfer families (pre_gain × hardness × asymmetry × fold × post_lpf)
+    let gains = [2.5f32, 7.0, 18.0, 38.0];
+    let hardnesses = [1.5f32, 3.2, 5.5];
+    let biases = [-0.35f32, 0.0, 0.32, 0.55];
+    let folds = [0.0f32, 0.28];
+    let lpfs = [4200.0f32, 9500.0, 15_500.0];
+
+    let mut candidates = Vec::new();
+    for &g in &gains {
+        for &h in &hardnesses {
+            for &b in &biases {
+                for &fld in &folds {
+                    let lpf = if g > 15.0 { lpfs[1] } else { lpfs[2] };
+                    let mut cand = patch.clone();
+                    cand.waveshaper = WaveshaperSpec {
+                        mix: if g > 6.0 { 0.92 } else { 0.65 },
+                        pre_gain: g,
+                        bias: b,
+                        pre_hpf_hz: if forensics.detected_voice_mode == VoiceMode::MonoLegatoAcid {
+                            45.0
+                        } else {
+                            28.0
+                        },
+                        post_lpf_hz: lpf,
+                        per_voice: forensics.detected_voice_mode == VoiceMode::Polyphonic
+                            && forensics.chord_nonlinearity < 0.22,
+                        curve: synthesize_waveshaper_curve(h, b * 0.5, fld),
+                    };
+                    candidates.push(cand);
+                }
+            }
+        }
+    }
+
+    let evaluated: Vec<(PatchSpec, PerceptualMetrics)> = candidates
+        .into_par_iter()
+        .map(|mut c| {
+            calibrate_master_gain(&mut c, sr, probes);
+            let m = evaluate_patch(&c, sr, analyzer, probes);
+            (c, m)
+        })
+        .collect();
+
+    let mut improved = false;
+    for (c, m) in evaluated {
+        if m.total_loss + 0.04 < best_metrics.total_loss {
+            *patch = c;
+            best_metrics = m;
+            improved = true;
+        }
+    }
+
+    if !improved && patch.waveshaper.mix < 0.08 {
+        return;
+    }
+
+    // Stage B: Direct knot-basis coordinate polish on the 17-point LUT + pre_gain + post_lpf_hz!
+    // Uses 4 smooth Gaussian basis bumps across `k = 0..17` (negative rail, negative knee, positive knee, positive rail)
+    // so all 17 knots deform smoothly without creating jagged aliasing steps.
+    let centers = [2.0f32, 5.5, 10.5, 14.0];
+    for step in [0.16f32, 0.07f32] {
+        let mut knot_trials = Vec::new();
+        for &center in &centers {
+            for sign in [-1.0f32, 1.0f32] {
+                let mut c = patch.clone();
+                for k in 0..WAVESHAPER_POINTS {
+                    let dist = (k as f32 - center) / 2.2;
+                    let bump = (-0.5 * dist * dist).exp();
+                    c.waveshaper.curve[k] = (c.waveshaper.curve[k] + sign * step * bump).clamp(-1.25, 1.25);
+                }
+                // Anchor zero crossing near center knot (k = 8)
+                let mid = c.waveshaper.curve[8];
+                for v in &mut c.waveshaper.curve {
+                    *v -= mid * 0.5;
+                }
+                knot_trials.push(c);
+            }
+        }
+        for &lpf in &lpfs {
+            let mut c = patch.clone();
+            c.waveshaper.post_lpf_hz = lpf;
+            knot_trials.push(c);
+        }
+
+        let knot_eval: Vec<(PatchSpec, PerceptualMetrics)> = knot_trials
+            .into_par_iter()
+            .map(|mut c| {
+                calibrate_master_gain(&mut c, sr, probes);
+                let m = evaluate_patch(&c, sr, analyzer, probes);
+                (c, m)
+            })
+            .collect();
+
+        for (c, m) in knot_eval {
+            if m.total_loss + 0.01 < best_metrics.total_loss {
+                *patch = c;
+                best_metrics = m;
+                improved = true;
+            }
+        }
+    }
+
+    if improved && best_metrics.total_loss + 0.04 < initial_loss {
+        mutations.push(format!(
+            "Fitted 17-knot NonlinearWaveshaper (drive {:.1}x, bias {:+.2}, mix {:.0}%, post-LPF {:.0} Hz)",
+            patch.waveshaper.pre_gain,
+            patch.waveshaper.bias,
+            patch.waveshaper.mix * 100.0,
+            patch.waveshaper.post_lpf_hz
+        ));
     }
 }
 

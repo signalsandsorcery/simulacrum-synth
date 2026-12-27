@@ -4,8 +4,8 @@
   "source_family_hint": "fm_4op_metallic_bell",
   "voice_mode": "polyphonic",
   "glide_ms": 0.0,
-  "master_gain": 0.30348548,
-  "amp_vel_sens": 0.45211965,
+  "master_gain": 0.3065555,
+  "amp_vel_sens": 0.4540268,
   "accent_gain_boost": 0.0,
   "generator": {
     "arch": "fm_operators",
@@ -13,13 +13,13 @@
       {
         "ratio": 3.5,
         "detune_hz": 0.5,
-        "level": 0.9656161,
+        "level": 0.5624705,
         "carrier_mix": 0.0,
-        "vel_sens": 0.14741196,
+        "vel_sens": 0.15998617,
         "key_rate_scale": 0.45,
         "env": {
           "attack_ms": 1.2,
-          "decay_ms": 24.372627,
+          "decay_ms": 23.048443,
           "sustain": 0.05,
           "release_ms": 80.0,
           "curve": 0.25
@@ -30,13 +30,13 @@
         "detune_hz": 0.0,
         "level": 1.0,
         "carrier_mix": 0.85,
-        "vel_sens": 0.8115028,
+        "vel_sens": 0.81130445,
         "key_rate_scale": 0.25,
         "env": {
-          "attack_ms": 0.7784962,
-          "decay_ms": 213.74808,
-          "sustain": 0.6000252,
-          "release_ms": 207.53319,
+          "attack_ms": 0.6,
+          "decay_ms": 173.09837,
+          "sustain": 0.590551,
+          "release_ms": 202.7884,
           "curve": 0.32
         }
       },
@@ -45,12 +45,12 @@
         "detune_hz": -0.6,
         "level": 0.0,
         "carrier_mix": 0.0,
-        "vel_sens": 0.12530017,
+        "vel_sens": 0.13598825,
         "key_rate_scale": 0.3,
         "env": {
           "attack_ms": 2.0,
-          "decay_ms": 53.05932,
-          "sustain": 0.37083712,
+          "decay_ms": 66.1153,
+          "sustain": 0.37271747,
           "release_ms": 50.6,
           "curve": 0.3
         }
@@ -59,19 +59,19 @@
         "ratio": 1.0,
         "detune_hz": 0.8,
         "level": 0.95,
-        "carrier_mix": 0.83664024,
-        "vel_sens": 0.8115028,
+        "carrier_mix": 0.7978298,
+        "vel_sens": 0.81130445,
         "key_rate_scale": 0.2,
         "env": {
-          "attack_ms": 0.7784962,
-          "decay_ms": 213.74808,
-          "sustain": 0.6000252,
-          "release_ms": 207.53319,
+          "attack_ms": 0.6,
+          "decay_ms": 173.09837,
+          "sustain": 0.590551,
+          "release_ms": 202.7884,
           "curve": 0.32
         }
       }
     ],
-    "feedback_op0": 0.47177896,
+    "feedback_op0": 0.51850784,
     "routing_weights": [
       1.0,
       0.15,
@@ -90,36 +90,64 @@
   },
   "filter": {
     "topology": "zdf_svf2_pole",
-    "cutoff_hz": 171.60085,
-    "resonance": 0.14442196,
+    "cutoff_hz": 184.88911,
+    "resonance": 0.13344392,
     "svf_morph": 0.0,
     "drive": 1.05,
-    "keytrack": 0.6174395,
-    "env_mod_octaves": 1.1625292,
+    "keytrack": 0.5980225,
+    "env_mod_octaves": 1.0398524,
     "vel_mod_octaves": 0.5,
     "accent_sweep_octaves": 0.0,
     "lfo_mod_octaves": 0.0
   },
   "amp_env": {
-    "attack_ms": 0.7784962,
-    "decay_ms": 213.74808,
-    "sustain": 0.6000252,
-    "release_ms": 207.53319,
+    "attack_ms": 0.6,
+    "decay_ms": 173.09837,
+    "sustain": 0.590551,
+    "release_ms": 202.7884,
     "curve": 0.32
   },
   "mod_env": {
-    "attack_ms": 0.7784962,
-    "decay_ms": 53.05932,
-    "sustain": 0.37083712,
-    "release_ms": 207.53319,
+    "attack_ms": 0.6,
+    "decay_ms": 66.1153,
+    "sustain": 0.37271747,
+    "release_ms": 202.7884,
     "curve": 0.3
   },
   "lfo": {
-    "rate_hz": 4.5,
-    "shape": 0.0,
-    "pitch_vibrato_cents": 0.0,
+    "rate_hz": 2.8499994,
+    "shape": 1.0,
+    "pitch_vibrato_cents": 11.480332,
     "amp_tremolo": 0.0,
-    "delay_onset_ms": 150.0
+    "delay_onset_ms": 140.0,
+    "tempo_sync": false
+  },
+  "waveshaper": {
+    "mix": 0.0,
+    "pre_gain": 1.0,
+    "bias": 0.0,
+    "pre_hpf_hz": 30.0,
+    "post_lpf_hz": 16000.0,
+    "per_voice": false,
+    "curve": [
+      -1.0,
+      -0.875,
+      -0.75,
+      -0.625,
+      -0.5,
+      -0.375,
+      -0.25,
+      -0.125,
+      0.0,
+      0.125,
+      0.25,
+      0.375,
+      0.5,
+      0.625,
+      0.75,
+      0.875,
+      1.0
+    ]
   },
   "fx": {
     "low_shelf_db": 0.0,
@@ -138,5 +166,22 @@
     "reverb_mix": 0.0,
     "reverb_decay": 0.45,
     "reverb_damping": 0.4
+  },
+  "provenance": {
+    "sands_category": "Keys",
+    "role": "keys",
+    "registers": [
+      "Low",
+      "Hi"
+    ],
+    "desktop_categories": [
+      "Keys-Low",
+      "Keys-Hi"
+    ],
+    "source_synth_id": "msfa-dx7",
+    "source_synth_name": "MSFA DX7",
+    "source_patch_name": "Luminous FM Tines",
+    "source_sha256": "3ac8f19d5a5244d7238f3564fdc1093f5c94e7a0b529e60ccdc78e41b3a633ed",
+    "acoustic_fingerprint": "afp1:e5a4dc57e22e6edd:cda6c09f966f6c6b6a6a6a6a6a6a6a6a:001a875f"
   }
 }

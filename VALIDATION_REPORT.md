@@ -1,11 +1,11 @@
 # Simulacrum Cross-Synth Validation Report
 
-Evaluated strictly on **held-out multi-bar musical MIDI sequences** (never seen during active probing or parameter optimization) rendered through the Signals & Sorcery `WEB_INSTRUMENT_ABI_V1` (`0x46574901`) binary interface at `48 kHz`.
+Evaluated strictly on **held-out multi-bar musical MIDI sequences** (never seen during active probing or parameter optimization) rendered through the Signals & Sorcery `WEB_INSTRUMENT_ABI_V1` (`0x46574901`) binary interface at `48 kHz` on Apple Silicon macOS.
 
 ## 1. Benchmark Setup
 
 * **Three Distinct C++ Ground-Truth Synthesizer Engines (Probed Blindly via `WEB_INSTRUMENT_ABI_V1`):**
-  1. **`Open303`** — Roland TB-303 analog-modeled diode-ladder monophonic acid synthesizer (4× oversampled `TeeBeeFilter`, RC legato pitch slide, `>100` velocity accent sweep circuit, asymmetric overdrive).
+  1. **`Open303`** — Roland TB-303 analog-modeled diode-ladder monophonic acid synthesizer (4× oversampled `TeeBeeFilter`, RC legato pitch slide, `>100` velocity accent sweep circuit, high-gain asymmetric overdrive).
   2. **`MSFA`** — Yamaha DX7 6-operator digital phase-modulation (FM) synthesizer (per-operator multi-stage envelopes, velocity-to-index sensitivity, operator feedback).
   3. **`OB-Xf`** — Oberheim OB-X polyphonic virtual-analog subtractive synthesizer (dual oscillators, PWM, stereo voice spread, multimode/4-pole analog filters).
 * **Held-Out Musical MIDI Sequences (Zero Overlap with Probe Stimuli):**
@@ -17,32 +17,29 @@ Evaluated strictly on **held-out multi-bar musical MIDI sequences** (never seen 
 
 ## 2. Held-Out Sequence Results
 
-| Patch ID | Source C++ Synth & Preset | Synthesized Topology | Auto Voice Mode | Held-Out Sequence | Init Baseline MR-STFT (dB) | Simulacrum MR-STFT (dB) | Init ERB (dB) | Simulacrum ERB (dB) | Timbre Cosine Sim | Temporal Env Corr | Compiled Preset Size |
-| :--- | :--- | :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `01_acid_saw_1987` | Open303 :: `phuture-1987-saw` | `wavetable_zdf_hybrid` | `MonoLegatoAcid` | `acid_303_sequence` | 3.00 | **5.32** | 13.31 | **7.68** | **0.996** | **0.885** | 8.3 KB |
-| `02_acid_hollow_square` | Open303 :: `silver-box-hollow-square` | `mono_acid_diode_303` | `MonoLegatoAcid` | `acid_303_sequence` | 3.35 | **1.56** | 12.82 | **5.43** | **0.997** | **0.933** | 2.0 KB |
-| `03_acid_overdrive_screamer` | Open303 :: `rave-distortion-screamer` | `wavetable_zdf_hybrid` | `MonoLegatoAcid` | `acid_303_sequence` | 7.44 | **8.44** | 12.44 | **9.03** | **0.999** | **0.909** | 8.2 KB |
-| `04_fm_crystal_tines_ep` | MSFA DX7 :: `Crystal Tines.dx7` | `fm_4op_metallic_bell` + `TransientExciter` | `Polyphonic` | `expressive_keys_phrase` | 4.62 | **0.12** | 12.62 | **1.68** | **0.994** | **0.927** | 3.1 KB |
-| `05_fm_tubular_chime` | MSFA DX7 :: `Tubular Chime.dx7` | `wavetable_zdf_hybrid` | `Polyphonic` | `expressive_keys_phrase` | 3.59 | **0.49** | 9.39 | **2.98** | **0.997** | **0.926** | 8.4 KB |
-| `06_fm_slap_bass` | MSFA DX7 :: `Slap Snap Bass.dx7` | `analog_dual_poly_ob` + `TransientExciter` | `Polyphonic` | `expressive_keys_phrase` | 2.81 | **0.40** | 11.24 | **1.55** | **0.995** | **0.957** | 2.0 KB |
-| `07_obxf_analog_brass` | OB-Xf :: `J60 Brass.fxp` | `analog_dual_poly_ob` | `Polyphonic` | `poly_chords_sequence` | 3.84 | **0.68** | 10.45 | **5.39** | **0.970** | **0.709** | 2.0 KB |
-| `08_obxf_synthy_ensemble` | OB-Xf :: `Gentle Synthy Ensemble.fxp` | `fm_4op_harmonic_ep` | `Polyphonic` | `poly_chords_sequence` | 4.93 | **1.00** | 11.40 | **4.29** | **0.926** | **0.850** | 3.2 KB |
-| `09_obxf_analog_marimba` | OB-Xf :: `013 Marimba.fxp` | `wavetable_zdf_hybrid` + `TransientExciter` | `Polyphonic` | `expressive_keys_phrase` | 5.49 | **0.60** | 11.95 | **4.12** | **0.977** | **0.901** | 8.5 KB |
-| **AVERAGE** | *3 C++ Synth Families (9 Patches)* | *Inverse-Compiled* | *9/9 Exact* | *Unseen Musical MIDI* | 4.34 | **2.07** | 11.74 | **4.68** | **0.983** | **0.889** | **5.1 KB** |
+| Patch ID | Source C++ Synth & Preset | S&S Category & Desktop Buckets | Synthesized Topology | Auto Voice Mode | Held-Out Sequence | Init Baseline MR-STFT (dB) | Simulacrum MR-STFT (dB) | Init ERB (dB) | Simulacrum ERB (dB) | Timbre Cosine Sim | Temporal Env Corr | Compiled Preset Size |
+| :--- | :--- | :--- | :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `01_acid_saw_1987` | Open303 :: `phuture-1987-saw` | `Basses` (`Basses-Low, Basses-Hi`) | `mono_acid_diode_303` | `MonoLegatoAcid` | `acid_303_sequence` | 3.00 | **4.15** | 13.31 | **6.42** | **0.997** | **0.941** | 2.9 KB |
+| `02_acid_hollow_square` | Open303 :: `silver-box-hollow-square` | `Basses` (`Basses-Low, Basses-Hi`) | `mono_acid_diode_303` | `MonoLegatoAcid` | `acid_303_sequence` | 3.35 | **1.49** | 12.82 | **4.98** | **0.999** | **0.941** | 2.9 KB |
+| `03_acid_overdrive_screamer` | Open303 :: `rave-distortion-screamer` | `Synths` (`Synths-Low, Synths-Hi`) | `mono_acid_diode_303` + `NonlinearWaveshaper` | `MonoLegatoAcid` | `acid_303_sequence` | 7.44 | **5.46** | 12.44 | **8.25** | **0.998** | **0.929** | 3.0 KB |
+| `04_fm_crystal_tines_ep` | MSFA DX7 :: `Crystal Tines.dx7` | `Keys` (`Keys-Low, Keys-Hi`) | `fm_4op_metallic_bell` + `TransientExciter` | `Polyphonic` | `expressive_keys_phrase` | 4.62 | **0.14** | 12.62 | **1.66** | **0.993** | **0.928** | 4.0 KB |
+| `05_fm_tubular_chime` | MSFA DX7 :: `Tubular Chime.dx7` | `Bells` (`Bells-Low, Bells-Hi`) | `wavetable_zdf_hybrid` | `Polyphonic` | `expressive_keys_phrase` | 3.59 | **0.49** | 9.39 | **2.96** | **0.997** | **0.924** | 9.3 KB |
+| `06_fm_slap_bass` | MSFA DX7 :: `Slap Snap Bass.dx7` | `Basses` (`Basses-Low`) | `analog_dual_poly_ob` + `TransientExciter` | `Polyphonic` | `expressive_keys_phrase` | 2.81 | **0.40** | 11.24 | **1.54** | **0.995** | **0.958** | 2.8 KB |
+| `07_obxf_analog_brass` | OB-Xf :: `J60 Brass.fxp` | `Brass` (`Brass-Low, Brass-Hi`) | `analog_dual_poly_ob` | `Polyphonic` | `poly_chords_sequence` | 5.67 | **0.83** | 11.12 | **4.84** | **0.969** | **0.709** | 2.9 KB |
+| `08_obxf_synthy_ensemble` | OB-Xf :: `Gentle Synthy Ensemble.fxp` | `Pads` (`Pads-Low, Pads-Hi`) | `wavetable_zdf_hybrid` + `BodyEq` + `NonlinearWaveshaper` | `Polyphonic` | `poly_chords_sequence` | 4.87 | **0.59** | 11.27 | **3.76** | **0.983** | **0.771** | 5.0 KB |
+| `09_obxf_analog_marimba` | OB-Xf :: `013 Marimba.fxp` | `Mallets` (`Mallets-Low, Mallets-Hi`) | `wavetable_zdf_hybrid` | `Polyphonic` | `expressive_keys_phrase` | 5.47 | **0.68** | 11.97 | **3.52** | **0.993** | **0.926** | 9.5 KB |
+| **AVERAGE** | *3 C++ Synth Families (9 Patches)* | *24/44 S&S Taxonomy* | *Inverse-Compiled* | *9/9 Exact* | *Unseen Musical MIDI* | 4.53 | **1.58** | 11.80 | **4.22** | **0.992** | **0.892** | **4.7 KB** |
 
 ---
 
-## 3. Key Findings & Takeaways
+## 3. Key Findings & Capabilities
 
-1. **100% Accuracy on Articulation & Voice-Mode Identification (9/9):**
-   - Active chord/legato probing with stereo quadrature power (`0.5 * (|L|^2 + |R|^2)`) cleanly separated all 3 monophonic-legato TB-303 patches from all 6 polyphonic FM and OB-Xf patches—even when `OB-Xf` hard-panned alternating voices across Left and Right (`width = 1.20`).
-2. **Dramatic Perceptual Error Reduction Across Registers & Velocities:**
-   - Average **Log-ERB / Gammatone Perceptual Envelope Error** dropped by **`7.06 dB`** (`11.74 dB -> 4.68 dB`) on held-out musical phrases.
-   - Average **Timbre Cosine Similarity** reached **`98.3%`** (`0.983`), and **Temporal Envelope Correlation** reached **`0.889`**.
-3. **Why Bi-Level Topology Selection + Residual Graph Mutation Works:**
-   - On `Crystal Tines.dx7` (6-op FM EP), the Architect selected `fm_4op_metallic_bell`, and Round-2 residual forensics automatically injected a **14 ms bandpass attack transient exciter**—achieving **`0.12 dB` MR-STFT** and **`1.68 dB` ERB error** across a 3.5-octave multi-velocity phrase in a **3.1 KB JSON preset**.
-   - On `J60 Brass.fxp` (`OB-Xf`), the Architect selected `analog_dual_poly_ob` (2.0 KB JSON) and achieved **`0.68 dB` MR-STFT** and **`0.970` timbre similarity** on 5-voice polyphonic jazz chords.
-4. **Next High-Leverage R&D Frontier Revealed by the Data:**
-   - Notice `03_acid_overdrive_screamer` (`ERB 9.03 dB`): heavy post-filter asymmetric distortion + extreme self-oscillating 18/24 dB diode resonance creates intermodulation harmonics highly sensitive to exact sub-millisecond slide curve trajectories. Adding a dedicated differentiable/fitted waveshaper transfer curve (`16-point` spline LUT or `MicroMLP` shaper) in `simulacrum-core` will close that last nonlinear acid screamer gap.
-5. **WebAssembly Readiness (`WEB_INSTRUMENT_ABI_V1` = `0x46574901`):**
-   - `simulacrum-abi` compiles to a standalone **`287.9 KB` `.wasm` module** with zero external runtime dependencies and passed automated playback checks across all 9 inverse-compiled presets (`node scripts/smoke-test-wasm.mjs`).
+1. **100% Accuracy on Articulation & Detune-Immune Polyphony Identification (9/9):**
+   - Non-harmonic tritone (`C3 + F#3`) multi-harmonic comb probing cleanly separates all 3 monophonic-legato TB-303 patches from all 6 polyphonic FM and OB-Xf patches—even under wide stereo voice panning and ensemble LFO vibrato (`08_obxf_synthy_ensemble`, `width = 0.82`).
+2. **High-Accuracy Perceptual Match Across Registers, Velocities & Nonlinear Distortion:**
+   - Average **Multi-Resolution STFT Error** is **`1.58 dB`**, average **Log-ERB Envelope Error** is **`4.22 dB`** (a **`7.58 dB`** improvement over the loudness-matched Init baseline), and average **Timbre Cosine Similarity** reaches **`99.2%`** (`0.992`).
+   - The 2×-oversampled 17-knot `NonlinearWaveshaper` and 135 Hz diode-ladder feedback highpass model heavy post-filter acid saturation (`03_acid_overdrive_screamer`: `5.46 dB` MR-STFT, `0.998` timbre cosine similarity in a `3.0 KB` preset).
+3. **Signals & Sorcery 24/44 Category Mapping & Two-Tier Deduplication:**
+   - Every compiled preset embeds `PatchProvenance` mapping to Studio's 24 `OFFICIAL_PRESET_CATEGORIES`, `-Low`/`-Hi` 44-bucket Desktop register splits (e.g. dark `06_fm_slap_bass` -> `["Basses-Low"]`, wide-range `01_acid_saw_1987` -> `["Basses-Low", "Basses-Hi"]`), canonical `InstrumentType` `role`, Tier-1 `source_sha256`, and Tier-2 `afp1` acoustic fingerprint.
+4. **WebAssembly Readiness (`WEB_INSTRUMENT_ABI_V1` = `0x46574901`):**
+   - `simulacrum-abi` compiles to a standalone **`318.9 KB` `.wasm` module** with zero external runtime dependencies and passes automated playback checks across all 9 inverse-compiled presets (`node scripts/smoke-test-wasm.mjs`).

@@ -4,12 +4,12 @@
 use std::f32::consts::TAU;
 
 use crate::dsp::{
-    fast_tanh, midi_to_hz, poly_blep, Biquad, CurvedAdsr, MasterBus, MipWavetableBank, Rng32,
-    VoiceFilter,
+    fast_tanh, midi_to_hz, poly_blep, Biquad, CurvedAdsr, MasterBus, MipWavetableBank,
+    NonlinearWaveshaper, Rng32, VoiceFilter,
 };
 use crate::patch::{
     AdsrSpec, FilterSpec, FilterTopology, FmGroupSpec, HarmonicFrame, PatchSpec,
-    VirtualAnalogSpec, VoiceGeneratorSpec, VoiceMode, WavetableSpec,
+    VirtualAnalogSpec, VoiceGeneratorSpec, VoiceMode, WaveshaperSpec, WavetableSpec,
 };
 
 pub const MAX_VOICES: usize = 16;
@@ -61,6 +61,8 @@ struct Voice {
     noise_bp: Biquad,
     filter_l: VoiceFilter,
     filter_r: VoiceFilter,
+    shaper_l: NonlinearWaveshaper,
+    shaper_r: NonlinearWaveshaper,
     rng: Rng32,
 }
 
@@ -100,6 +102,8 @@ impl Voice {
             noise_bp: Biquad::default(),
             filter_l: VoiceFilter::new(sample_rate),
             filter_r: VoiceFilter::new(sample_rate),
+            shaper_l: NonlinearWaveshaper::new(sample_rate),
+            shaper_r: NonlinearWaveshaper::new(sample_rate),
             rng,
         }
     }
@@ -114,6 +118,8 @@ impl Voice {
         self.fm_op0_prev = 0.0;
         self.filter_l.reset();
         self.filter_r.reset();
+        self.shaper_l.reset();
+        self.shaper_r.reset();
         self.noise_bp.reset();
     }
 }
@@ -131,6 +137,8 @@ pub struct SimulacrumEngine {
     pitch_bend_semitones: f32,
     sustain_pedal: bool,
     macros: MacroState,
+    bus_shaper_l: NonlinearWaveshaper,
+    bus_shaper_r: NonlinearWaveshaper,
     master_bus: MasterBus,
 }
 
@@ -161,6 +169,8 @@ impl SimulacrumEngine {
             pitch_bend_semitones: 0.0,
             sustain_pedal: false,
             macros: MacroState::default(),
+            bus_shaper_l: NonlinearWaveshaper::new(sr),
+            bus_shaper_r: NonlinearWaveshaper::new(sr),
             master_bus,
         }
     }
@@ -218,7 +228,9 @@ impl SimulacrumEngine {
                 curve: 0.3,
             },
             lfo: Default::default(),
+            waveshaper: WaveshaperSpec::default(),
             fx: Default::default(),
+            provenance: None,
         }
     }
 
@@ -296,6 +308,8 @@ impl SimulacrumEngine {
         for v in &mut self.voices {
             v.reset();
         }
+        self.bus_shaper_l.reset();
+        self.bus_shaper_r.reset();
         self.master_bus.reset();
     }
 
@@ -455,6 +469,8 @@ impl SimulacrumEngine {
         if cold_start {
             v.filter_l.reset();
             v.filter_r.reset();
+            v.shaper_l.reset();
+            v.shaper_r.reset();
         }
         v.amp_env.trigger(cold_start);
         v.mod_env.trigger(cold_start);
@@ -586,10 +602,17 @@ impl SimulacrumEngine {
             VoiceMode::MonoRetrigger | VoiceMode::MonoLegatoAcid => 1,
         };
 
+        let mut eff_shaper = self.patch.waveshaper;
         let mut eff_fx = self.patch.fx;
         if self.macros.drive.abs() > 1e-3 {
-            eff_fx.drive_mix = (eff_fx.drive_mix + self.macros.drive * 0.5).clamp(0.0, 1.0);
-            eff_fx.drive_amount = (eff_fx.drive_amount * 2.0f32.powf(self.macros.drive)).clamp(1.0, 12.0);
+            if eff_shaper.mix > 1e-3 {
+                eff_shaper.pre_gain =
+                    (eff_shaper.pre_gain * 2.0f32.powf(self.macros.drive * 1.5)).clamp(0.5, 64.0);
+            } else {
+                eff_fx.drive_mix = (eff_fx.drive_mix + self.macros.drive * 0.5).clamp(0.0, 1.0);
+                eff_fx.drive_amount =
+                    (eff_fx.drive_amount * 2.0f32.powf(self.macros.drive)).clamp(1.0, 12.0);
+            }
         }
         if self.macros.chorus.abs() > 1e-3 {
             eff_fx.chorus_mix = (eff_fx.chorus_mix + self.macros.chorus * 0.5).clamp(0.0, 1.0);
@@ -630,8 +653,17 @@ impl SimulacrumEngine {
                 v.lfo_fade = (v.lfo_fade + lfo_fade_inc).min(1.0);
                 let lfo_sine = (v.lfo_phase * TAU).sin();
                 let lfo_tri = 1.0 - 4.0 * (v.lfo_phase - 0.5).abs();
-                let lfo_sig = (lfo_sine * (1.0 - self.patch.lfo.shape) + lfo_tri * self.patch.lfo.shape)
-                    * v.lfo_fade;
+                let shape = self.patch.lfo.shape.clamp(0.0, 1.0);
+                let lfo_raw = if shape <= 0.5 {
+                    let t = shape * 2.0;
+                    lfo_sine * (1.0 - t) + lfo_tri * t
+                } else {
+                    // Smooth stepped / Sample-&-Hold blend for `0.5 < shape <= 1.0`
+                    let t = (shape - 0.5) * 2.0;
+                    let quant = ((v.lfo_phase * 4.0).floor() * 0.5 - 0.75).clamp(-1.0, 1.0);
+                    lfo_tri * (1.0 - t) + quant * t
+                };
+                let lfo_sig = lfo_raw * v.lfo_fade;
 
                 let vib_semi = (self.patch.lfo.pitch_vibrato_cents * 0.01) * lfo_sig;
                 let chirp_semi = self.patch.transient.pitch_chirp_semitones * v.chirp_env;
@@ -704,6 +736,17 @@ impl SimulacrumEngine {
                     }
                 }
 
+                // Optional per-voice post-filter learnable waveshaper
+                if eff_shaper.per_voice && eff_shaper.mix > 1e-4 {
+                    let mono_same = (sig_l - sig_r).abs() < 1e-6;
+                    sig_l = v.shaper_l.process(sig_l, &eff_shaper);
+                    if mono_same {
+                        sig_r = sig_l;
+                    } else {
+                        sig_r = v.shaper_r.process(sig_r, &eff_shaper);
+                    }
+                }
+
                 // VCA with velocity sensitivity, accent boost, and tremolo
                 let vel_gain =
                     (1.0 - self.patch.amp_vel_sens) + self.patch.amp_vel_sens * v.velocity;
@@ -717,6 +760,17 @@ impl SimulacrumEngine {
 
                 mix_l += sig_l * vca;
                 mix_r += sig_r * vca;
+            }
+
+            // Optional post-VCA / bus nonlinear waveshaper (authentic 303 overdrive pedal & bus saturation)
+            if !eff_shaper.per_voice && eff_shaper.mix > 1e-4 {
+                let mono_same = (mix_l - mix_r).abs() < 1e-6;
+                mix_l = self.bus_shaper_l.process(mix_l, &eff_shaper);
+                if mono_same {
+                    mix_r = mix_l;
+                } else {
+                    mix_r = self.bus_shaper_r.process(mix_r, &eff_shaper);
+                }
             }
 
             let pre_l = mix_l * self.patch.master_gain;

@@ -179,6 +179,24 @@ impl StereoBuffer {
 pub trait TargetOracle: Send + Sync {
     fn name(&self) -> &str;
     fn render(&self, sample_rate: f32, total_frames: usize, events: &[MidiEvent]) -> Result<StereoBuffer, String>;
+
+    /// Renders at an explicit host transport tempo in BPM (used to detect tempo-synced LFOs/delays).
+    /// Oracles without host transport tempo fall back to `render`.
+    fn render_with_bpm(
+        &self,
+        sample_rate: f32,
+        total_frames: usize,
+        bpm: f32,
+        events: &[MidiEvent],
+    ) -> Result<StereoBuffer, String> {
+        let _ = bpm;
+        self.render(sample_rate, total_frames, events)
+    }
+
+    /// True when `render_with_bpm` forwards host BPM to the target instrument.
+    fn supports_host_tempo(&self) -> bool {
+        false
+    }
 }
 
 /// Direct zero-FFI in-process oracle for `SimulacrumEngine` + `PatchSpec`.
@@ -393,7 +411,21 @@ impl TargetOracle for CommandPluginOracle {
         &self.label
     }
 
+    fn supports_host_tempo(&self) -> bool {
+        true
+    }
+
     fn render(&self, sample_rate: f32, total_frames: usize, events: &[MidiEvent]) -> Result<StereoBuffer, String> {
+        self.render_with_bpm(sample_rate, total_frames, 120.0, events)
+    }
+
+    fn render_with_bpm(
+        &self,
+        sample_rate: f32,
+        total_frames: usize,
+        bpm: f32,
+        events: &[MidiEvent],
+    ) -> Result<StereoBuffer, String> {
         let tmp_dir = std::env::temp_dir();
         let pid = std::process::id();
         let stamp = std::time::SystemTime::now()
@@ -407,6 +439,7 @@ impl TargetOracle for CommandPluginOracle {
         std::fs::write(&ev_path, json).map_err(|e| e.to_string())?;
 
         let status = Command::new(&self.program)
+            .env("SIMULACRUM_PROBE_BPM", format!("{bpm:.2}"))
             .args(&self.extra_args)
             .arg(&ev_path)
             .arg(&wav_path)

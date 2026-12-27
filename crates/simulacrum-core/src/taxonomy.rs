@@ -1,0 +1,747 @@
+//! Signals & Sorcery Official Preset Category Taxonomy, Register Splitting (`-Low`/`-Hi`),
+//! Canonical `InstrumentType` Roles, and FIPS 180-4 SHA-256 + Perceptual Patch Identity Signatures.
+//!
+//! Mirrors Studio's single sources of truth:
+//! - `sas-app/src/music-engine/constants/preset-categories.ts` (`OFFICIAL_PRESET_CATEGORIES` — 24 base categories)
+//! - `sas-app/src/music-engine/services/note-range-analyzer.ts` (`ROLE_CUTOFFS`, `NON_SPLIT_ROLES` — 44 Desktop buckets)
+//! - `sas-app/src/music-engine/constants/instrument-classification.ts` (`PRESET_CATEGORY_TO_INSTRUMENT` — Web/track `role`)
+
+use serde::{Deserialize, Serialize};
+
+/// The 24 official Signals & Sorcery base preset categories (`OFFICIAL_PRESET_CATEGORIES`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+pub enum SandsPresetCategory {
+    #[serde(rename = "808s")]
+    Eights08s,
+    Atmospheres,
+    Basses,
+    Bells,
+    Brass,
+    Drones,
+    FX,
+    Guitars,
+    Hats,
+    Keys,
+    Kicks,
+    Mallets,
+    Organs,
+    Pads,
+    Percussion,
+    Pianos,
+    Plucks,
+    Rhythms,
+    Snares,
+    Soundscapes,
+    Strings,
+    Synths,
+    Vocals,
+    Winds,
+}
+
+pub const ALL_SANDS_CATEGORIES: [SandsPresetCategory; 24] = [
+    SandsPresetCategory::Eights08s,
+    SandsPresetCategory::Atmospheres,
+    SandsPresetCategory::Basses,
+    SandsPresetCategory::Bells,
+    SandsPresetCategory::Brass,
+    SandsPresetCategory::Drones,
+    SandsPresetCategory::FX,
+    SandsPresetCategory::Guitars,
+    SandsPresetCategory::Hats,
+    SandsPresetCategory::Keys,
+    SandsPresetCategory::Kicks,
+    SandsPresetCategory::Mallets,
+    SandsPresetCategory::Organs,
+    SandsPresetCategory::Pads,
+    SandsPresetCategory::Percussion,
+    SandsPresetCategory::Pianos,
+    SandsPresetCategory::Plucks,
+    SandsPresetCategory::Rhythms,
+    SandsPresetCategory::Snares,
+    SandsPresetCategory::Soundscapes,
+    SandsPresetCategory::Strings,
+    SandsPresetCategory::Synths,
+    SandsPresetCategory::Vocals,
+    SandsPresetCategory::Winds,
+];
+
+impl SandsPresetCategory {
+    /// Exact official string used in Studio `OFFICIAL_PRESET_CATEGORIES`.
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Eights08s => "808s",
+            Self::Atmospheres => "Atmospheres",
+            Self::Basses => "Basses",
+            Self::Bells => "Bells",
+            Self::Brass => "Brass",
+            Self::Drones => "Drones",
+            Self::FX => "FX",
+            Self::Guitars => "Guitars",
+            Self::Hats => "Hats",
+            Self::Keys => "Keys",
+            Self::Kicks => "Kicks",
+            Self::Mallets => "Mallets",
+            Self::Organs => "Organs",
+            Self::Pads => "Pads",
+            Self::Percussion => "Percussion",
+            Self::Pianos => "Pianos",
+            Self::Plucks => "Plucks",
+            Self::Rhythms => "Rhythms",
+            Self::Snares => "Snares",
+            Self::Soundscapes => "Soundscapes",
+            Self::Strings => "Strings",
+            Self::Synths => "Synths",
+            Self::Vocals => "Vocals",
+            Self::Winds => "Winds",
+        }
+    }
+
+    /// Canonical Studio `InstrumentType` track role (`PRESET_CATEGORY_TO_INSTRUMENT` in `instrument-classification.ts`).
+    pub const fn instrument_role(self) -> &'static str {
+        match self {
+            Self::Basses => "bass",
+            Self::Keys | Self::Organs | Self::Pianos => "keys",
+            Self::Synths => "lead",
+            Self::Pads | Self::Drones => "pads",
+            Self::Strings => "strings",
+            Self::Brass => "brass",
+            Self::Winds => "winds",
+            Self::Bells | Self::Mallets => "bells",
+            Self::Guitars | Self::Plucks => "plucked",
+            Self::Atmospheres | Self::Soundscapes => "atmospheres",
+            Self::FX => "fx",
+            Self::Vocals => "vocals",
+            Self::Percussion | Self::Rhythms => "perc",
+            Self::Eights08s => "808s",
+            Self::Kicks => "kicks",
+            Self::Snares => "snares",
+            Self::Hats => "hats",
+        }
+    }
+
+    /// True if Studio splits this category into `-Low` and `-Hi` register buckets (`NON_SPLIT_ROLES` are unsplit).
+    pub const fn is_split_by_range(self) -> bool {
+        !matches!(
+            self,
+            Self::Eights08s | Self::Hats | Self::Kicks | Self::Snares
+        )
+    }
+
+    /// MIDI note cutoff separating `-Low` (`< cutoff`) from `-Hi` (`>= cutoff`), matching `ROLE_CUTOFFS`.
+    pub const fn midi_cutoff(self) -> u8 {
+        match self {
+            Self::Basses => 41,                  // F2
+            Self::Drones => 48,                  // C3
+            Self::Pads => 66,                    // F#4
+            Self::Bells | Self::Mallets => 72,   // C5
+            _ => 60,                             // C4
+        }
+    }
+
+    /// Builds the 44-bucket Desktop `EnginePresetService` category names (e.g. `["Basses-Low", "Basses-Hi"]` or `["808s"]`).
+    pub fn desktop_categories(self, registers: &[RegisterRange]) -> Vec<String> {
+        if !self.is_split_by_range() {
+            return vec![self.as_str().to_string()];
+        }
+        let mut out = Vec::new();
+        if registers.contains(&RegisterRange::Low) {
+            out.push(format!("{}-Low", self.as_str()));
+        }
+        if registers.contains(&RegisterRange::Hi) {
+            out.push(format!("{}-Hi", self.as_str()));
+        }
+        if out.is_empty() {
+            out.push(format!("{}-Low", self.as_str()));
+            out.push(format!("{}-Hi", self.as_str()));
+        }
+        out
+    }
+}
+
+/// Register suitability matching Studio's `-Low` / `-Hi` preset split.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+pub enum RegisterRange {
+    Low,
+    Hi,
+}
+
+/// Signals & Sorcery categorization + two-tier deduplication provenance embedded inside `PatchSpec`.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct PatchProvenance {
+    /// Canonical official S&S base category (one of the 24 `OFFICIAL_PRESET_CATEGORIES`).
+    pub sands_category: SandsPresetCategory,
+    /// Canonical Studio `InstrumentType` track role (`bass`, `pads`, `keys`, `lead`, `plucked`, etc.).
+    pub role: String,
+    /// Supported register ranges (`Low`, `Hi`, or both; empty for unsplit percussion `808s`/`Kicks`/`Snares`/`Hats`).
+    #[serde(default)]
+    pub registers: Vec<RegisterRange>,
+    /// Pre-formatted 44-bucket Desktop `EnginePresetService` category keys (e.g. `["Basses-Low", "Basses-Hi"]`).
+    #[serde(default)]
+    pub desktop_categories: Vec<String>,
+    /// Canonical normalized source synthesizer slug (e.g. `"serum"`, `"open303"`, `"msfa-dx7"`, `"ob-xf"`).
+    pub source_synth_id: String,
+    /// Human-readable source synthesizer name (e.g. `"Serum"`, `"Open303"`).
+    pub source_synth_name: String,
+    /// Original patch name in the source bank before any same-name disambiguation.
+    pub source_patch_name: String,
+    /// Optional bank/pack/subfolder label (used to disambiguate distinct patches sharing a name).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub source_pack: Option<String>,
+    /// Tier-1 exact content signature: `SHA-256("simulacrum:source:v1\0" || source_synth_id || "\0" || raw_preset_bytes)`.
+    /// Independent of `category` and filename so moving or re-categorizing a preset never creates a duplicate.
+    pub source_sha256: String,
+    /// Tier-2 deterministic perceptual fingerprint (`"afp1:<16-hex-simhash>:<32-hex-erb16>"`) computed from active probes.
+    /// Catches identical sounds re-saved across different host/plugin wrapper formats (`.fxp` vs `.vstpreset`).
+    pub acoustic_fingerprint: String,
+}
+
+/// Normalizes a synthesizer name (e.g. `"Xfer Serum VST3"`, `"Surge XT.vst3"`) to a stable canonical ID (`"serum"`, `"surge-xt"`).
+pub fn canonicalize_synth_id(raw: &str) -> String {
+    let lower = raw.trim().to_ascii_lowercase();
+    let stripped = lower
+        .trim_end_matches(".vst3")
+        .trim_end_matches(".component")
+        .trim_end_matches(".dylib")
+        .trim_end_matches(".so")
+        .trim_end_matches(".dll");
+
+    // Collapse well-known vendor/library wrappers to clean canonical synth slugs
+    if stripped.contains("serum") {
+        return "serum".to_string();
+    }
+    if stripped.contains("surge") {
+        return "surge-xt".to_string();
+    }
+    if stripped.contains("open303") || stripped.contains("tb-303") || stripped.contains("tb303") {
+        return "open303".to_string();
+    }
+    if stripped.contains("msfa") || stripped.contains("dx7") || stripped.contains("dexed") {
+        return "msfa-dx7".to_string();
+    }
+    if stripped.contains("obxf") || stripped.contains("ob-xf") || stripped.contains("ob-xd") {
+        return "ob-xf".to_string();
+    }
+    if stripped.contains("diva") {
+        return "diva".to_string();
+    }
+    if stripped.contains("vital") {
+        return "vital".to_string();
+    }
+    if stripped.contains("plaits") || stripped.contains("eurorack") {
+        return "plaits".to_string();
+    }
+
+    let mut slug = String::with_capacity(stripped.len());
+    let mut prev_dash = false;
+    for ch in stripped.chars() {
+        if ch.is_ascii_alphanumeric() {
+            slug.push(ch);
+            prev_dash = false;
+        } else if !prev_dash && !slug.is_empty() {
+            slug.push('-');
+            prev_dash = true;
+        }
+    }
+    let clean = slug.trim_matches('-').to_string();
+    if clean.is_empty() {
+        "unknown-synth".to_string()
+    } else {
+        clean
+    }
+}
+
+/// Computes the Tier-1 pre-probe deduplication signature:
+/// `SHA-256("simulacrum:source:v1\0" || canonical_synth_id || "\0" || raw_preset_bytes)`.
+///
+/// Deliberately excludes `category` and file path so moving a preset file or updating category mapping
+/// never causes duplicate imports.
+pub fn compute_source_preset_sha256(synth_id_or_name: &str, raw_preset_bytes: &[u8]) -> String {
+    let synth_id = canonicalize_synth_id(synth_id_or_name);
+    let mut hasher = Sha256::new();
+    hasher.update(b"simulacrum:source:v1\0");
+    hasher.update(synth_id.as_bytes());
+    hasher.update(b"\0");
+    hasher.update(raw_preset_bytes);
+    hex_encode(&hasher.finalize())
+}
+
+/// Maps an external preset's raw category, folder/bank path, and patch name to an official
+/// `SandsPresetCategory` if textual metadata gives a confident match (returning `None` when
+/// metadata is generic like `"Polysynth"`, `"Monosynth"`, `"Synth"`, `"Init"`, or `"User"` so
+/// acoustic forensics can classify or refine it).
+pub fn match_metadata_to_sands_category(
+    raw_category: &str,
+    folder_hint: &str,
+    patch_name: &str,
+) -> Option<SandsPresetCategory> {
+    // 1. Check explicit exact or plural/alias match on `raw_category` first (unless generic synth label)
+    if let Some(cat) = match_single_category_token(raw_category, false) {
+        return Some(cat);
+    }
+
+    // 2. Check standard commercial preset prefix conventions on `patch_name` and `folder_hint`
+    //    (Serum / Diva / Vital / u-he banks: "BA - Reese", "BS Deep", "LD Screamer", "PD Warm", "PL Kalimba", "KY Rhodes")
+    for text in [patch_name, folder_hint] {
+        if let Some(cat) = match_commercial_prefix(text) {
+            return Some(cat);
+        }
+    }
+
+    // 3. Check specific instrument nouns in `patch_name` BEFORE compound folders (so "Marimba" inside
+    //    "Bells & Mallets" -> `Mallets`, "Marcato Strings" inside "Pads & Strings" -> `Strings`,
+    //    and "Funky Clav" inside "Plucks & Clavs" -> `Keys`).
+    if let Some(cat) = match_keywords_in_phrase(patch_name) {
+        return Some(cat);
+    }
+
+    // 4. Check folder segments (e.g. `patches_factory/E. Pianos/Crystal Tines.dx7` or `FM Brass`)
+    for seg in folder_hint.split(['/', '\\', ':']) {
+        if let Some(cat) = match_single_category_token(seg, false) {
+            return Some(cat);
+        }
+    }
+
+    // 5. Fallback keyword scan across folder path, then generic `"Synth"` / `"Lead"` on `raw_category`
+    if let Some(cat) = match_keywords_in_phrase(folder_hint) {
+        return Some(cat);
+    }
+    match_single_category_token(raw_category, true)
+}
+
+fn match_commercial_prefix(text: &str) -> Option<SandsPresetCategory> {
+    let trimmed = text.trim();
+    // Extract leading 2..4 uppercase/prefix token before space, '-', or '_'
+    let first_tok: String = trimmed
+        .chars()
+        .take_while(|c| c.is_ascii_alphanumeric())
+        .collect();
+    let rest = &trimmed[first_tok.len()..];
+    let has_prefix_sep = rest.starts_with(" -")
+        || rest.starts_with('-')
+        || rest.starts_with('_')
+        || (first_tok.len() <= 3
+            && first_tok.chars().all(|c| c.is_ascii_uppercase() || c.is_ascii_digit())
+            && rest.starts_with(' '));
+    if !has_prefix_sep {
+        return None;
+    }
+
+    match first_tok.to_ascii_lowercase().as_str() {
+        "ba" | "bs" | "bas" => Some(SandsPresetCategory::Basses),
+        "808" => Some(SandsPresetCategory::Eights08s),
+        "ld" | "lead" => Some(SandsPresetCategory::Synths),
+        "pd" | "pad" => Some(SandsPresetCategory::Pads),
+        "pl" | "plk" => Some(SandsPresetCategory::Plucks),
+        "ky" | "key" | "ep" => Some(SandsPresetCategory::Keys),
+        "pn" | "pno" => Some(SandsPresetCategory::Pianos),
+        "org" => Some(SandsPresetCategory::Organs),
+        "br" | "brs" => Some(SandsPresetCategory::Brass),
+        "st" | "str" => Some(SandsPresetCategory::Strings),
+        "bl" | "bel" => Some(SandsPresetCategory::Bells),
+        "ml" | "mal" => Some(SandsPresetCategory::Mallets),
+        "gt" | "gtr" => Some(SandsPresetCategory::Guitars),
+        "wn" | "wnd" | "fl" => Some(SandsPresetCategory::Winds),
+        "vo" | "vx" | "vox" | "chr" => Some(SandsPresetCategory::Vocals),
+        "at" | "atm" | "amb" => Some(SandsPresetCategory::Atmospheres),
+        "sc" | "scp" => Some(SandsPresetCategory::Soundscapes),
+        "drn" => Some(SandsPresetCategory::Drones),
+        "arp" | "seq" | "sq" => Some(SandsPresetCategory::Synths),
+        "rhy" => Some(SandsPresetCategory::Rhythms),
+        "fx" | "sfx" => Some(SandsPresetCategory::FX),
+        "kd" | "kck" => Some(SandsPresetCategory::Kicks),
+        "sd" | "snr" => Some(SandsPresetCategory::Snares),
+        "hh" | "hat" => Some(SandsPresetCategory::Hats),
+        "prc" | "perc" => Some(SandsPresetCategory::Percussion),
+        _ => None,
+    }
+}
+
+fn match_single_category_token(raw: &str, allow_generic_synth: bool) -> Option<SandsPresetCategory> {
+    let norm = raw
+        .trim()
+        .to_ascii_lowercase()
+        .replace(['_', '-'], " ");
+    let base = norm
+        .strip_suffix(" hi")
+        .or_else(|| norm.strip_suffix(" low"))
+        .unwrap_or(&norm)
+        .trim();
+    if base.is_empty() {
+        return None;
+    }
+
+    // Exact official / common singular-plural & Studio alias table
+    match base {
+        "808" | "808s" | "tr 808" | "808 bass" | "sub 808" => Some(SandsPresetCategory::Eights08s),
+        "atmosphere" | "atmospheres" | "ambient" | "cinematic" => {
+            Some(SandsPresetCategory::Atmospheres)
+        }
+        "bass" | "basses" | "fm basses" | "sub" | "sub bass" | "reese" | "acid bass" => {
+            Some(SandsPresetCategory::Basses)
+        }
+        "bell" | "bells" | "chime" | "chimes" | "bells & mallets" | "bells and mallets" => {
+            Some(SandsPresetCategory::Bells)
+        }
+        "brass" | "brasses" | "fm brass" | "horns" | "synth brass" => {
+            Some(SandsPresetCategory::Brass)
+        }
+        "drone" | "drones" => Some(SandsPresetCategory::Drones),
+        "fx" | "sfx" | "effect" | "effects" | "riser" | "risers" | "impacts" | "sweeps" => {
+            Some(SandsPresetCategory::FX)
+        }
+        "guitar" | "guitars" => Some(SandsPresetCategory::Guitars),
+        "hat" | "hats" | "hihat" | "hihats" | "hi hat" | "hi hats" => {
+            Some(SandsPresetCategory::Hats)
+        }
+        "key" | "keys" | "keyboard" | "keyboards" | "ep" | "e. piano" | "e. pianos"
+        | "electric piano" | "electric pianos" | "rhodes" | "wurli" | "wurlitzer" | "clav"
+        | "clavinet" | "chord" | "chords" => Some(SandsPresetCategory::Keys),
+        "kick" | "kicks" | "bass drum" => Some(SandsPresetCategory::Kicks),
+        "mallet" | "mallets" | "marimba" | "vibraphone" | "xylophone" | "kalimba" => {
+            Some(SandsPresetCategory::Mallets)
+        }
+        "organ" | "organs" | "hammond" | "b3" => Some(SandsPresetCategory::Organs),
+        "pad" | "pads" | "warm pad" | "lush pads" | "pads & strings" | "pads and strings" => {
+            Some(SandsPresetCategory::Pads)
+        }
+        "perc" | "percussion" | "drum" | "drums" | "toms" => Some(SandsPresetCategory::Percussion),
+        "piano" | "pianos" | "grand piano" | "acoustic piano" | "upright piano" => {
+            Some(SandsPresetCategory::Pianos)
+        }
+        "pluck" | "plucks" | "plucked" | "plucks & clavs" | "plucks and clavs" | "harp"
+        | "pizzicato" => Some(SandsPresetCategory::Plucks),
+        "rhythm" | "rhythms" => Some(SandsPresetCategory::Rhythms),
+        "sequence" | "sequences" | "seq" | "arp" | "arps" | "arpeggio" | "arpeggios" => {
+            Some(SandsPresetCategory::Synths)
+        }
+        "snare" | "snares" | "clap" | "claps" => Some(SandsPresetCategory::Snares),
+        "soundscape" | "soundscapes" | "texture" | "textures" => {
+            Some(SandsPresetCategory::Soundscapes)
+        }
+        "string" | "strings" | "orchestral strings" | "ensemble" | "string ensemble" => {
+            Some(SandsPresetCategory::Strings)
+        }
+        "vocal" | "vocals" | "voice" | "voices" | "vox" | "choir" | "choirs" | "vocoder" => {
+            Some(SandsPresetCategory::Vocals)
+        }
+        "wind" | "winds" | "woodwind" | "woodwinds" | "flute" | "flutes" | "reed" | "reeds"
+        | "sax" | "saxophone" | "clarinet" => Some(SandsPresetCategory::Winds),
+        "lead" | "leads" | "fm leads" => Some(SandsPresetCategory::Synths),
+        "synth" | "synths" if allow_generic_synth => Some(SandsPresetCategory::Synths),
+        _ => None,
+    }
+}
+
+fn match_keywords_in_phrase(phrase: &str) -> Option<SandsPresetCategory> {
+    let lower = phrase.to_ascii_lowercase();
+    let words: Vec<&str> = lower
+        .split(|c: char| !c.is_ascii_alphanumeric())
+        .filter(|s| !s.is_empty())
+        .collect();
+    let has_word = |targets: &[&str]| words.iter().any(|w| targets.contains(w));
+
+    // Order from most specific acoustic nouns to broader synth roles:
+    if has_word(&["808", "808s", "tr808"]) {
+        return Some(SandsPresetCategory::Eights08s);
+    }
+    if has_word(&["kick", "kicks", "bd"]) {
+        return Some(SandsPresetCategory::Kicks);
+    }
+    if has_word(&["snare", "snares", "clap", "rimshot"]) {
+        return Some(SandsPresetCategory::Snares);
+    }
+    if has_word(&["hihat", "hat", "hats", "openhat", "closedhat"]) {
+        return Some(SandsPresetCategory::Hats);
+    }
+    if has_word(&["marimba", "vibraphone", "vibes", "xylophone", "kalimba", "glockenspiel", "mallet", "mallets"]) {
+        return Some(SandsPresetCategory::Mallets);
+    }
+    if has_word(&["bell", "bells", "chime", "chimes", "tubular", "carillon", "gong"]) {
+        return Some(SandsPresetCategory::Bells);
+    }
+    if has_word(&["rhodes", "tine", "tines", "wurli", "wurlitzer", "clav", "clavinet", "ep", "epiano"]) {
+        return Some(SandsPresetCategory::Keys);
+    }
+    if has_word(&["organ", "organs", "hammond", "leslie", "b3", "church"]) {
+        return Some(SandsPresetCategory::Organs);
+    }
+    if has_word(&["piano", "pianos", "grand", "upright"]) && !has_word(&["bass", "ep"]) {
+        return Some(SandsPresetCategory::Pianos);
+    }
+    if has_word(&["guitar", "guitars", "strat", "nylon", "banjo", "mandolin", "sitar"]) {
+        return Some(SandsPresetCategory::Guitars);
+    }
+    if has_word(&["brass", "trumpet", "horn", "horns", "trombone", "tuba", "fanfare"]) {
+        return Some(SandsPresetCategory::Brass);
+    }
+    if has_word(&["flute", "clarinet", "oboe", "bassoon", "sax", "saxophone", "recorder", "panflute", "wind", "winds"]) {
+        return Some(SandsPresetCategory::Winds);
+    }
+    if has_word(&["violin", "viola", "cello", "contrabass", "strings", "string", "solina", "orchestra"]) {
+        return Some(SandsPresetCategory::Strings);
+    }
+    if has_word(&["choir", "vocal", "vocals", "vox", "voice", "formant", "soprano", "tenor"]) {
+        return Some(SandsPresetCategory::Vocals);
+    }
+    if has_word(&["bass", "basses", "bassline", "sub", "reese", "slap"]) {
+        return Some(SandsPresetCategory::Basses);
+    }
+    if has_word(&["pluck", "plucks", "plucked", "harp", "koto", "pizz", "pizzicato"]) {
+        return Some(SandsPresetCategory::Plucks);
+    }
+    if has_word(&["soundscape", "soundscapes"]) {
+        return Some(SandsPresetCategory::Soundscapes);
+    }
+    if has_word(&["atmosphere", "atmospheres", "ambient", "nebula", "cosmos"]) {
+        return Some(SandsPresetCategory::Atmospheres);
+    }
+    if has_word(&["drone", "drones"]) {
+        return Some(SandsPresetCategory::Drones);
+    }
+    if has_word(&["pad", "pads", "lush", "ensemble"]) {
+        return Some(SandsPresetCategory::Pads);
+    }
+    if has_word(&["riser", "downlifter", "sweep", "impact", "whoosh", "zap", "laser", "sfx", "fx"]) {
+        return Some(SandsPresetCategory::FX);
+    }
+    if has_word(&["perc", "percussion", "bongo", "conga", "tom", "shaker", "drum"]) {
+        return Some(SandsPresetCategory::Percussion);
+    }
+    if has_word(&["rhythm", "rhythms"]) {
+        return Some(SandsPresetCategory::Rhythms);
+    }
+    if has_word(&["arp", "arpeggio", "seq", "sequence", "gate", "gated"]) {
+        return Some(SandsPresetCategory::Synths);
+    }
+    if has_word(&["keys", "key", "chord", "stab"]) {
+        return Some(SandsPresetCategory::Keys);
+    }
+    if has_word(&["lead", "leads", "screamer", "hoover", "supersaw"]) {
+        return Some(SandsPresetCategory::Synths);
+    }
+    None
+}
+
+// ============================================================================
+// Pure-Rust `#![forbid(unsafe_code)]` FIPS 180-4 SHA-256 Implementation
+// ============================================================================
+
+const K256: [u32; 64] = [
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
+];
+
+#[derive(Clone)]
+pub struct Sha256 {
+    state: [u32; 8],
+    buf: [u8; 64],
+    buf_len: usize,
+    total_len: u64,
+}
+
+impl Default for Sha256 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+impl Sha256 {
+    pub const fn new() -> Self {
+        Self {
+            state: [
+                0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
+                0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19,
+            ],
+            buf: [0u8; 64],
+            buf_len: 0,
+            total_len: 0,
+        }
+    }
+
+    pub fn digest(bytes: &[u8]) -> [u8; 32] {
+        let mut h = Self::new();
+        h.update(bytes);
+        h.finalize()
+    }
+
+    pub fn update(&mut self, mut data: &[u8]) {
+        self.total_len = self.total_len.wrapping_add(data.len() as u64);
+        if self.buf_len > 0 {
+            let take = (64 - self.buf_len).min(data.len());
+            self.buf[self.buf_len..self.buf_len + take].copy_from_slice(&data[..take]);
+            self.buf_len += take;
+            data = &data[take..];
+            if self.buf_len == 64 {
+                let block = self.buf;
+                self.compress(&block);
+                self.buf_len = 0;
+            }
+        }
+        while data.len() >= 64 {
+            let mut block = [0u8; 64];
+            block.copy_from_slice(&data[..64]);
+            self.compress(&block);
+            data = &data[64..];
+        }
+        if !data.is_empty() {
+            self.buf[..data.len()].copy_from_slice(data);
+            self.buf_len = data.len();
+        }
+    }
+
+    pub fn finalize(mut self) -> [u8; 32] {
+        let bit_len = self.total_len.wrapping_mul(8);
+        self.buf[self.buf_len] = 0x80;
+        self.buf_len += 1;
+        if self.buf_len > 56 {
+            self.buf[self.buf_len..64].fill(0);
+            let block = self.buf;
+            self.compress(&block);
+            self.buf_len = 0;
+        }
+        self.buf[self.buf_len..56].fill(0);
+        self.buf[56..64].copy_from_slice(&bit_len.to_be_bytes());
+        let block = self.buf;
+        self.compress(&block);
+
+        let mut out = [0u8; 32];
+        for (i, &word) in self.state.iter().enumerate() {
+            out[i * 4..(i + 1) * 4].copy_from_slice(&word.to_be_bytes());
+        }
+        out
+    }
+
+    fn compress(&mut self, block: &[u8; 64]) {
+        let mut w = [0u32; 64];
+        for i in 0..16 {
+            w[i] = u32::from_be_bytes([
+                block[i * 4],
+                block[i * 4 + 1],
+                block[i * 4 + 2],
+                block[i * 4 + 3],
+            ]);
+        }
+        for i in 16..64 {
+            let s0 = w[i - 15].rotate_right(7) ^ w[i - 15].rotate_right(18) ^ (w[i - 15] >> 3);
+            let s1 = w[i - 2].rotate_right(17) ^ w[i - 2].rotate_right(19) ^ (w[i - 2] >> 10);
+            w[i] = w[i - 16]
+                .wrapping_add(s0)
+                .wrapping_add(w[i - 7])
+                .wrapping_add(s1);
+        }
+
+        let [mut a, mut b, mut c, mut d, mut e, mut f, mut g, mut h] = self.state;
+        for i in 0..64 {
+            let s1 = e.rotate_right(6) ^ e.rotate_right(11) ^ e.rotate_right(25);
+            let ch = (e & f) ^ ((!e) & g);
+            let temp1 = h
+                .wrapping_add(s1)
+                .wrapping_add(ch)
+                .wrapping_add(K256[i])
+                .wrapping_add(w[i]);
+            let s0 = a.rotate_right(2) ^ a.rotate_right(13) ^ a.rotate_right(22);
+            let maj = (a & b) ^ (a & c) ^ (b & c);
+            let temp2 = s0.wrapping_add(maj);
+
+            h = g;
+            g = f;
+            f = e;
+            e = d.wrapping_add(temp1);
+            d = c;
+            c = b;
+            b = a;
+            a = temp1.wrapping_add(temp2);
+        }
+
+        self.state[0] = self.state[0].wrapping_add(a);
+        self.state[1] = self.state[1].wrapping_add(b);
+        self.state[2] = self.state[2].wrapping_add(c);
+        self.state[3] = self.state[3].wrapping_add(d);
+        self.state[4] = self.state[4].wrapping_add(e);
+        self.state[5] = self.state[5].wrapping_add(f);
+        self.state[6] = self.state[6].wrapping_add(g);
+        self.state[7] = self.state[7].wrapping_add(h);
+    }
+}
+
+pub fn hex_encode(bytes: &[u8]) -> String {
+    const HEX: &[u8; 16] = b"0123456789abcdef";
+    let mut s = String::with_capacity(bytes.len() * 2);
+    for &b in bytes {
+        s.push(HEX[(b >> 4) as usize] as char);
+        s.push(HEX[(b & 0x0f) as usize] as char);
+    }
+    s
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn sha256_matches_nist_fips_180_4_vectors() {
+        assert_eq!(
+            hex_encode(&Sha256::digest(b"")),
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        );
+        assert_eq!(
+            hex_encode(&Sha256::digest(b"abc")),
+            "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+        );
+        assert_eq!(
+            hex_encode(&Sha256::digest(
+                b"abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq"
+            )),
+            "248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1"
+        );
+    }
+
+    #[test]
+    fn sands_taxonomy_covers_all_24_categories_and_44_desktop_buckets() {
+        assert_eq!(ALL_SANDS_CATEGORIES.len(), 24);
+        let both = [RegisterRange::Low, RegisterRange::Hi];
+        let total_buckets: usize = ALL_SANDS_CATEGORIES
+            .iter()
+            .map(|c| c.desktop_categories(&both).len())
+            .sum();
+        // 20 pitched split categories * 2 + 4 unsplit percussion categories = 44 exact Desktop buckets
+        assert_eq!(total_buckets, 44);
+    }
+
+    #[test]
+    fn metadata_mapper_handles_serum_prefixes_and_instrument_nouns() {
+        assert_eq!(
+            match_metadata_to_sands_category("Polysynth", "Serum/BA - Dubstep", "BA Reese 01"),
+            Some(SandsPresetCategory::Basses)
+        );
+        assert_eq!(
+            match_metadata_to_sands_category("", "patches_factory/E. Pianos", "Crystal Tines"),
+            Some(SandsPresetCategory::Keys)
+        );
+        assert_eq!(
+            match_metadata_to_sands_category("", "OB-Xf", "013 Marimba"),
+            Some(SandsPresetCategory::Mallets)
+        );
+        // Generic "Polysynth" with generic name returns None so acoustic forensics decides!
+        assert_eq!(
+            match_metadata_to_sands_category("Polysynth", "User Bank", "Patch 042"),
+            None
+        );
+    }
+
+    #[test]
+    fn source_preset_sha256_is_invariant_to_category_and_filename() {
+        let fxp = b"CcnK\x00\x00\x01\x00FBChserum_patch_payload_bytes";
+        let h1 = compute_source_preset_sha256("Xfer Serum.vst3", fxp);
+        let h2 = compute_source_preset_sha256("serum", fxp);
+        assert_eq!(h1, h2);
+        let h_other_synth = compute_source_preset_sha256("Surge XT", fxp);
+        assert_ne!(h1, h_other_synth);
+    }
+}

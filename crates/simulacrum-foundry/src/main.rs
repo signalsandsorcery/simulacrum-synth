@@ -4,19 +4,20 @@ use clap::{Parser, Subcommand};
 use serde::{Deserialize, Serialize};
 use simulacrum_core::SimulacrumEngine;
 use simulacrum_foundry::{
+    catalog::{
+        attach_sands_provenance, classify_sands_category, crawl_preset_bank,
+        pick_validation_sequence, CrawlOptions, QaGateConfig,
+    },
     compiler::{compile_patch_from_probes, CompilationReport, CompilerConfig},
     loss::{PerceptualAnalyzer, PerceptualMetrics},
     oracle::{CommandPluginOracle, SimulacrumNativeOracle, TargetOracle, WebAbiSharedLibOracle},
-    probe::{run_active_probes, ProbeForensics},
-    sequences::{
-        acid_bassline_sequence, expressive_keys_phrase, poly_chord_progression, MusicalSequence,
-    },
+    probe::run_active_probes,
 };
 
 #[derive(Parser)]
 #[command(
     name = "simulacrum",
-    about = "Inverse Synth Compiler & Validation Foundry for Signals & Sorcery Lab"
+    about = "Inverse Synth Compiler & Batch Patch Foundry for Signals & Sorcery Lab"
 )]
 struct Cli {
     #[command(subcommand)]
@@ -25,21 +26,25 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Commands {
-    /// Probe an external synth patch and compile a tailored Simulacrum PatchSpec JSON.
+    /// Probe an external synth patch and compile a tailored Simulacrum PatchSpec JSON
+    /// mapped to Signals & Sorcery's 24/44 official preset categories and two-tier dedup signatures.
     Compile {
         /// Display name for the compiled PatchSpec.
         #[arg(long)]
         name: String,
-        /// Musical category (Bass, Keys, Bell, Brass, Pad, Lead, Pluck).
+        /// Source synthesizer name (e.g. "Serum", "Surge XT", "Diva", "Open303").
+        #[arg(long, default_value = "External Synth")]
+        synth: String,
+        /// Raw musical category hint (automatically mapped to S&S OFFICIAL_PRESET_CATEGORIES).
         #[arg(long, default_value = "Synth")]
         category: String,
         /// Path to a WEB_INSTRUMENT_ABI_V1 shared library (.so on Linux, .dylib on macOS).
         #[arg(long)]
         oracle_lib: Option<PathBuf>,
-        /// Preset file passed to `wasm_synth_load_preset` (.fxp, .dx7, .syx, .json).
+        /// Preset file passed to `wasm_synth_load_preset` (.fxp, .dx7, .syx, .json) or `Plugin.vst3::preset.fxp`.
         #[arg(long)]
         preset: Option<PathBuf>,
-        /// Optional external host command (e.g. Summoner or pedalboard wrapper on macOS).
+        /// Optional external host command (e.g. Summoner or `./scripts/pedalboard_vst_oracle.py` on macOS).
         #[arg(long)]
         oracle_cmd: Option<PathBuf>,
         /// Output path for the compiled Simulacrum `PatchSpec` (.json).
@@ -51,6 +56,52 @@ enum Commands {
         /// Optimization generations per candidate topology.
         #[arg(long, default_value_t = 18)]
         generations: usize,
+    },
+
+    /// Unattended batch patch foundry crawler: recursively imports presets from a folder,
+    /// skips duplicates via two-tier signatures (`source_sha256` + `afp1` acoustic fingerprint),
+    /// maps to S&S 24/44 official preset categories, gates on held-out musical sequences,
+    /// and emits Web Lab `preset-manifest.json` + Desktop `desktop-category-manifest.json`.
+    Crawl {
+        /// Human-readable source synthesizer name (e.g. "Serum", "Diva", "Surge XT", "OB-Xf", "MSFA DX7").
+        #[arg(long)]
+        synth: String,
+        /// Folder (or single preset file) to crawl recursively for presets.
+        #[arg(long)]
+        bank_dir: PathBuf,
+        /// Output library directory (receives `patches/*.json`, `preset-manifest.json`, `desktop-category-manifest.json`).
+        #[arg(long)]
+        out_library: PathBuf,
+        /// Path to a WEB_INSTRUMENT_ABI_V1 shared library (.dylib / .so).
+        #[arg(long)]
+        oracle_lib: Option<PathBuf>,
+        /// External VST3/AudioUnit host bridge executable (e.g. `./scripts/pedalboard_vst_oracle.py`).
+        #[arg(long)]
+        oracle_cmd: Option<PathBuf>,
+        /// Installed desktop plugin bundle path when using `--oracle-cmd` (e.g. `/Library/Audio/Plug-Ins/VST3/Serum.vst3`).
+        #[arg(long)]
+        plugin: Option<PathBuf>,
+        /// Comma-separated preset file extensions to include.
+        #[arg(long, default_value = "fxp,dx7,syx,vstpreset,vital,h2p,obxf,json")]
+        extensions: String,
+        /// Optional cap on number of discovered files to process in this run.
+        #[arg(long)]
+        limit: Option<usize>,
+        /// Optimization generations per candidate topology.
+        #[arg(long, default_value_t = 16)]
+        generations: usize,
+        /// QA gate: maximum allowed held-out Log-ERB perceptual error (dB).
+        #[arg(long, default_value_t = 8.5)]
+        max_erb_db: f32,
+        /// QA gate: minimum required held-out timbre cosine similarity (`0.0..=1.0`).
+        #[arg(long, default_value_t = 0.90)]
+        min_cosine_sim: f32,
+        /// Recompile all discovered presets ignoring existing deduplication ledger entries.
+        #[arg(long, default_value_t = false)]
+        force: bool,
+        /// Keep patches that fail the QA gate (marked `shuffleEligible: false` in manifest).
+        #[arg(long, default_value_t = false)]
+        keep_rejected: bool,
     },
 
     /// Run the full multi-synth cross-architecture validation benchmark (Open303 + MSFA DX7 + OB-Xf).
@@ -75,6 +126,9 @@ struct BenchmarkEntryReport {
     pub id: String,
     pub source_engine: String,
     pub target_preset_label: String,
+    pub sands_category: String,
+    pub desktop_categories: Vec<String>,
+    pub sands_role: String,
     pub held_out_sequence_id: String,
     pub chosen_topology: String,
     pub detected_voice_mode: String,
@@ -96,8 +150,11 @@ struct ForensicsBrief {
     pub odd_even_ratio: f32,
     pub glide_ms: f32,
     pub accent_jump: f32,
+    pub distortion_index: f32,
     pub stereo_width: f32,
     pub sustain_centroid_hz: f32,
+    pub lfo_rate_hz: f32,
+    pub lfo_vibrato_cents: f32,
 }
 
 fn shared_lib_ext() -> &'static str {
@@ -117,6 +174,7 @@ fn main() -> Result<(), String> {
     match cli.command {
         Commands::Compile {
             name,
+            synth,
             category,
             oracle_lib,
             preset,
@@ -125,13 +183,32 @@ fn main() -> Result<(), String> {
             out_renders,
             generations,
         } => {
-            let oracle: Box<dyn TargetOracle> = if let Some(lib_path) = oracle_lib {
-                let bytes = match preset {
-                    Some(p) => std::fs::read(&p)
-                        .map_err(|e| format!("Failed reading preset {}: {e}", p.display()))?,
-                    None => Vec::new(),
+            let mut raw_preset_bytes = Vec::new();
+            let mut folder_hint = String::new();
+            if let Some(ref p) = preset {
+                let p_str = p.to_string_lossy();
+                let actual_file = if let Some((_, rhs)) = p_str.split_once("::") {
+                    PathBuf::from(rhs)
+                } else {
+                    p.clone()
                 };
-                Box::new(WebAbiSharedLibOracle::load(&name, &lib_path, bytes, None)?)
+                folder_hint = actual_file
+                    .parent()
+                    .map(|par| par.to_string_lossy().into_owned())
+                    .unwrap_or_default();
+                if actual_file.is_file() {
+                    raw_preset_bytes = std::fs::read(&actual_file)
+                        .map_err(|e| format!("Failed reading preset {}: {e}", actual_file.display()))?;
+                }
+            }
+
+            let oracle: Box<dyn TargetOracle> = if let Some(lib_path) = oracle_lib {
+                Box::new(WebAbiSharedLibOracle::load(
+                    &name,
+                    &lib_path,
+                    raw_preset_bytes.clone(),
+                    None,
+                )?)
             } else if let Some(cmd_path) = oracle_cmd {
                 let mut args = Vec::new();
                 if let Some(p) = preset {
@@ -149,13 +226,21 @@ fn main() -> Result<(), String> {
             println!("==> Probing target patch '{}'...", oracle.name());
             let session = run_active_probes(oracle.as_ref(), sample_rate)?;
             println!(
-                "    Detected mode={:?}, glide={:.1}ms, harmonicity={:.2}, odd/even={:.2}, accent={:.2}, width={:.2}",
+                "    Detected mode={:?}, glide={:.1}ms, harmonicity={:.2}, odd/even={:.2}, accent={:.2}, dist={:.2}, width={:.2}",
                 session.forensics.detected_voice_mode,
                 session.forensics.estimated_glide_ms,
                 session.forensics.harmonicity_ratio,
                 session.forensics.odd_even_ratio,
                 session.forensics.accent_jump_score,
+                session.forensics.distortion_index,
                 session.forensics.stereo_width
+            );
+
+            let sands_cat = classify_sands_category(
+                &category,
+                &folder_hint,
+                &name,
+                &session.forensics,
             );
 
             let cfg = CompilerConfig {
@@ -163,25 +248,42 @@ fn main() -> Result<(), String> {
                 population: 16,
                 polish_steps: 2,
             };
-            println!("==> Inverse-compiling custom Simulacrum PatchSpec...");
-            let (patch, report) = compile_patch_from_probes(&name, &category, &session, cfg);
+            println!(
+                "==> Inverse-compiling Simulacrum PatchSpec (S&S Category: {}, Role: {})...",
+                sands_cat.as_str(),
+                sands_cat.instrument_role()
+            );
+            let (mut patch, report) =
+                compile_patch_from_probes(&name, sands_cat.as_str(), &session, cfg);
+            let prov = attach_sands_provenance(
+                &mut patch,
+                &synth,
+                &category,
+                &folder_hint,
+                None,
+                &raw_preset_bytes,
+                &session,
+            );
+
             if let Some(parent) = out_patch.parent() {
                 std::fs::create_dir_all(parent).map_err(|e| e.to_string())?;
             }
             let json = serde_json::to_string_pretty(&patch).map_err(|e| e.to_string())?;
             std::fs::write(&out_patch, &json).map_err(|e| e.to_string())?;
             println!(
-                "==> Wrote {} ({} bytes, topology={}, train ERB={:.2} dB, STFT={:.2} dB in {:.1}s)",
+                "==> Wrote {} ({} bytes, topology={}, S&S buckets={:?}, source_sha256={}.., train ERB={:.2} dB, STFT={:.2} dB in {:.1}s)",
                 out_patch.display(),
                 json.len(),
                 report.chosen_topology,
+                prov.desktop_categories,
+                &prov.source_sha256[..12],
                 report.final_train_metrics.erb_envelope_db,
                 report.final_train_metrics.multi_res_stft_db,
                 report.compile_seconds
             );
 
             if let Some(render_dir) = out_renders {
-                let seq = pick_held_out_sequence(&category, &session.forensics, sample_rate);
+                let seq = pick_validation_sequence(sands_cat, &session.forensics, sample_rate);
                 let target_wav = oracle.render(sample_rate, seq.total_frames, &seq.events)?;
                 let clone_oracle = SimulacrumNativeOracle::new(patch);
                 let clone_wav = clone_oracle.render(sample_rate, seq.total_frames, &seq.events)?;
@@ -202,6 +304,107 @@ fn main() -> Result<(), String> {
             Ok(())
         }
 
+        Commands::Crawl {
+            synth,
+            bank_dir,
+            out_library,
+            oracle_lib,
+            oracle_cmd,
+            plugin,
+            extensions,
+            limit,
+            generations,
+            max_erb_db,
+            min_cosine_sim,
+            force,
+            keep_rejected,
+        } => {
+            if oracle_lib.is_none() && oracle_cmd.is_none() {
+                return Err("Specify either --oracle-lib <dylib/so> or --oracle-cmd <host_bridge>".to_string());
+            }
+            let allowed_exts: Vec<String> = extensions
+                .split(',')
+                .map(|s| s.trim().trim_start_matches('.').to_ascii_lowercase())
+                .filter(|s| !s.is_empty())
+                .collect();
+
+            let opts = CrawlOptions {
+                synth_name: synth.clone(),
+                sample_rate,
+                generations,
+                limit,
+                force_recompile: force,
+                keep_rejected,
+                qa_gate: QaGateConfig {
+                    max_erb_db,
+                    min_cosine_sim,
+                    ..Default::default()
+                },
+            };
+
+            println!(
+                "==> Starting Simulacrum Batch Foundry Crawl for '{}' from {}",
+                synth,
+                bank_dir.display()
+            );
+            let summary = crawl_preset_bank(
+                &bank_dir,
+                &out_library,
+                &allowed_exts,
+                &opts,
+                |meta, raw_bytes| {
+                    if let Some(ref lib_path) = oracle_lib {
+                        Ok(Box::new(WebAbiSharedLibOracle::load(
+                            &meta.display_name,
+                            lib_path,
+                            raw_bytes.to_vec(),
+                            None,
+                        )?))
+                    } else if let Some(ref cmd_path) = oracle_cmd {
+                        let spec_arg = if let Some(ref plug_path) = plugin {
+                            format!("{}::{}", plug_path.display(), meta.path.display())
+                        } else {
+                            meta.path.to_string_lossy().into_owned()
+                        };
+                        Ok(Box::new(CommandPluginOracle {
+                            label: meta.display_name.clone(),
+                            program: cmd_path.clone(),
+                            extra_args: vec![spec_arg],
+                        }))
+                    } else {
+                        Err("No oracle configured".to_string())
+                    }
+                },
+            )?;
+
+            println!(
+                "\n==> Batch Crawl Complete for '{}' ({} files scanned):",
+                summary.synth_name, summary.discovered_files
+            );
+            println!(
+                "    Accepted: {} (auto-retried: {}, disambiguated names: {})",
+                summary.compiled_accepted,
+                summary.retried_and_accepted,
+                summary.disambiguated_same_name
+            );
+            println!(
+                "    Skipped Duplicates: {} exact source_sha256 (pre-probe) + {} acoustic fingerprint (post-probe)",
+                summary.skipped_exact_source_sha, summary.skipped_acoustic_duplicate
+            );
+            println!(
+                "    Rejected QA: {} | Failed Load/Probe: {} | Total Catalog Presets: {}",
+                summary.rejected_qa_gate,
+                summary.failed_load_or_probe,
+                summary.total_catalog_presets
+            );
+            println!(
+                "    Manifests: {}/preset-manifest.json & {}/desktop-category-manifest.json",
+                out_library.display(),
+                out_library.display()
+            );
+            Ok(())
+        }
+
         Commands::Benchmark {
             oracles_dir,
             patches_dir,
@@ -217,26 +420,11 @@ fn main() -> Result<(), String> {
     }
 }
 
-fn pick_held_out_sequence(
-    category: &str,
-    forensics: &ProbeForensics,
-    sr: f32,
-) -> MusicalSequence {
-    if forensics.detected_voice_mode == simulacrum_core::VoiceMode::MonoLegatoAcid
-        || category.eq_ignore_ascii_case("Acid")
-    {
-        acid_bassline_sequence(sr)
-    } else if category.eq_ignore_ascii_case("Pad") || category.eq_ignore_ascii_case("Brass") {
-        poly_chord_progression(sr)
-    } else {
-        expressive_keys_phrase(sr)
-    }
-}
-
 struct TargetSpec<'a> {
     id: &'a str,
     simulacrum_name: &'a str,
-    category: &'a str,
+    raw_category: &'a str,
+    synth_name: &'a str,
     engine_label: &'a str,
     lib_stem: &'a str,
     preset_rel_path: &'a str,
@@ -268,7 +456,8 @@ fn run_benchmark(
         TargetSpec {
             id: "01_acid_saw_1987",
             simulacrum_name: "Silver Acid Saw",
-            category: "Acid",
+            raw_category: "Acid",
+            synth_name: "Open303",
             engine_label: "Open303 (C++ Diode-Ladder Acid)",
             lib_stem: "libopen303_oracle",
             preset_rel_path: "presets/open303/acid-classic/phuture-1987-saw.json",
@@ -276,7 +465,8 @@ fn run_benchmark(
         TargetSpec {
             id: "02_acid_hollow_square",
             simulacrum_name: "Hollow Box Pulse",
-            category: "Acid",
+            raw_category: "Acid",
+            synth_name: "Open303",
             engine_label: "Open303 (C++ Diode-Ladder Acid)",
             lib_stem: "libopen303_oracle",
             preset_rel_path: "presets/open303/acid-classic/silver-box-hollow-square.json",
@@ -284,7 +474,8 @@ fn run_benchmark(
         TargetSpec {
             id: "03_acid_overdrive_screamer",
             simulacrum_name: "Overdriven Warehouse Acid",
-            category: "Acid",
+            raw_category: "Acid",
+            synth_name: "Open303",
             engine_label: "Open303 (C++ Diode-Ladder Acid)",
             lib_stem: "libopen303_oracle",
             preset_rel_path: "presets/open303/overdriven-acid/rave-distortion-screamer.json",
@@ -293,7 +484,8 @@ fn run_benchmark(
         TargetSpec {
             id: "04_fm_crystal_tines_ep",
             simulacrum_name: "Luminous FM Tines",
-            category: "Keys",
+            raw_category: "E. Pianos",
+            synth_name: "MSFA DX7",
             engine_label: "MSFA (C++ 6-Op FM)",
             lib_stem: "libmsfa_oracle",
             preset_rel_path: "presets/msfa/patches_factory/E. Pianos/Crystal Tines.dx7",
@@ -301,7 +493,8 @@ fn run_benchmark(
         TargetSpec {
             id: "05_fm_tubular_chime",
             simulacrum_name: "Astral Chime Bell",
-            category: "Bell",
+            raw_category: "Bells & Mallets",
+            synth_name: "MSFA DX7",
             engine_label: "MSFA (C++ 6-Op FM)",
             lib_stem: "libmsfa_oracle",
             preset_rel_path: "presets/msfa/patches_factory/Bells & Mallets/Tubular Chime.dx7",
@@ -309,7 +502,8 @@ fn run_benchmark(
         TargetSpec {
             id: "06_fm_slap_bass",
             simulacrum_name: "Iron Snap FM Bass",
-            category: "Bass",
+            raw_category: "FM Basses",
+            synth_name: "MSFA DX7",
             engine_label: "MSFA (C++ 6-Op FM)",
             lib_stem: "libmsfa_oracle",
             preset_rel_path: "presets/msfa/patches_factory/FM Basses/Slap Snap Bass.dx7",
@@ -318,7 +512,8 @@ fn run_benchmark(
         TargetSpec {
             id: "07_obxf_analog_brass",
             simulacrum_name: "Gilded Poly Brass",
-            category: "Brass",
+            raw_category: "Brass",
+            synth_name: "OB-Xf",
             engine_label: "OB-Xf (C++ Poly Analog)",
             lib_stem: "libobxf_oracle",
             preset_rel_path: "presets/obxf/J60 Brass.fxp",
@@ -326,15 +521,17 @@ fn run_benchmark(
         TargetSpec {
             id: "08_obxf_synthy_ensemble",
             simulacrum_name: "Velvet Analog Ensemble",
-            category: "Pad",
+            raw_category: "Pad",
+            synth_name: "OB-Xf",
             engine_label: "OB-Xf (C++ Poly Analog)",
             lib_stem: "libobxf_oracle",
             preset_rel_path: "presets/obxf/Gentle Synthy Ensemble.fxp",
         },
         TargetSpec {
             id: "09_obxf_analog_marimba",
-            simulacrum_name: "Resonant Wood Pluck",
-            category: "Pluck",
+            simulacrum_name: "Resonant Wood Marimba",
+            raw_category: "",
+            synth_name: "OB-Xf",
             engine_label: "OB-Xf (C++ Poly Analog)",
             lib_stem: "libobxf_oracle",
             preset_rel_path: "presets/obxf/013 Marimba.fxp",
@@ -374,30 +571,50 @@ fn run_benchmark(
             .map_err(|e| format!("Failed reading {}: {e}", preset_path.display()))?;
 
         let target_oracle =
-            WebAbiSharedLibOracle::load(t.id, &lib_path, preset_bytes, None)?;
+            WebAbiSharedLibOracle::load(t.id, &lib_path, preset_bytes.clone(), None)?;
 
         println!("\n--> [{}] Target: {} :: {}", t.id, t.engine_label, t.preset_rel_path);
         let session = run_active_probes(&target_oracle, sr)?;
         println!(
-            "    Forensics: mode={:?}, glide={:.1}ms, harm={:.2}, odd/even={:.2}, accent={:.2}, centroid={:.0}Hz, width={:.2}",
+            "    Forensics: mode={:?}, glide={:.1}ms, harm={:.2}, odd/even={:.2}, accent={:.2}, dist={:.2}, centroid={:.0}Hz, width={:.2}, lfo={:.1}Hz/{:.1}c",
             session.forensics.detected_voice_mode,
             session.forensics.estimated_glide_ms,
             session.forensics.harmonicity_ratio,
             session.forensics.odd_even_ratio,
             session.forensics.accent_jump_score,
+            session.forensics.distortion_index,
             session.forensics.sustain_centroid_hz,
-            session.forensics.stereo_width
+            session.forensics.stereo_width,
+            session.forensics.extracted_lfo.rate_hz,
+            session.forensics.extracted_lfo.pitch_vibrato_cents
         );
 
-        let (compiled_patch, comp_rep): (_, CompilationReport) =
-            compile_patch_from_probes(t.simulacrum_name, t.category, &session, cfg);
+        let sands_cat = classify_sands_category(
+            t.raw_category,
+            t.preset_rel_path,
+            t.simulacrum_name,
+            &session.forensics,
+        );
+
+        let (mut compiled_patch, comp_rep): (_, CompilationReport) =
+            compile_patch_from_probes(t.simulacrum_name, sands_cat.as_str(), &session, cfg);
+
+        let prov = attach_sands_provenance(
+            &mut compiled_patch,
+            t.synth_name,
+            t.raw_category,
+            t.preset_rel_path,
+            None,
+            &preset_bytes,
+            &session,
+        );
 
         let patch_json = serde_json::to_vec_pretty(&compiled_patch).map_err(|e| e.to_string())?;
         let patch_file = patches_dir.join(format!("{}.json", t.id));
         std::fs::write(&patch_file, &patch_json).map_err(|e| e.to_string())?;
 
         // Evaluate strictly on a HELD-OUT musical MIDI sequence!
-        let seq = pick_held_out_sequence(t.category, &session.forensics, sr);
+        let seq = pick_validation_sequence(sands_cat, &session.forensics, sr);
         let target_seq_audio = target_oracle.render(sr, seq.total_frames, &seq.events)?;
         let target_seq_prep = analyzer.prepare_target(&target_seq_audio);
 
@@ -431,12 +648,17 @@ fn run_benchmark(
         let erb_imp = init_metrics.erb_envelope_db - clone_metrics.erb_envelope_db;
 
         println!(
-            "    Compiled Topology: {} (in {:.1}s, {} B JSON) | Mutations: {:?}",
+            "    S&S Category: {} (role={}, Desktop buckets={:?}) | Topology: {} ({:.1}s, {} B JSON)",
+            prov.sands_category.as_str(),
+            prov.role,
+            prov.desktop_categories,
             comp_rep.chosen_topology,
             comp_rep.compile_seconds,
-            patch_json.len(),
-            comp_rep.residual_mutations_applied
+            patch_json.len()
         );
+        if !comp_rep.residual_mutations_applied.is_empty() {
+            println!("    Mutations: {:?}", comp_rep.residual_mutations_applied);
+        }
         println!(
             "    Held-Out [{}]:\n      Init Baseline -> ERB {:5.2} dB | MR-STFT {:5.2} dB | TimbreCos {:.3} | EnvCorr {:.3}\n      Simulacrum    -> ERB {:5.2} dB | MR-STFT {:5.2} dB | TimbreCos {:.3} | EnvCorr {:.3}  (ΔSTFT {:+.2} dB, ΔERB {:+.2} dB)",
             seq.id,
@@ -456,6 +678,9 @@ fn run_benchmark(
             id: t.id.to_string(),
             source_engine: t.engine_label.to_string(),
             target_preset_label: t.preset_rel_path.to_string(),
+            sands_category: prov.sands_category.as_str().to_string(),
+            desktop_categories: prov.desktop_categories,
+            sands_role: prov.role,
             held_out_sequence_id: seq.id.to_string(),
             chosen_topology: comp_rep.chosen_topology,
             detected_voice_mode: format!("{:?}", session.forensics.detected_voice_mode),
@@ -471,8 +696,11 @@ fn run_benchmark(
                 odd_even_ratio: session.forensics.odd_even_ratio,
                 glide_ms: session.forensics.estimated_glide_ms,
                 accent_jump: session.forensics.accent_jump_score,
+                distortion_index: session.forensics.distortion_index,
                 stereo_width: session.forensics.stereo_width,
                 sustain_centroid_hz: session.forensics.sustain_centroid_hz,
+                lfo_rate_hz: session.forensics.extracted_lfo.rate_hz,
+                lfo_vibrato_cents: session.forensics.extracted_lfo.pitch_vibrato_cents,
             },
         });
     }
@@ -492,8 +720,8 @@ fn format_markdown_report(entries: &[BenchmarkEntryReport]) -> String {
     let mut out = String::new();
     out.push_str("# Simulacrum Cross-Synth Validation Report\n\n");
     out.push_str("Evaluated strictly on **held-out multi-bar musical MIDI sequences** (never seen during active probing or optimization) through the `WEB_INSTRUMENT_ABI_V1` (`0x46574901`) binary interface.\n\n");
-    out.push_str("| Patch ID | Source Synth Engine | Synthesized Topology | Voice Mode | Held-Out Sequence | Init MR-STFT (dB) | Simulacrum MR-STFT (dB) | ERB Env (dB) | Timbre Cosine | Env Corr | Patch Size |\n");
-    out.push_str("| :--- | :--- | :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |\n");
+    out.push_str("| Patch ID | Source Synth Engine | S&S Category & Buckets | Synthesized Topology | Voice Mode | Held-Out Sequence | Init MR-STFT (dB) | Simulacrum MR-STFT (dB) | ERB Env (dB) | Timbre Cosine | Env Corr | Patch Size |\n");
+    out.push_str("| :--- | :--- | :--- | :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |\n");
 
     let n = entries.len().max(1) as f32;
     let mut sum_init_stft = 0.0f32;
@@ -510,9 +738,11 @@ fn format_markdown_report(entries: &[BenchmarkEntryReport]) -> String {
         sum_env += e.compiled_held_out.envelope_correlation;
 
         out.push_str(&format!(
-            "| `{}` | {} | `{}` | `{}` | `{}` | {:.2} | **{:.2}** | **{:.2}** | **{:.3}** | **{:.3}** | {:.1} KB |\n",
+            "| `{}` | {} | `{}` (`{}`) | `{}` | `{}` | `{}` | {:.2} | **{:.2}** | **{:.2}** | **{:.3}** | **{:.3}** | {:.1} KB |\n",
             e.id,
             e.source_engine,
+            e.sands_category,
+            e.desktop_categories.join(", "),
             e.chosen_topology,
             e.detected_voice_mode,
             e.held_out_sequence_id,
@@ -526,7 +756,7 @@ fn format_markdown_report(entries: &[BenchmarkEntryReport]) -> String {
     }
 
     out.push_str(&format!(
-        "| **AVERAGE** | *3 C++ Synth Families* | *Inverse-Compiled* | *Auto* | *Held-Out MIDI* | {:.2} | **{:.2}** | **{:.2}** | **{:.3}** | **{:.3}** | — |\n",
+        "| **AVERAGE** | *3 C++ Synth Families* | *24/44 S&S Taxonomy* | *Inverse-Compiled* | *Auto* | *Held-Out MIDI* | {:.2} | **{:.2}** | **{:.2}** | **{:.3}** | **{:.3}** | — |\n",
         sum_init_stft / n,
         sum_sim_stft / n,
         sum_sim_erb / n,

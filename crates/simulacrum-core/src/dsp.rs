@@ -2,7 +2,10 @@
 
 use std::f32::consts::TAU;
 
-use crate::patch::{AdsrSpec, FilterSpec, FilterTopology, HarmonicFrame, MasterFxSpec};
+use crate::patch::{
+    AdsrSpec, FilterSpec, FilterTopology, HarmonicFrame, MasterFxSpec, WaveshaperSpec,
+    WAVESHAPER_POINTS,
+};
 
 /// Fast rational `tanh` approximation smooth across `(-inf, +inf)`.
 #[inline]
@@ -257,6 +260,107 @@ impl CurvedAdsr {
     }
 }
 
+/// Evaluates a 17-knot `WaveshaperSpec` transfer curve over `(-inf, +inf)` using smooth rational
+/// domain compression `s = x / (1 + |x|) in (-1, +1)` and Hermite-smoothed interpolation.
+#[inline]
+pub fn eval_waveshaper_curve(x: f32, curve: &[f32; WAVESHAPER_POINTS]) -> f32 {
+    let s = x / (1.0 + x.abs());
+    let pos = ((s * 0.5 + 0.5) * ((WAVESHAPER_POINTS - 1) as f32)).clamp(0.0, (WAVESHAPER_POINTS - 1) as f32);
+    let idx = (pos as usize).min(WAVESHAPER_POINTS - 2);
+    let frac = pos - (idx as f32);
+
+    let y0 = curve[idx.saturating_sub(1)];
+    let y1 = curve[idx];
+    let y2 = curve[idx + 1];
+    let y3 = curve[(idx + 2).min(WAVESHAPER_POINTS - 1)];
+
+    // Catmull-Rom cubic spline interpolation across the 4 neighboring knots
+    let c0 = y1;
+    let c1 = 0.5 * (y2 - y0);
+    let c2 = y0 - 2.5 * y1 + 2.0 * y2 - 0.5 * y3;
+    let c3 = 0.5 * (y3 - y0) + 1.5 * (y1 - y2);
+    ((c3 * frac + c2) * frac + c1) * frac + c0
+}
+
+/// Allocation-free 2x-oversampled nonlinear waveshaper stage with pre-HPF, DC bias cancellation, and post-LPF.
+#[derive(Debug, Clone, Copy)]
+pub struct NonlinearWaveshaper {
+    sample_rate: f32,
+    pre_hp_x: f32,
+    pre_hp_y: f32,
+    prev_in: f32,
+    post_lp: f32,
+    dc_x: f32,
+    dc_y: f32,
+}
+
+impl NonlinearWaveshaper {
+    pub fn new(sample_rate: f32) -> Self {
+        Self {
+            sample_rate: sample_rate.clamp(8_000.0, 192_000.0),
+            pre_hp_x: 0.0,
+            pre_hp_y: 0.0,
+            prev_in: 0.0,
+            post_lp: 0.0,
+            dc_x: 0.0,
+            dc_y: 0.0,
+        }
+    }
+
+    pub fn reset(&mut self) {
+        self.pre_hp_x = 0.0;
+        self.pre_hp_y = 0.0;
+        self.prev_in = 0.0;
+        self.post_lp = 0.0;
+        self.dc_x = 0.0;
+        self.dc_y = 0.0;
+    }
+
+    #[inline]
+    pub fn process(&mut self, input: f32, spec: &WaveshaperSpec) -> f32 {
+        let mix = spec.mix.clamp(0.0, 1.0);
+        if mix <= 1e-4 {
+            self.prev_in = input;
+            return input;
+        }
+
+        // 1-pole pre-shaper highpass (tightens sub-bass before heavy saturation, like 303 coupling cap)
+        let hp_fc = spec.pre_hpf_hz.clamp(8.0, 450.0);
+        let hp_r = (-TAU * hp_fc / self.sample_rate).exp();
+        let hp_out = hp_r * (self.pre_hp_y + input - self.pre_hp_x);
+        self.pre_hp_x = input;
+        self.pre_hp_y = hp_out;
+
+        let drive = spec.pre_gain.clamp(0.25, 64.0);
+        let bias = spec.bias.clamp(-0.9, 0.9);
+        let bias_offset = eval_waveshaper_curve(bias, &spec.curve);
+
+        // 2x linear oversampling through the nonlinear LUT + 1-pole post-shaper anti-fizz lowpass
+        let os_sr = self.sample_rate * 2.0;
+        let lp_fc = spec.post_lpf_hz.clamp(800.0, self.sample_rate * 0.46);
+        let lp_g = 1.0 - (-TAU * lp_fc / os_sr).exp();
+
+        let mid_x = 0.5 * (self.prev_in + hp_out);
+        self.prev_in = hp_out;
+
+        let y_mid = eval_waveshaper_curve(mid_x * drive + bias, &spec.curve) - bias_offset;
+        self.post_lp += lp_g * (y_mid - self.post_lp);
+
+        let y_cur = eval_waveshaper_curve(hp_out * drive + bias, &spec.curve) - bias_offset;
+        self.post_lp += lp_g * (y_cur - self.post_lp);
+
+        // Tight 20 Hz DC blocker after asymmetric waveshaping
+        let dc_r = (-TAU * 20.0 / self.sample_rate).exp();
+        let wet = dc_r * (self.dc_y + self.post_lp - self.dc_x);
+        self.dc_x = self.post_lp;
+        self.dc_y = wet;
+
+        // Normalize gain gently when drive is high so loudness stays bounded before master_gain calibration
+        let norm = 1.0 / (1.0 + 0.15 * (drive - 1.0).max(0.0).ln_1p());
+        input * (1.0 - mix) + (wet * norm) * mix
+    }
+}
+
 /// Zero-Delay Feedback nonlinear per-voice filter (2-pole Cytomic SVF, 4-pole Ladder, and 303 Diode Ladder).
 #[derive(Debug, Clone, Copy)]
 pub struct VoiceFilter {
@@ -264,6 +368,7 @@ pub struct VoiceFilter {
     s2: f32,
     s3: f32,
     s4: f32,
+    fb_lp: f32,
     sample_rate: f32,
 }
 
@@ -274,6 +379,7 @@ impl VoiceFilter {
             s2: 0.0,
             s3: 0.0,
             s4: 0.0,
+            fb_lp: 0.0,
             sample_rate,
         }
     }
@@ -283,6 +389,7 @@ impl VoiceFilter {
         self.s2 = 0.0;
         self.s3 = 0.0;
         self.s4 = 0.0;
+        self.fb_lp = 0.0;
     }
 
     #[inline]
@@ -339,13 +446,14 @@ impl VoiceFilter {
         let gg = g / (1.0 + g);
 
         let res = spec.resonance.clamp(0.0, 0.985);
-        // 4-pole ladder self-oscillates near k = 4.0; diode ladder pushes higher Q with steeper bass shelf.
+        // 4-pole ladder self-oscillates near k = 4.0; diode ladder pushes higher Q with feedback HPF coupling.
         let k = if diode_mode {
-            res.powf(0.85) * 4.35
+            res.powf(0.82) * 4.45
         } else {
             res * 4.05
         };
-        let drive = spec.drive.clamp(0.5, 6.0);
+        let drive = spec.drive.clamp(0.5, 10.0);
+        let fb_hp_alpha = 1.0 - (-TAU * 135.0 / os_rate).exp();
         let mut out = 0.0f32;
 
         for _ in 0..2 {
@@ -355,7 +463,9 @@ impl VoiceFilter {
             // Instantaneous feedback estimate across the 4 trapezoidal integrators:
             let s_est = g3 * self.s1 + g2 * self.s2 + gg * self.s3 + self.s4;
             let fb = if diode_mode {
-                fast_tanh(s_est * 1.35)
+                // Authentic 303 diode-ladder ~135 Hz feedback highpass prevents low-end mud at high resonance
+                self.fb_lp += fb_hp_alpha * (s_est - self.fb_lp);
+                fast_tanh((s_est - 0.65 * self.fb_lp) * 1.35)
             } else {
                 s_est
             };

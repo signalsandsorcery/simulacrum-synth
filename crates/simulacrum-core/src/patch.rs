@@ -2,6 +2,8 @@
 
 use serde::{Deserialize, Serialize};
 
+use crate::taxonomy::PatchProvenance;
+
 /// Voice allocation and articulation behavior.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -214,7 +216,7 @@ impl Default for AdsrSpec {
 }
 
 /// LFO modulation specification.
-#[derive(Debug, Clone, Copy, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct LfoSpec {
     pub rate_hz: f32,
     /// `0.0` = Sine, `0.5` = Triangle, `1.0` = Smooth Sample & Hold drift.
@@ -222,6 +224,12 @@ pub struct LfoSpec {
     pub pitch_vibrato_cents: f32,
     pub amp_tremolo: f32,
     pub delay_onset_ms: f32,
+    /// True if active tempo probing detected host-BPM synchronization.
+    #[serde(default)]
+    pub tempo_sync: bool,
+    /// Musical note division when `tempo_sync` is true (e.g. `"1/4"`, `"1/8"`, `"1/8D"`, `"1/16"`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub sync_division: Option<String>,
 }
 
 impl Default for LfoSpec {
@@ -232,6 +240,74 @@ impl Default for LfoSpec {
             pitch_vibrato_cents: 0.0,
             amp_tremolo: 0.0,
             delay_onset_ms: 150.0,
+            tempo_sync: false,
+            sync_division: None,
+        }
+    }
+}
+
+/// Number of knots in the learnable nonlinear waveshaper LUT (`s = x / (1 + |x|) in [-1, +1]`).
+pub const WAVESHAPER_POINTS: usize = 17;
+
+fn default_waveshaper_pre_gain() -> f32 {
+    1.0
+}
+
+fn default_waveshaper_pre_hpf() -> f32 {
+    30.0
+}
+
+fn default_waveshaper_post_lpf() -> f32 {
+    16_000.0
+}
+
+pub fn default_waveshaper_curve() -> [f32; WAVESHAPER_POINTS] {
+    let mut c = [0.0f32; WAVESHAPER_POINTS];
+    let mut i = 0;
+    while i < WAVESHAPER_POINTS {
+        c[i] = -1.0 + (i as f32) * (2.0 / (WAVESHAPER_POINTS - 1) as f32);
+        i += 1;
+    }
+    c
+}
+
+/// Learnable 17-point nonlinear transfer-curve waveshaper (`y = LUT(x / (1 + |x|))`)
+/// with pre-emphasis highpass and post-shaper tone lowpass for extreme analog/acid/tube distortion.
+#[derive(Debug, Clone, Copy, Serialize, Deserialize)]
+pub struct WaveshaperSpec {
+    /// Wet mix (`0.0` = bypassed, `1.0` = full waveshaper).
+    #[serde(default)]
+    pub mix: f32,
+    /// Pre-shaper linear drive (`0.5..=64.0`).
+    #[serde(default = "default_waveshaper_pre_gain")]
+    pub pre_gain: f32,
+    /// Input DC bias / asymmetry (`-0.85..=0.85`) generating even-order tube/diode harmonics.
+    #[serde(default)]
+    pub bias: f32,
+    /// Pre-shaper bass-tightening highpass cutoff in Hz (`10.0..=350.0`).
+    #[serde(default = "default_waveshaper_pre_hpf")]
+    pub pre_hpf_hz: f32,
+    /// Post-shaper cabinet/tone lowpass cutoff in Hz (`1000.0..=20000.0`).
+    #[serde(default = "default_waveshaper_post_lpf")]
+    pub post_lpf_hz: f32,
+    /// Apply per-voice post-filter (`true`) or post-VCA on the voice sum (`false`, authentic 303 pedal behavior).
+    #[serde(default)]
+    pub per_voice: bool,
+    /// 17-knot transfer curve indexed uniformly over compressed amplitude `s = x / (1 + |x|) in [-1, +1]`.
+    #[serde(default = "default_waveshaper_curve")]
+    pub curve: [f32; WAVESHAPER_POINTS],
+}
+
+impl Default for WaveshaperSpec {
+    fn default() -> Self {
+        Self {
+            mix: 0.0,
+            pre_gain: 1.0,
+            bias: 0.0,
+            pre_hpf_hz: 30.0,
+            post_lpf_hz: 16_000.0,
+            per_voice: false,
+            curve: default_waveshaper_curve(),
         }
     }
 }
@@ -313,5 +389,10 @@ pub struct PatchSpec {
     #[serde(default)]
     pub lfo: LfoSpec,
     #[serde(default)]
+    pub waveshaper: WaveshaperSpec,
+    #[serde(default)]
     pub fx: MasterFxSpec,
+    /// Optional Signals & Sorcery official 24/44 category mapping, track role, and two-tier deduplication signature.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub provenance: Option<PatchProvenance>,
 }

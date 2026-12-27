@@ -74,49 +74,52 @@ uv pip install pedalboard
 ```
 *(Tip: If invoking `scripts/pedalboard_vst_oracle.py` directly via `--oracle-cmd ./scripts/pedalboard_vst_oracle.py`, ensure `python3` in `PATH` is the `.venv` Python where `pedalboard` is installed, or update line 1's shebang to `#!/usr/bin/env -S uv run --with pedalboard python3`!)*
 
+### Batch-Crawling Entire Preset Banks with Incremental Two-Tier Deduplication
+When importing banks (e.g. Serum, Diva, Vital, Surge XT) and re-importing later as new presets arrive, `simulacrum crawl` deduplicates automatically, maps every preset to Signals & Sorcery's 24 `OFFICIAL_PRESET_CATEGORIES` + 44 `-Low`/`-Hi` Desktop register buckets + Web `InstrumentType` roles, disambiguates distinct same-named presets (`"Reese"` vs `"Reese (Pack B)"`), enforces the held-out sequence QA gate, and writes `preset-manifest.json` + `desktop-category-manifest.json`:
+
+```bash
+./target/release/simulacrum crawl \
+  --synth "Serum" \
+  --oracle-cmd ./.venv/bin/python3 \
+  --plugin "/Library/Audio/Plug-Ins/VST3/Serum.vst3" \
+  --bank-dir "/path/to/Serum Presets" \
+  --out-library target/serum_library
+```
+*(If using `scripts/pedalboard_vst_oracle.py` directly, pass `--oracle-cmd ./scripts/pedalboard_vst_oracle.py`.)*
+
 ---
 
 ## 3. Codebase Map (Where Everything Lives)
 
 | File | What It Does |
 | :--- | :--- |
-| `crates/simulacrum-core/src/patch.rs` | `PatchSpec` JSON schema — declarative micro-synth specification (`VoiceMode`, `WavetableSpec`, `VirtualAnalogSpec`, `FmGroupSpec`, `TransientNoiseSpec`, `FilterSpec`, `AdsrSpec`, `LfoSpec`, `MasterFxSpec`). |
-| `crates/simulacrum-core/src/dsp.rs` | `#![forbid(unsafe_code)]`, allocation-free DSP kernels: Nyquist-safe 9-level `MipWavetableBank`, `poly_blep`, `CurvedAdsr`, 2x-oversampled ZDF `VoiceFilter` (`ZdfSvf2Pole`, `ZdfLadder4Pole`, `AcidDiodeLadder`), `Biquad`, and stereo `MasterBus` (Overdrive, BodyEQ, BBD Chorus, Ping-Pong Delay, 4-channel Householder FDN Reverb). |
-| `crates/simulacrum-core/src/engine.rs` | `SimulacrumEngine`: 16-voice polyphonic voice allocator, authentic `MonoLegatoAcid` note stack (slide + `>100` velocity accent capacitor), and 8 standardized MIDI CC Macros (`CC1`, `CC71`, `CC72`, `CC73`, `CC74`, `CC91`, `CC93`, `CC94`). |
-| `crates/simulacrum-abi/src/lib.rs` | Signals & Sorcery `WEB_INSTRUMENT_ABI_V1` (`0x46574901`) C ABI (`cdylib`) — identical exports to `open303-wasm-headless`, `msfa-wasm-headless`, and `obxf-wasm-headless`. Compiles to a **288 KB** `.wasm` binary. |
-| `crates/simulacrum-foundry/src/oracle.rs` | `TargetOracle` trait + `WebAbiSharedLibOracle` (`.dylib`/`.so` FFI), `SimulacrumNativeOracle` (zero-FFI `rayon` worker), and `CommandPluginOracle` (external VST3/AU process bridge). |
-| `crates/simulacrum-foundry/src/probe.rs` | 6-part Active Diagnostic MIDI Probe Suite: multi-octave pitch sweep (`C2..C5`), pitch-synchronous complex harmonic partial extraction (`H1..H48`), velocity/accent ramp, staccato/sustain gate ladder, overlapping legato glide test, and stereo quadrature chord polyphony test. |
+| `crates/simulacrum-core/src/patch.rs` | `PatchSpec` JSON schema — declarative micro-synth specification (`VoiceMode`, `WavetableSpec`, `VirtualAnalogSpec`, `FmGroupSpec`, `TransientNoiseSpec`, `FilterSpec`, `AdsrSpec`, `LfoSpec` with tempo-sync metadata, 17-knot `WaveshaperSpec`, `MasterFxSpec`, and `PatchProvenance`). |
+| `crates/simulacrum-core/src/taxonomy.rs` | Signals & Sorcery 24 `OFFICIAL_PRESET_CATEGORIES` (`SandsPresetCategory`), 44 `-Low`/`-Hi` Desktop bucket builder, canonical `InstrumentType` track roles, Serum/u-he/factory prefix & noun mapper, and pure-Rust FIPS 180-4 `SHA-256` (`source_sha256`). |
+| `crates/simulacrum-core/src/dsp.rs` | `#![forbid(unsafe_code)]`, allocation-free DSP kernels: Nyquist-safe 9-level `MipWavetableBank`, `poly_blep`, `CurvedAdsr`, 2x-oversampled ZDF `VoiceFilter` (`ZdfSvf2Pole`, `ZdfLadder4Pole`, `AcidDiodeLadder` with 135 Hz feedback HPF), 2x-oversampled 17-knot `NonlinearWaveshaper`, `Biquad`, and stereo `MasterBus`. |
+| `crates/simulacrum-core/src/engine.rs` | `SimulacrumEngine`: 16-voice polyphonic voice allocator, authentic `MonoLegatoAcid` note stack (slide + `>100` velocity accent capacitor), per-voice or post-VCA waveshaping, and 8 standardized MIDI CC Macros (`CC1`, `CC71`, `CC72`, `CC73`, `CC74`, `CC91`, `CC93`, `CC94`). |
+| `crates/simulacrum-abi/src/lib.rs` | Signals & Sorcery `WEB_INSTRUMENT_ABI_V1` (`0x46574901`) C ABI (`cdylib`) — identical exports to `open303-wasm-headless`, `msfa-wasm-headless`, and `obxf-wasm-headless`. Compiles to a **~319 KB** `.wasm` binary. |
+| `crates/simulacrum-foundry/src/oracle.rs` | `TargetOracle` trait (with `render_with_bpm` host tempo probing) + `WebAbiSharedLibOracle` (`.dylib`/`.so` FFI), `SimulacrumNativeOracle`, and `CommandPluginOracle` (external VST3/AU process bridge). |
+| `crates/simulacrum-foundry/src/probe.rs` | Active Diagnostic MIDI Probe Suite: multi-octave pitch sweep (`C2..C5`), pitch-synchronous harmonic partial extraction (`H1..H48`), velocity/accent ramp, staccato/sustain gate ladder, subharmonic-vetoed legato RC glide tracker, tritone polyphony detector, and 2.4s sustained C4 LFO/vibrato/tremolo/PWM + `100 vs 140 BPM` tempo-sync extractor. |
+| `crates/simulacrum-foundry/src/catalog.rs` | Hybrid metadata + acoustic forensics S&S category & `-Low`/`-Hi` register classifier, Tier-1 `source_sha256` + Tier-2 `afp1` acoustic fingerprint deduplication ledger, same-name collision disambiguator, held-out musical sequence QA gate, and `simulacrum crawl` dual manifest emitter. |
 | `crates/simulacrum-foundry/src/loss.rs` | Deterministic perceptual ear: 48-band Log-ERB/Gammatone filterbank envelopes + 3-scale (`256`, `1024`, `2048`) Multi-Resolution STFT + 10 ms temporal RMS correlation + stereo `Side/Mid` width error. |
-| `crates/simulacrum-foundry/src/compiler.rs` | Bi-Level Compiler: Outer-loop Symbolic Architect (`architect_propose_topologies` + Round-2 `mutate_from_residual_forensics`) + Inner-loop `rayon`-parallelized `SEP-CMA-ES` & Coordinate Polish with analytical loudness calibration. |
-| `patches/*.json` | The initial 9 inverse-compiled presets (2 KB – 8.5 KB each, pure MIT JSON). |
+| `crates/simulacrum-foundry/src/compiler.rs` | Bi-Level Compiler: Outer-loop Symbolic Architect + `SEP-CMA-ES` & Coordinate Polish + post-polish 17-knot `NonlinearWaveshaper` transfer-curve fitter. |
+| `patches/*.json` | The 9 inverse-compiled benchmark presets (~2.8 KB – 9.5 KB each, pure MIT JSON with S&S `PatchProvenance`). |
 
 ---
 
-## 4. Prioritized Next Steps Roadmap
+## 4. Remaining Next Steps Roadmap
 
-### Phase 1: Ear-Driven DSP Upgrades (Closing the Last Timbral Gaps)
-1. **Learnable Waveshaper / Micro-Neural Nonlinearity (`03_acid_overdrive_screamer`):**
-   - Our validation report showed clean/moderately driven FM & analog patches hitting `0.12–1.56 dB` MR-STFT (`1.5–5.4 dB` ERB), whereas extreme post-filter distortion (`03_acid_overdrive_screamer`, `9.03 dB` ERB) pushes past a fixed `tanh` curve.
-   - **Action:** Add a 16-point monotonic/asymmetric spline waveshaper LUT (or a tiny 3-layer `8×8` SIMD `MicroMLP` shaper, ~150 floats fitted per patch) inside `VoiceFilter` / `MasterBus`.
-2. **LFO, Vibrato, & Tempo-Sync Extraction:**
-   - Currently `LfoSpec` defaults to static unless manually set.
-   - **Action:** Add a 2.5-second sustained C4 probe (plus a `100 BPM` vs `140 BPM` render check) in `probe.rs`, run an FFT on the extracted pitch (`f0(t)`) and spectral-centroid (`centroid(t)`) trajectories between `0.2..18 Hz`, and directly populate `lfo.rate_hz`, `pitch_vibrato_cents`, `lfo_mod_octaves`, and `pwm_depth`.
-3. **Differentiable Autograd Inner Solver (Optional 10× Fit Accuracy Boost for Wavetables/MLPs):**
-   - `SEP-CMA-ES` in Rust fits ~18 continuous knobs in seconds with zero ML dependencies. If you add custom per-patch `MicroMLP` residuals or freeform 64-harmonic wavetable gradient refinement, mirroring `simulacrum-core` in Rust `burn`/`candle` (or a small PyTorch `PyO3` coaching step) lets AdamW optimize 2,000+ continuous weights simultaneously, followed by a 2-second Rust `CMA-ES` polish for zero sim-to-real drift.
+### Phase 1: Optional Differentiable Autograd Inner Solver
+1. **Differentiable Autograd Inner Solver (Optional Fit Boost for Freeform Wavetables/MicroMLPs):**
+   - `SEP-CMA-ES` + 17-knot `NonlinearWaveshaper` spline polish in Rust fits active topologies to `1.58 dB` average MR-STFT (`4.22 dB` ERB, `0.992` timbre cosine similarity) with zero ML runtime dependencies. Mirroring `simulacrum-core` in `burn`/`candle` (or PyTorch `PyO3`) would allow simultaneous gradient refinement of 2,000+ freeform wavetable partial weights before final Rust `CMA-ES` polish.
 
 ### Phase 2: Native `Summoner` Hosting & LLM Symbolic Architect
-4. **Direct `summoner-plugin-host` Integration (`SummonerOracle`):**
-   - Replace the Python `pedalboard` subprocess bridge with a native Rust `SummonerOracle` linking `summoner = "0.4.1"` so macOS VST3 and AudioUnit scanning, preset enumeration, crash-isolated out-of-process probing, and batch rendering are 100% native Rust.
-5. **Frontier LLM Outer-Loop Architect + Arbitrary Composable Node DAG:**
-   - Upgrade `PatchSpec` from the 5 fixed `TopologyKind` templates to an open `Leyline`-style mini-DAG of voice/FX primitives (e.g., arbitrary parallel layers, 2-op audio-rate cross-FM + comb/Karplus-Strong resonator + chorus).
-   - Wire Gemini / Claude API into `compiler.rs` so when Round-1 residual error exceeds `4.0 dB` ERB, the LLM reads the JSON `ProbeForensics` + band-by-band residual table and proposes graph mutations until the residual drops below threshold.
+2. **Direct `summoner-plugin-host` Integration (`SummonerOracle`):**
+   - Replace the Python `pedalboard` subprocess bridge with a native Rust `SummonerOracle` linking `summoner` so macOS VST3 and AudioUnit scanning, preset enumeration, crash-isolated out-of-process probing, and batch rendering are 100% native Rust.
+3. **Frontier LLM Outer-Loop Architect + Arbitrary Composable Node DAG:**
+   - Upgrade `PatchSpec` from the 5 `TopologyKind` templates to an open `Leyline`-style mini-DAG of voice/FX primitives (arbitrary parallel layers, 2-op audio-rate cross-FM + comb/Karplus-Strong resonator + chorus), invoking Gemini/Claude when Round-1 residual exceeds `4.0 dB` ERB.
 
-### Phase 3: Batch Patch Foundry & Signals & Sorcery Lab Integration
-6. **Unattended Batch Foundry Crawler + Automated QA Gate:**
-   - Add `simulacrum crawl --plugin <VST3/AU> --bank-dir <folder> --out-library <dir>`:
-     - Probes & compiles hundreds of patches unattended overnight on your Mac.
-     - Automatically rejects or retries any patch that fails the held-out sequence QA gate (e.g., require `timbre_cosine_sim >= 0.95`, `erb_envelope_db <= 5.5 dB`, zero clipping, and `< 15%` single-core Wasm CPU at 16 voices).
-     - Auto-tags each accepted `PatchSpec` with musical descriptors + `CLAP` audio embeddings (plugging right into `sas-patch-service` so Gemini MIDI generation can pick patches semantically!).
-7. **Drop into Signals & Sorcery Web Lab, Desktop Studio, & `.sasplay` (`Minstrel`):**
-   - **Web Lab:** Load `simulacrum_abi.wasm` (`288 KB`) via `crates/simulacrum-abi/web/simulacrum_headless.worklet.mjs` (`WEB_INSTRUMENT_ABI_V1 = 0x46574901`)—it uses the exact same `AudioWorklet` C ABI contract as `open303-wasm` and `msfa-wasm`.
-   - **Desktop Lab / `Familiar` / `Minstrel`:** Wrap `SimulacrumEngine` in a `familiar-plugin-sdk` instrument node (and embed the tiny `2–8 KB` `PatchSpec` JSONs directly inside `.sasplay` interactive music bundles so songs play back identically everywhere with zero external VST dependencies!).
+### Phase 3: Signals & Sorcery Lab & `.sasplay` Runtime Wiring
+4. **CLAP Semantic Embeddings & Lab / `.sasplay` (`Minstrel`) Host Integration:**
+   - Optionally index compiled libraries with `LAION-CLAP` embeddings alongside the 24/44 S&S category manifests.
+   - Load `simulacrum_abi.wasm` (`WEB_INSTRUMENT_ABI_V1 = 0x46574901`) + `preset-manifest.json` in **Web Lab**, wrap `SimulacrumEngine` + `desktop-category-manifest.json` in **Desktop Studio / `Familiar`**, and embed compiled `PatchSpec` JSONs inside `.sasplay` bundles for zero-dependency playback in **Minstrel**.
