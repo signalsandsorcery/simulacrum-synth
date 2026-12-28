@@ -494,8 +494,87 @@ pub struct WebManifestPresetEntry {
     pub signature_sha256: String,
     pub source_sha256: String,
     pub acoustic_fingerprint: String,
+    /// 12-byte quantized synthesis motion/saturation/FX vector (`"s12:<24-hex>"`) for perceptual + physical similarity search.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub style_vector: Option<String>,
     pub shuffle_eligible: bool,
     pub qa_metrics: QaGateVerdict,
+}
+
+/// Computes the 12-byte (`"s12:<24-hex>"`) synthesis motion, spectral-tilt, grit, and stereo FX vector
+/// directly from a compiled `PatchSpec` + its `afp1` fingerprint for sub-millisecond similarity search.
+pub fn compute_style_vector_hex(patch: &PatchSpec, acoustic_fp: &str) -> String {
+    use simulacrum_core::VoiceGeneratorSpec;
+
+    let mut erb_db = [0.0f32; 16];
+    let parts: Vec<&str> = acoustic_fp.split(':').collect();
+    if parts.len() == 4 && parts[0] == "afp1" && parts[2].len() == 32 {
+        for (i, slot) in erb_db.iter_mut().enumerate() {
+            if let Ok(b) = u8::from_str_radix(&parts[2][i * 2..i * 2 + 2], 16) {
+                *slot = (b as f32) * 0.25;
+            }
+        }
+    }
+
+    let low_e: f32 = erb_db[0..5].iter().sum::<f32>() / 5.0;
+    let bite_e: f32 = erb_db[6..12].iter().sum::<f32>() / 6.0;
+    let air_e: f32 = erb_db[12..16].iter().sum::<f32>() / 4.0;
+    let tilt_bite = ((bite_e - low_e + 32.0) / 64.0).clamp(0.0, 1.0);
+    let tilt_air = ((air_e - low_e + 32.0) / 64.0).clamp(0.0, 1.0);
+
+    let cut_norm = ((patch.filter.cutoff_hz.max(40.0) / 40.0).ln() / (18_000.0f32 / 40.0).ln())
+        .clamp(0.0, 1.0);
+    let res_norm = patch.filter.resonance.clamp(0.0, 1.0);
+    let fenv_norm = ((patch.filter.env_mod_octaves.clamp(-4.0, 4.0) + 4.0) / 8.0).clamp(0.0, 1.0);
+    let lfo_vib = (patch.lfo.pitch_vibrato_cents.abs() / 50.0).clamp(0.0, 1.0);
+    let lfo_mod =
+        (patch.lfo.amp_tremolo.abs() * 2.0 + patch.filter.lfo_mod_octaves.abs() * 0.5).clamp(0.0, 1.0);
+
+    let curve_nonlin = (patch.waveshaper.curve[12] - 0.5).abs();
+    let ws_term = (patch.waveshaper.mix
+        * (1.0 + patch.waveshaper.pre_gain.max(0.0)).ln()
+        * (0.5 + curve_nonlin))
+        / 2.2;
+    let fx_drive_term = (patch.fx.drive_mix * patch.fx.drive_amount) / 5.0;
+    let grit = (ws_term + fx_drive_term).clamp(0.0, 1.0);
+
+    let (detune_cents, stereo_spread) = match &patch.generator {
+        VoiceGeneratorSpec::Wavetable(wt) => (wt.unison_detune_cents, wt.stereo_spread),
+        VoiceGeneratorSpec::VirtualAnalog(va) => (va.unison_detune_cents, va.stereo_spread),
+        VoiceGeneratorSpec::FmOperators(_) => (0.0, 0.15),
+        VoiceGeneratorSpec::HybridWtVa { wavetable, va, va_mix } => {
+            let m = va_mix.clamp(0.0, 1.0);
+            (
+                wavetable.unison_detune_cents * (1.0 - m) + va.unison_detune_cents * m,
+                wavetable.stereo_spread * (1.0 - m) + va.stereo_spread * m,
+            )
+        }
+    };
+    let detune = (detune_cents / 40.0).clamp(0.0, 1.0);
+    let width = stereo_spread.clamp(0.0, 1.0);
+    let noise =
+        (patch.transient.sustain_noise_level * 2.5 + patch.transient.attack_burst_level).clamp(0.0, 1.0);
+    let reverb_chorus = (0.5 * patch.fx.reverb_mix + 0.5 * patch.fx.chorus_mix).clamp(0.0, 1.0);
+
+    let vals = [
+        tilt_bite,
+        tilt_air,
+        cut_norm,
+        res_norm,
+        fenv_norm,
+        lfo_vib,
+        lfo_mod,
+        grit,
+        detune,
+        width,
+        noise,
+        reverb_chorus,
+    ];
+    let mut bytes = [0u8; 12];
+    for (i, &v) in vals.iter().enumerate() {
+        bytes[i] = (v.clamp(0.0, 1.0) * 255.0).round() as u8;
+    }
+    format!("s12:{}", hex_encode(&bytes))
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -707,6 +786,7 @@ impl FoundryCatalogLedger {
         let compiled_sha256 = hex_encode(&Sha256::digest(&json_bytes));
         std::fs::write(&full_patch_path, &json_bytes).map_err(|e| e.to_string())?;
 
+        let style_vector = Some(compute_style_vector_hex(&patch, &prov.acoustic_fingerprint));
         let entry = WebManifestPresetEntry {
             id: preset_id,
             name: patch.name.clone(),
@@ -721,6 +801,7 @@ impl FoundryCatalogLedger {
             signature_sha256: prov.signature_sha256,
             source_sha256: prov.source_sha256,
             acoustic_fingerprint: prov.acoustic_fingerprint,
+            style_vector,
             shuffle_eligible: qa_verdict.passed,
             qa_metrics: qa_verdict,
         };
