@@ -2,8 +2,8 @@ use std::ffi::CStr;
 
 use simulacrum_abi::{
     wasm_synth_create, wasm_synth_destroy, wasm_synth_get_block_size, wasm_synth_last_error,
-    wasm_synth_load_preset, wasm_synth_midi_event, wasm_synth_process_32,
-    wasm_synth_set_polyphony, wasm_synth_source_info, ABI_BLOCK_SIZE,
+    wasm_synth_load_preset, wasm_synth_midi_event, wasm_synth_process, wasm_synth_process_32,
+    wasm_synth_set_polyphony, wasm_synth_set_sample_rate, wasm_synth_source_info, ABI_BLOCK_SIZE,
 };
 use simulacrum_core::SimulacrumEngine;
 
@@ -45,6 +45,17 @@ fn web_instrument_abi_v1_lifecycle_and_preset_roundtrip() {
 
         wasm_synth_midi_event(handle, 0x80, 60, 0);
         wasm_synth_midi_event(handle, 0x80, 67, 0);
+
+        // Variable block sizes (e.g. 17, 128, 480) and runtime sample-rate switching (DXD 352.8 kHz)
+        wasm_synth_set_sample_rate(handle, 352_800.0);
+        wasm_synth_midi_event(handle, 0x90, 64, 110);
+        for &frames in &[17usize, 128, 480] {
+            let mut var_l = vec![0.0f32; frames];
+            let mut var_r = vec![0.0f32; frames];
+            wasm_synth_process(handle, var_l.as_mut_ptr(), var_r.as_mut_ptr(), frames as i32);
+            assert!(var_l.iter().all(|x| x.is_finite()));
+            assert!(var_r.iter().all(|x| x.is_finite()));
+        }
         wasm_synth_destroy(handle);
     }
 }

@@ -4,8 +4,8 @@
 use std::f32::consts::TAU;
 
 use crate::dsp::{
-    fast_tanh, midi_to_hz, poly_blep, Biquad, CurvedAdsr, MasterBus, MipWavetableBank,
-    NonlinearWaveshaper, Rng32, VoiceFilter,
+    clamp_sample_rate, fast_tanh, midi_to_hz, poly_blep, Biquad, CurvedAdsr, MasterBus,
+    MipWavetableBank, NonlinearWaveshaper, Rng32, VoiceFilter,
 };
 use crate::patch::{
     AdsrSpec, FilterSpec, FilterTopology, FmGroupSpec, HarmonicFrame, PatchSpec,
@@ -55,7 +55,7 @@ struct Voice {
     accent_cap: f32,
     transient_env: f32,
     chirp_env: f32,
-    lfo_phase: f32,
+    lfo_phase: f64,
     lfo_fade: f32,
 
     noise_bp: Biquad,
@@ -97,7 +97,7 @@ impl Voice {
             accent_cap: 0.0,
             transient_env: 0.0,
             chirp_env: 0.0,
-            lfo_phase: (seed as f32 * 0.137).fract(),
+            lfo_phase: (f64::from(seed) * 0.137).fract(),
             lfo_fade: 0.0,
             noise_bp: Biquad::default(),
             filter_l: VoiceFilter::new(sample_rate),
@@ -122,6 +122,19 @@ impl Voice {
         self.shaper_r.reset();
         self.noise_bp.reset();
     }
+
+    fn set_sample_rate(&mut self, sample_rate: f32, bandpass_hz: f32) {
+        for e in &mut self.fm_envs {
+            e.set_sample_rate(sample_rate);
+        }
+        self.amp_env.set_sample_rate(sample_rate);
+        self.mod_env.set_sample_rate(sample_rate);
+        self.filter_l.set_sample_rate(sample_rate);
+        self.filter_r.set_sample_rate(sample_rate);
+        self.shaper_l.set_sample_rate(sample_rate);
+        self.shaper_r.set_sample_rate(sample_rate);
+        self.noise_bp.set_peaking(sample_rate, bandpass_hz, 1.4, 9.0);
+    }
 }
 
 /// Complete realtime-safe Simulacrum synthesizer instance.
@@ -144,7 +157,7 @@ pub struct SimulacrumEngine {
 
 impl SimulacrumEngine {
     pub fn new(sample_rate: f32) -> Self {
-        let sr = sample_rate.clamp(8_000.0, 192_000.0);
+        let sr = clamp_sample_rate(sample_rate);
         let default_patch = Self::default_patch();
         let wt_bank = Self::compile_wt_bank(&default_patch);
         let mut voices = Vec::with_capacity(MAX_VOICES);
@@ -280,6 +293,29 @@ impl SimulacrumEngine {
         &self.patch
     }
 
+    /// Returns the active clamped sample rate in Hz (`4_000.0..=768_000.0`).
+    pub fn sample_rate(&self) -> f32 {
+        self.sample_rate
+    }
+
+    /// Switches the engine's sample rate in place (`4_000.0..=768_000.0` Hz), updating all voice
+    /// filters, envelopes, waveshapers, and master bus delay/reverb buffers while preserving the loaded patch.
+    pub fn set_sample_rate(&mut self, sample_rate: f32) {
+        let sr = clamp_sample_rate(sample_rate);
+        if (self.sample_rate - sr).abs() < 1e-3 {
+            return;
+        }
+        self.sample_rate = sr;
+        let bp_hz = self.patch.transient.bandpass_hz;
+        for v in &mut self.voices {
+            v.set_sample_rate(sr, bp_hz);
+        }
+        self.bus_shaper_l.set_sample_rate(sr);
+        self.bus_shaper_r.set_sample_rate(sr);
+        self.master_bus.set_sample_rate(sr, &self.patch.fx);
+        self.all_sound_off();
+    }
+
     pub fn set_polyphony(&mut self, voices: usize) {
         self.polyphony_limit = voices.clamp(1, MAX_VOICES);
     }
@@ -404,7 +440,13 @@ impl SimulacrumEngine {
                     };
                     let was_active = v.active;
                     v.active = true;
-                    Self::trigger_voice_envelopes(v, &self.patch, !was_active, is_accent);
+                    Self::trigger_voice_envelopes(
+                        v,
+                        &self.patch,
+                        self.sample_rate,
+                        !was_active,
+                        is_accent,
+                    );
                 }
             }
             VoiceMode::Polyphonic => {
@@ -447,12 +489,24 @@ impl SimulacrumEngine {
                 v.sustained = false;
                 v.active = true;
                 v.age = self.note_counter;
-                Self::trigger_voice_envelopes(v, &self.patch, !was_active, is_accent);
+                Self::trigger_voice_envelopes(
+                    v,
+                    &self.patch,
+                    self.sample_rate,
+                    !was_active,
+                    is_accent,
+                );
             }
         }
     }
 
-    fn trigger_voice_envelopes(v: &mut Voice, patch: &PatchSpec, cold_start: bool, is_accent: bool) {
+    fn trigger_voice_envelopes(
+        v: &mut Voice,
+        patch: &PatchSpec,
+        sample_rate: f32,
+        cold_start: bool,
+        is_accent: bool,
+    ) {
         let reset_phase = match &patch.generator {
             VoiceGeneratorSpec::Wavetable(wt) => wt.phase_reset,
             VoiceGeneratorSpec::VirtualAnalog(va) => va.phase_reset,
@@ -481,7 +535,7 @@ impl SimulacrumEngine {
         v.chirp_env = 1.0;
         v.lfo_fade = 0.0;
         v.noise_bp
-            .set_peaking(48_000.0, patch.transient.bandpass_hz, 1.4, 9.0);
+            .set_peaking(sample_rate, patch.transient.bandpass_hz, 1.4, 9.0);
         if is_accent {
             v.accent_cap = (v.accent_cap * 0.4 + 1.0).min(1.4);
         } else {
@@ -646,13 +700,14 @@ impl SimulacrumEngine {
 
                 // Pitch glide + vibrato + attack chirp
                 v.current_note += (v.target_note - v.current_note) * glide_coeff;
-                v.lfo_phase += self.patch.lfo.rate_hz * inv_sr;
+                v.lfo_phase += f64::from(self.patch.lfo.rate_hz) / f64::from(sr);
                 if v.lfo_phase >= 1.0 {
                     v.lfo_phase -= 1.0;
                 }
                 v.lfo_fade = (v.lfo_fade + lfo_fade_inc).min(1.0);
-                let lfo_sine = (v.lfo_phase * TAU).sin();
-                let lfo_tri = 1.0 - 4.0 * (v.lfo_phase - 0.5).abs();
+                let lfo_phase32 = v.lfo_phase as f32;
+                let lfo_sine = (lfo_phase32 * TAU).sin();
+                let lfo_tri = 1.0 - 4.0 * (lfo_phase32 - 0.5).abs();
                 let shape = self.patch.lfo.shape.clamp(0.0, 1.0);
                 let lfo_raw = if shape <= 0.5 {
                     let t = shape * 2.0;
@@ -660,7 +715,7 @@ impl SimulacrumEngine {
                 } else {
                     // Smooth stepped / Sample-&-Hold blend for `0.5 < shape <= 1.0`
                     let t = (shape - 0.5) * 2.0;
-                    let quant = ((v.lfo_phase * 4.0).floor() * 0.5 - 0.75).clamp(-1.0, 1.0);
+                    let quant = ((lfo_phase32 * 4.0).floor() * 0.5 - 0.75).clamp(-1.0, 1.0);
                     lfo_tri * (1.0 - t) + quant * t
                 };
                 let lfo_sig = lfo_raw * v.lfo_fade;

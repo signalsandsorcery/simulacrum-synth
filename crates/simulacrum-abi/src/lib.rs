@@ -166,6 +166,34 @@ pub unsafe extern "C" fn wasm_synth_midi_event(
 }
 
 #[no_mangle]
+pub unsafe extern "C" fn wasm_synth_set_sample_rate(handle: *mut c_void, sample_rate: f32) {
+    if handle.is_null() || !sample_rate.is_finite() || sample_rate <= 0.0 {
+        set_last_error("Invalid handle or sample_rate");
+        return;
+    }
+    clear_last_error();
+    let engine = unsafe { &mut *(handle as *mut SimulacrumEngine) };
+    engine.set_sample_rate(sample_rate);
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn wasm_synth_process(
+    handle: *mut c_void,
+    out_l: *mut f32,
+    out_r: *mut f32,
+    frames: i32,
+) {
+    if handle.is_null() || out_l.is_null() || out_r.is_null() || frames <= 0 {
+        return;
+    }
+    let engine = unsafe { &mut *(handle as *mut SimulacrumEngine) };
+    let n = frames as usize;
+    let sl = unsafe { slice::from_raw_parts_mut(out_l, n) };
+    let sr = unsafe { slice::from_raw_parts_mut(out_r, n) };
+    engine.process_block(sl, sr);
+}
+
+#[no_mangle]
 pub unsafe extern "C" fn wasm_synth_process_32(
     handle: *mut c_void,
     out_l: *mut f32,

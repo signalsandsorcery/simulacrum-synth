@@ -7,6 +7,31 @@ use crate::patch::{
     WAVESHAPER_POINTS,
 };
 
+/// Lowest supported synthesizer sample rate in Hz (lo-fi / retro / embedded telephony floor).
+pub const MIN_SAMPLE_RATE: f32 = 4_000.0;
+/// Highest supported synthesizer sample rate in Hz (covers 8x/16x oversampled, DXD 352.8 kHz, 384 kHz, and 768 kHz).
+pub const MAX_SAMPLE_RATE: f32 = 768_000.0;
+
+/// Clamps `sample_rate` into `[MIN_SAMPLE_RATE, MAX_SAMPLE_RATE]`, falling back to `48_000.0` if non-finite.
+#[inline]
+pub fn clamp_sample_rate(sample_rate: f32) -> f32 {
+    if sample_rate.is_finite() {
+        sample_rate.clamp(MIN_SAMPLE_RATE, MAX_SAMPLE_RATE)
+    } else {
+        48_000.0
+    }
+}
+
+#[inline]
+fn flush_denormal_f32(x: f32) -> f32 {
+    if x.abs() < 1e-24 { 0.0 } else { x }
+}
+
+#[inline]
+fn flush_denormal_f64(x: f64) -> f64 {
+    if x.abs() < 1e-24 { 0.0 } else { x }
+}
+
 /// Fast rational `tanh` approximation smooth across `(-inf, +inf)`.
 #[inline]
 pub fn fast_tanh(x: f32) -> f32 {
@@ -181,8 +206,12 @@ impl CurvedAdsr {
         Self {
             stage: EnvStage::Idle,
             level: 0.0,
-            sample_rate,
+            sample_rate: clamp_sample_rate(sample_rate),
         }
+    }
+
+    pub fn set_sample_rate(&mut self, sample_rate: f32) {
+        self.sample_rate = clamp_sample_rate(sample_rate);
     }
 
     #[inline]
@@ -242,7 +271,12 @@ impl CurvedAdsr {
             }
             EnvStage::Sustain => {
                 let sus = spec.sustain.clamp(0.0, 1.0);
-                self.level += (sus - self.level) * 0.01;
+                let alpha = if (self.sample_rate - 48_000.0).abs() < 0.5 {
+                    0.01
+                } else {
+                    1.0 - 0.99f32.powf(48_000.0 / self.sample_rate)
+                };
+                self.level += (sus - self.level) * alpha;
                 self.level
             }
             EnvStage::Release => {
@@ -297,7 +331,7 @@ pub struct NonlinearWaveshaper {
 impl NonlinearWaveshaper {
     pub fn new(sample_rate: f32) -> Self {
         Self {
-            sample_rate: sample_rate.clamp(8_000.0, 192_000.0),
+            sample_rate: clamp_sample_rate(sample_rate),
             pre_hp_x: 0.0,
             pre_hp_y: 0.0,
             prev_in: 0.0,
@@ -305,6 +339,10 @@ impl NonlinearWaveshaper {
             dc_x: 0.0,
             dc_y: 0.0,
         }
+    }
+
+    pub fn set_sample_rate(&mut self, sample_rate: f32) {
+        self.sample_rate = clamp_sample_rate(sample_rate);
     }
 
     pub fn reset(&mut self) {
@@ -351,7 +389,9 @@ impl NonlinearWaveshaper {
 
         // Tight 20 Hz DC blocker after asymmetric waveshaping
         let dc_r = (-TAU * 20.0 / self.sample_rate).exp();
-        let wet = dc_r * (self.dc_y + self.post_lp - self.dc_x);
+        let wet = flush_denormal_f32(dc_r * (self.dc_y + self.post_lp - self.dc_x));
+        self.pre_hp_y = flush_denormal_f32(self.pre_hp_y);
+        self.post_lp = flush_denormal_f32(self.post_lp);
         self.dc_x = self.post_lp;
         self.dc_y = wet;
 
@@ -380,8 +420,12 @@ impl VoiceFilter {
             s3: 0.0,
             s4: 0.0,
             fb_lp: 0.0,
-            sample_rate,
+            sample_rate: clamp_sample_rate(sample_rate),
         }
+    }
+
+    pub fn set_sample_rate(&mut self, sample_rate: f32) {
+        self.sample_rate = clamp_sample_rate(sample_rate);
     }
 
     pub fn reset(&mut self) {
@@ -420,8 +464,8 @@ impl VoiceFilter {
         let v1 = a1 * self.s1 + a2 * v3;
         let v2 = self.s2 + a2 * self.s1 + a3 * v3;
 
-        self.s1 = fast_tanh(2.0 * v1 - self.s1);
-        self.s2 = 2.0 * v2 - self.s2;
+        self.s1 = flush_denormal_f32(fast_tanh(2.0 * v1 - self.s1));
+        self.s2 = flush_denormal_f32(2.0 * v2 - self.s2);
 
         let lp = v2;
         let bp = v1;
@@ -490,7 +534,11 @@ impl VoiceFilter {
 
             let v4 = (y3 - self.s4) * gg;
             let y4 = v4 + self.s4;
-            self.s4 = fast_tanh(y4 + v4);
+            self.s4 = flush_denormal_f32(fast_tanh(y4 + v4));
+            self.s1 = flush_denormal_f32(self.s1);
+            self.s2 = flush_denormal_f32(self.s2);
+            self.s3 = flush_denormal_f32(self.s3);
+            self.fb_lp = flush_denormal_f32(self.fb_lp);
 
             // Compensate ladder passband gain drop at high resonance when in diode/acid mode.
             let comp = if diode_mode { 1.0 + 0.45 * res } else { 1.0 + 0.25 * res };
@@ -500,18 +548,20 @@ impl VoiceFilter {
     }
 }
 
-/// Biquad EQ section for fixed body resonances and shelves.
+/// Double-precision (`f64`) Biquad EQ section for fixed body resonances and shelves.
+/// Uses `f64` coefficients and delay registers with subnormal zero-flushing so `< 60 Hz` shelves
+/// remain free of pole quantization up to `768 kHz` and never stall x86 CPUs lacking FTZ/DAZ.
 #[derive(Debug, Clone, Copy, Default)]
 pub struct Biquad {
-    b0: f32,
-    b1: f32,
-    b2: f32,
-    a1: f32,
-    a2: f32,
-    z1_l: f32,
-    z2_l: f32,
-    z1_r: f32,
-    z2_r: f32,
+    b0: f64,
+    b1: f64,
+    b2: f64,
+    a1: f64,
+    a2: f64,
+    z1_l: f64,
+    z2_l: f64,
+    z1_r: f64,
+    z2_r: f64,
 }
 
 impl Biquad {
@@ -520,10 +570,11 @@ impl Biquad {
             self.set_identity();
             return;
         }
-        let a = 10.0f32.powf(db / 40.0);
-        let w0 = TAU * freq.clamp(30.0, sr * 0.45) / sr;
+        let sr64 = f64::from(clamp_sample_rate(sr));
+        let a = 10.0f64.powf(f64::from(db) / 40.0);
+        let w0 = std::f64::consts::TAU * f64::from(freq).clamp(20.0, sr64 * 0.45) / sr64;
         let cos_w = w0.cos();
-        let alpha = w0.sin() * 0.5 * std::f32::consts::SQRT_2;
+        let alpha = w0.sin() * 0.5 * std::f64::consts::SQRT_2;
         let two_sqrt_a_alpha = 2.0 * a.sqrt() * alpha;
 
         let a0 = (a + 1.0) + (a - 1.0) * cos_w + two_sqrt_a_alpha;
@@ -539,10 +590,11 @@ impl Biquad {
             self.set_identity();
             return;
         }
-        let a = 10.0f32.powf(db / 40.0);
-        let w0 = TAU * freq.clamp(60.0, sr * 0.45) / sr;
+        let sr64 = f64::from(clamp_sample_rate(sr));
+        let a = 10.0f64.powf(f64::from(db) / 40.0);
+        let w0 = std::f64::consts::TAU * f64::from(freq).clamp(30.0, sr64 * 0.45) / sr64;
         let cos_w = w0.cos();
-        let alpha = w0.sin() / (2.0 * q.max(0.25));
+        let alpha = w0.sin() / (2.0 * f64::from(q).max(0.25));
 
         let a0 = 1.0 + alpha / a;
         self.b0 = (1.0 + alpha * a) / a0;
@@ -557,10 +609,11 @@ impl Biquad {
             self.set_identity();
             return;
         }
-        let a = 10.0f32.powf(db / 40.0);
-        let w0 = TAU * freq.clamp(200.0, sr * 0.45) / sr;
+        let sr64 = f64::from(clamp_sample_rate(sr));
+        let a = 10.0f64.powf(f64::from(db) / 40.0);
+        let w0 = std::f64::consts::TAU * f64::from(freq).clamp(200.0, sr64 * 0.45) / sr64;
         let cos_w = w0.cos();
-        let alpha = w0.sin() * 0.5 * std::f32::consts::SQRT_2;
+        let alpha = w0.sin() * 0.5 * std::f64::consts::SQRT_2;
         let two_sqrt_a_alpha = 2.0 * a.sqrt() * alpha;
 
         let a0 = (a + 1.0) - (a - 1.0) * cos_w + two_sqrt_a_alpha;
@@ -588,14 +641,16 @@ impl Biquad {
 
     #[inline]
     pub fn tick_stereo(&mut self, l: f32, r: f32) -> (f32, f32) {
-        let yl = self.b0 * l + self.z1_l;
-        self.z1_l = self.b1 * l - self.a1 * yl + self.z2_l;
-        self.z2_l = self.b2 * l - self.a2 * yl;
+        let xl = f64::from(l);
+        let xr = f64::from(r);
+        let yl = self.b0 * xl + self.z1_l;
+        self.z1_l = flush_denormal_f64(self.b1 * xl - self.a1 * yl + self.z2_l);
+        self.z2_l = flush_denormal_f64(self.b2 * xl - self.a2 * yl);
 
-        let yr = self.b0 * r + self.z1_r;
-        self.z1_r = self.b1 * r - self.a1 * yr + self.z2_r;
-        self.z2_r = self.b2 * r - self.a2 * yr;
-        (yl, yr)
+        let yr = self.b0 * xr + self.z1_r;
+        self.z1_r = flush_denormal_f64(self.b1 * xr - self.a1 * yr + self.z2_r);
+        self.z2_r = flush_denormal_f64(self.b2 * xr - self.a2 * yr);
+        (yl as f32, yr as f32)
     }
 }
 
@@ -611,7 +666,7 @@ pub struct MasterBus {
     chorus_buf_l: Vec<f32>,
     chorus_buf_r: Vec<f32>,
     chorus_idx: usize,
-    chorus_phase: f32,
+    chorus_phase: f64,
 
     delay_buf_l: Vec<f32>,
     delay_buf_r: Vec<f32>,
@@ -625,7 +680,7 @@ pub struct MasterBus {
 
 impl MasterBus {
     pub fn new(sample_rate: f32) -> Self {
-        let sr = sample_rate.clamp(8_000.0, 192_000.0);
+        let sr = clamp_sample_rate(sample_rate);
         let chorus_cap = ((0.060 * sr) as usize).next_power_of_two().max(2048);
         let delay_cap = ((1.20 * sr) as usize).max(4096);
         let scale = sr / 48_000.0;
@@ -664,6 +719,15 @@ impl MasterBus {
         bus
     }
 
+    pub fn set_sample_rate(&mut self, sample_rate: f32, fx: &MasterFxSpec) {
+        let sr = clamp_sample_rate(sample_rate);
+        if (self.sample_rate - sr).abs() < 1e-3 {
+            return;
+        }
+        *self = Self::new(sr);
+        self.update_eq(fx);
+    }
+
     pub fn update_eq(&mut self, fx: &MasterFxSpec) {
         self.eq_low.set_low_shelf(self.sample_rate, 160.0, fx.low_shelf_db);
         self.eq_mid.set_peaking(self.sample_rate, fx.mid_peak_hz, 1.1, fx.mid_peak_db);
@@ -694,8 +758,13 @@ impl MasterBus {
             let asym = fx.drive_asymmetry.clamp(-0.6, 0.6);
             let wl = fast_tanh(l * drv + asym) - fast_tanh(asym);
             let wr = fast_tanh(r * drv + asym) - fast_tanh(asym);
-            self.drive_dc_l += 0.002 * (wl - self.drive_dc_l);
-            self.drive_dc_r += 0.002 * (wr - self.drive_dc_r);
+            let dc_alpha = if (self.sample_rate - 48_000.0).abs() < 0.5 {
+                0.002
+            } else {
+                1.0 - 0.998f32.powf(48_000.0 / self.sample_rate)
+            };
+            self.drive_dc_l = flush_denormal_f32(self.drive_dc_l + dc_alpha * (wl - self.drive_dc_l));
+            self.drive_dc_r = flush_denormal_f32(self.drive_dc_r + dc_alpha * (wr - self.drive_dc_r));
             let dl = wl - self.drive_dc_l;
             let dr = wr - self.drive_dc_r;
             let m = fx.drive_mix.clamp(0.0, 1.0);
@@ -714,12 +783,14 @@ impl MasterBus {
             self.chorus_buf_l[self.chorus_idx] = l;
             self.chorus_buf_r[self.chorus_idx] = r;
 
-            self.chorus_phase += fx.chorus_rate_hz.clamp(0.05, 6.0) / self.sample_rate;
+            self.chorus_phase +=
+                f64::from(fx.chorus_rate_hz.clamp(0.05, 6.0)) / f64::from(self.sample_rate);
             if self.chorus_phase >= 1.0 {
                 self.chorus_phase -= 1.0;
             }
-            let mod_l = (self.chorus_phase * TAU).sin();
-            let mod_r = (self.chorus_phase * TAU + std::f32::consts::FRAC_PI_2).sin();
+            let phase32 = self.chorus_phase as f32;
+            let mod_l = (phase32 * TAU).sin();
+            let mod_r = (phase32 * TAU + std::f32::consts::FRAC_PI_2).sin();
             let base_samps = 0.009 * self.sample_rate;
             let depth_samps = (fx.chorus_depth_ms.clamp(0.2, 12.0) * 0.001) * self.sample_rate;
 
@@ -762,10 +833,15 @@ impl MasterBus {
         // 5. 4-Channel Householder FDN Reverb
         if fx.reverb_mix > 1e-3 {
             let mut outs = [0.0f32; 4];
+            let raw_damp = fx.reverb_damping.clamp(0.05, 0.92);
+            let damp = if (self.sample_rate - 48_000.0).abs() < 0.5 {
+                raw_damp
+            } else {
+                raw_damp.powf(48_000.0 / self.sample_rate)
+            };
             for i in 0..4 {
                 let raw = self.fdn_bufs[i][self.fdn_idx[i]];
-                let damp = fx.reverb_damping.clamp(0.05, 0.92);
-                self.fdn_lp[i] = raw * (1.0 - damp) + self.fdn_lp[i] * damp;
+                self.fdn_lp[i] = flush_denormal_f32(raw * (1.0 - damp) + self.fdn_lp[i] * damp);
                 outs[i] = self.fdn_lp[i];
             }
             let sum = 0.5 * (outs[0] + outs[1] + outs[2] + outs[3]);
