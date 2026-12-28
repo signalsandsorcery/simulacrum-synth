@@ -3,6 +3,7 @@ name = "simulacrum-core"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
+repository.workspace = true
 description = "Composable zero-allocation Rust synthesizer engine for inverse-compiled PatchSpecs"
 
 [dependencies]

@@ -5,7 +5,17 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 OUT_DIR="${REPO_ROOT}/target/oracles"
 mkdir -p "${OUT_DIR}"
 
-VST3_SDK_ROOT="${VST3_SDK_ROOT:-${HOME}/.cache/vst3sdk}"
+VST3_SDK_ROOT="${VST3_SDK_ROOT:-${REPO_ROOT}/target/vst3sdk}"
+if [[ ! -d "${VST3_SDK_ROOT}/pluginterfaces" ]]; then
+  if [[ -d "${HOME}/.cache/vst3sdk/pluginterfaces" ]]; then
+    VST3_SDK_ROOT="${HOME}/.cache/vst3sdk"
+  else
+    echo "==> VST3_SDK_ROOT not set; bootstrapping Steinberg VST3 SDK into ${VST3_SDK_ROOT}..."
+    git clone --depth 1 --recurse-submodules --shallow-submodules \
+      https://github.com/steinbergmedia/vst3sdk.git "${VST3_SDK_ROOT}"
+  fi
+fi
+
 if [[ ! -d "${VST3_SDK_ROOT}/pluginterfaces" ]]; then
   echo "ERROR: VST3_SDK_ROOT not found at ${VST3_SDK_ROOT} (set VST3_SDK_ROOT=/path/to/vst3sdk)" >&2
   exit 1

@@ -11,7 +11,6 @@ version = "0.1.0"
 edition = "2021"
 license = "MIT"
 repository = "https://github.com/signalsandsorcery/simulacrum-synth"
-homepage = "https://github.com/signalsandsorcery/simulacrum-synth"
 
 [workspace.dependencies]
 serde = { version = "1.0", features = ["derive"] }

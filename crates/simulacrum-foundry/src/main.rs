@@ -3,7 +3,7 @@ use std::sync::Arc;
 
 use clap::{Parser, Subcommand};
 use serde::{Deserialize, Serialize};
-use simulacrum_core::SimulacrumEngine;
+use simulacrum_core::{PatchSpec, SimulacrumEngine};
 use simulacrum_foundry::{
     catalog::{
         attach_sands_provenance, classify_sands_category, crawl_preset_bank,
@@ -13,6 +13,7 @@ use simulacrum_foundry::{
     loss::{PerceptualAnalyzer, PerceptualMetrics},
     oracle::{CommandPluginOracle, SimulacrumNativeOracle, TargetOracle, WebAbiSharedLibOracle},
     probe::run_active_probes,
+    sequences::{acid_bassline_sequence, expressive_keys_phrase, poly_chord_progression},
     vst3_daemon::{unwrap_preset_for_vst3, BoundVst3Oracle, Vst3DaemonPool},
 };
 
@@ -43,7 +44,14 @@ enum Commands {
         /// Path to a WEB_INSTRUMENT_ABI_V1 shared library (.so on Linux, .dylib on macOS).
         #[arg(long)]
         oracle_lib: Option<PathBuf>,
-        /// Preset file passed to `wasm_synth_load_preset` (.fxp, .dx7, .syx, .json) or `Plugin.vst3::preset.fxp`.
+        /// Direct macOS `.vst3` instrument bundle hosted via native `simulacrum-vst3-daemon`
+        /// (supports `.fxp`, `.h2p`, `.vital`, `.nksf`, `.vstpreset`).
+        #[arg(long)]
+        vst3: Option<PathBuf>,
+        /// Path to `simulacrum-vst3-daemon` executable when using `--vst3`.
+        #[arg(long, default_value = "target/oracles/simulacrum-vst3-daemon")]
+        vst3_daemon_bin: PathBuf,
+        /// Preset file passed to the target synth (.fxp, .h2p, .vital, .nksf, .vstpreset, .dx7, .syx, .json) or `Plugin.vst3::preset.fxp`.
         #[arg(long)]
         preset: Option<PathBuf>,
         /// Optional external host command (e.g. Summoner or `./scripts/pedalboard_vst_oracle.py` on macOS).
@@ -58,6 +66,19 @@ enum Commands {
         /// Optimization generations per candidate topology.
         #[arg(long, default_value_t = 18)]
         generations: usize,
+    },
+
+    /// Render any compiled Simulacrum `PatchSpec` JSON to a 48 kHz stereo WAV file for instant auditioning.
+    Render {
+        /// Path to a compiled Simulacrum `PatchSpec` JSON (e.g. `library/patches/sim_000f3c875e9131fd.json`).
+        #[arg(long)]
+        patch: PathBuf,
+        /// Output stereo WAV file path (e.g. `target/audition.wav`).
+        #[arg(long)]
+        out: PathBuf,
+        /// Musical test phrase (`auto`, `bass`, `chords`, `keys`). `auto` picks based on the patch's voice mode & category.
+        #[arg(long, default_value = "auto")]
+        phrase: String,
     },
 
     /// Unattended batch patch foundry crawler: recursively imports presets from a folder,
@@ -212,6 +233,8 @@ fn main() -> Result<(), String> {
             synth,
             category,
             oracle_lib,
+            vst3,
+            vst3_daemon_bin,
             preset,
             oracle_cmd,
             out_patch,
@@ -220,6 +243,7 @@ fn main() -> Result<(), String> {
         } => {
             let mut raw_preset_bytes = Vec::new();
             let mut folder_hint = String::new();
+            let mut resolved_preset_file: Option<PathBuf> = None;
             if let Some(ref p) = preset {
                 let p_str = p.to_string_lossy();
                 let actual_file = if let Some((_, rhs)) = p_str.split_once("::") {
@@ -234,10 +258,21 @@ fn main() -> Result<(), String> {
                 if actual_file.is_file() {
                     raw_preset_bytes = std::fs::read(&actual_file)
                         .map_err(|e| format!("Failed reading preset {}: {e}", actual_file.display()))?;
+                    resolved_preset_file = Some(actual_file);
                 }
             }
 
-            let oracle: Box<dyn TargetOracle> = if let Some(lib_path) = oracle_lib {
+            let oracle: Box<dyn TargetOracle> = if let Some(vst3_bundle) = vst3 {
+                let pool = Arc::new(Vst3DaemonPool::new(vst3_daemon_bin, vst3_bundle)?);
+                if let Some(ref preset_path) = resolved_preset_file {
+                    let unwrapped = unwrap_preset_for_vst3(preset_path, &raw_preset_bytes)?;
+                    pool.load_state(&unwrapped)?;
+                }
+                Box::new(BoundVst3Oracle {
+                    label: name.clone(),
+                    pool,
+                })
+            } else if let Some(lib_path) = oracle_lib {
                 Box::new(WebAbiSharedLibOracle::load(
                     &name,
                     &lib_path,
@@ -255,7 +290,7 @@ fn main() -> Result<(), String> {
                     extra_args: args,
                 })
             } else {
-                return Err("Specify either --oracle-lib or --oracle-cmd".to_string());
+                return Err("Specify --vst3 <Plugin.vst3>, --oracle-lib <dylib/so>, or --oracle-cmd <host_bridge>".to_string());
             };
 
             println!("==> Probing target patch '{}'...", oracle.name());
@@ -336,6 +371,50 @@ fn main() -> Result<(), String> {
                     metrics.envelope_correlation
                 );
             }
+            Ok(())
+        }
+
+        Commands::Render { patch, out, phrase } => {
+            let json_text = std::fs::read_to_string(&patch)
+                .map_err(|e| format!("Failed reading {}: {e}", patch.display()))?;
+            let spec: PatchSpec = serde_json::from_str(&json_text)
+                .map_err(|e| format!("Invalid PatchSpec JSON in {}: {e}", patch.display()))?;
+            let seq = match phrase.to_ascii_lowercase().as_str() {
+                "bass" | "acid" => acid_bassline_sequence(sample_rate),
+                "chords" | "pad" | "pads" | "poly" => poly_chord_progression(sample_rate),
+                "keys" | "lead" | "arp" | "ep" => expressive_keys_phrase(sample_rate),
+                _ => {
+                    let cat_lower = spec.category.to_ascii_lowercase();
+                    if format!("{:?}", spec.voice_mode).contains("Mono") || cat_lower.contains("bass") {
+                        acid_bassline_sequence(sample_rate)
+                    } else if cat_lower.contains("pad")
+                        || cat_lower.contains("string")
+                        || cat_lower.contains("choir")
+                        || cat_lower.contains("brass")
+                    {
+                        poly_chord_progression(sample_rate)
+                    } else {
+                        expressive_keys_phrase(sample_rate)
+                    }
+                }
+            };
+            let title = spec.name.clone();
+            let category = spec.category.clone();
+            let oracle = SimulacrumNativeOracle::new(spec);
+            let rendered = oracle.render(sample_rate, seq.total_frames, &seq.events)?;
+            if let Some(parent) = out.parent() {
+                if !parent.as_os_str().is_empty() {
+                    std::fs::create_dir_all(parent).map_err(|e| e.to_string())?;
+                }
+            }
+            rendered.write_wav(&out)?;
+            println!(
+                "==> Rendered '{}' (category: {}, sequence: {}) -> {}",
+                title,
+                category,
+                seq.id,
+                out.display()
+            );
             Ok(())
         }
 

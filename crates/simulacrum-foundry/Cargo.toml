@@ -3,6 +3,7 @@ name = "simulacrum-foundry"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
+repository.workspace = true
 description = "Offline active-probe inverse synth compiler and validation suite for Simulacrum Synth"
 
 [[bin]]
