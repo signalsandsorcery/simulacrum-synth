@@ -138,23 +138,9 @@ impl SandsPresetCategory {
         }
     }
 
-    /// Builds the 44-bucket Desktop `EnginePresetService` category names (e.g. `["Basses-Low", "Basses-Hi"]` or `["808s"]`).
-    pub fn desktop_categories(self, registers: &[RegisterRange]) -> Vec<String> {
-        if !self.is_split_by_range() {
-            return vec![self.as_str().to_string()];
-        }
-        let mut out = Vec::new();
-        if registers.contains(&RegisterRange::Low) {
-            out.push(format!("{}-Low", self.as_str()));
-        }
-        if registers.contains(&RegisterRange::Hi) {
-            out.push(format!("{}-Hi", self.as_str()));
-        }
-        if out.is_empty() {
-            out.push(format!("{}-Low", self.as_str()));
-            out.push(format!("{}-Hi", self.as_str()));
-        }
-        out
+    /// Builds the unified preset category key (24 unsplit `OFFICIAL_PRESET_CATEGORIES`).
+    pub fn desktop_categories(self, _registers: &[RegisterRange]) -> Vec<String> {
+        vec![self.as_str().to_string()]
     }
 }
 
@@ -177,11 +163,11 @@ pub struct PatchProvenance {
     pub sands_category: SandsPresetCategory,
     /// Canonical Studio `InstrumentType` track role (`bass`, `pads`, `keys`, `lead`, `plucked`, etc.).
     pub role: String,
-    /// Supported register ranges (`Low`, `Hi`, or both; empty for unsplit percussion `808s`/`Kicks`/`Snares`/`Hats`).
-    #[serde(default)]
+    /// Legacy register field (omitted on new patches; deserializes older patch files cleanly).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub registers: Vec<RegisterRange>,
-    /// Pre-formatted 44-bucket Desktop `EnginePresetService` category keys (e.g. `["Basses-Low", "Basses-Hi"]`).
-    #[serde(default)]
+    /// Legacy desktop bucket field (omitted on new patches; deserializes older patch files cleanly).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub desktop_categories: Vec<String>,
     /// Obfuscated source synthesizer identifier: `"s1_" || SHA-256("simulacrum:synth-id:v1\0" || canonical_synth_id)[..16]`.
     #[serde(default)]
@@ -894,15 +880,12 @@ mod tests {
     }
 
     #[test]
-    fn sands_taxonomy_covers_all_24_categories_and_44_desktop_buckets() {
+    fn sands_taxonomy_covers_all_24_unified_categories() {
         assert_eq!(ALL_SANDS_CATEGORIES.len(), 24);
         let both = [RegisterRange::Low, RegisterRange::Hi];
-        let total_buckets: usize = ALL_SANDS_CATEGORIES
-            .iter()
-            .map(|c| c.desktop_categories(&both).len())
-            .sum();
-        // 20 pitched split categories * 2 + 4 unsplit percussion categories = 44 exact Desktop buckets
-        assert_eq!(total_buckets, 44);
+        for cat in ALL_SANDS_CATEGORIES {
+            assert_eq!(cat.desktop_categories(&both), vec![cat.as_str().to_string()]);
+        }
     }
 
     #[test]

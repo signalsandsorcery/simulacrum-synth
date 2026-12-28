@@ -186,7 +186,7 @@ afplay target/velvet_poly_brass_ab/simulacrum_held_out.wav
 Crawl thousands of presets unattended. Every candidate patch is:
 - **Pre-deduplicated before probing** by `source_sha256` (raw preset bytes — re-running `crawl` after adding new presets to a bank skips already-imported patches in `< 1 ms`).
 - **Post-deduplicated after probing** by `afp1` (quantized acoustic fingerprint — catches identical sounds copied under different filenames).
-- **Categorized automatically** into Signals & Sorcery's 24 official categories + 44 `-Low`/`-Hi` register buckets using both preset metadata and measured fundamental pitch / harmonicity / decay forensics.
+- **Categorized automatically** into Signals & Sorcery's 24 official preset categories using both preset metadata and measured fundamental pitch / harmonicity / decay forensics.
 - **Gated on held-out musical phrases** (`--max-erb-db 8.5`, `--min-cosine-sim 0.90`) so poor fits never pollute your library.
 
 ```bash

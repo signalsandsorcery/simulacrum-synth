@@ -348,7 +348,7 @@ pub fn acoustic_fingerprints_match(fp_a: &str, fp_b: &str) -> Option<f32> {
     }
 }
 
-/// Attaches full S&S category mapping, `-Low`/`-Hi` register tags, canonical role, and obfuscated SHA-256 signatures to a compiled `PatchSpec`.
+/// Attaches unified S&S 24-category mapping, canonical role, and obfuscated SHA-256 signatures to a compiled `PatchSpec`.
 pub fn attach_sands_provenance(
     patch: &mut PatchSpec,
     synth_name: &str,
@@ -360,8 +360,6 @@ pub fn attach_sands_provenance(
 ) -> PatchProvenance {
     let sands_category =
         classify_sands_category(raw_category, folder_hint, raw_original_name, &session.forensics);
-    let registers = detect_register_eligibility(sands_category, &session.forensics);
-    let desktop_categories = sands_category.desktop_categories(&registers);
     let role = sands_category.instrument_role().to_string();
     let source_synth_id = canonicalize_synth_id(synth_name);
     let source_synth_hash = compute_synth_id_hash(&source_synth_id);
@@ -377,8 +375,8 @@ pub fn attach_sands_provenance(
     let prov = PatchProvenance {
         sands_category,
         role,
-        registers,
-        desktop_categories,
+        registers: Vec::new(),
+        desktop_categories: Vec::new(),
         source_synth_hash,
         signature_sha256,
         source_sha256,
@@ -485,8 +483,6 @@ pub struct WebManifestPresetEntry {
     pub name: String,
     pub category: String,
     pub role: String,
-    pub registers: Vec<RegisterRange>,
-    pub desktop_categories: Vec<String>,
     pub patch_path: String,
     pub size_bytes: usize,
     pub sha256: String,
@@ -584,7 +580,6 @@ pub struct WebPresetManifestStats {
     pub shuffle_eligible: usize,
     pub roles: BTreeMap<String, usize>,
     pub categories: BTreeMap<String, usize>,
-    pub desktop_buckets: BTreeMap<String, usize>,
 }
 
 /// Web Lab Schema-v1 `preset-manifest.json` written by `simulacrum crawl`.
@@ -792,8 +787,6 @@ impl FoundryCatalogLedger {
             name: patch.name.clone(),
             category: prov.sands_category.as_str().to_string(),
             role: prov.role.clone(),
-            registers: prov.registers.clone(),
-            desktop_categories: prov.desktop_categories.clone(),
             patch_path: rel_patch_path,
             size_bytes: json_bytes.len(),
             sha256: compiled_sha256,
@@ -809,17 +802,13 @@ impl FoundryCatalogLedger {
         Ok(full_patch_path)
     }
 
-    /// Writes both Web Lab `preset-manifest.json` and Desktop 44-bucket `desktop-category-manifest.json`.
+    /// Writes unified 24-category `preset-manifest.json`.
     pub fn write_manifests(&self, library_dir: &Path) -> Result<(), String> {
         std::fs::create_dir_all(library_dir).map_err(|e| e.to_string())?;
 
         let mut roles = BTreeMap::new();
         let mut categories = BTreeMap::new();
-        let mut desktop_buckets = BTreeMap::new();
         let mut shuffle_eligible = 0usize;
-
-        let mut desktop_refs = Vec::new();
-        let mut bucket_map: BTreeMap<String, Vec<String>> = BTreeMap::new();
 
         for e in &self.entries {
             if e.shuffle_eligible {
@@ -827,21 +816,6 @@ impl FoundryCatalogLedger {
             }
             *roles.entry(e.role.clone()).or_insert(0) += 1;
             *categories.entry(e.category.clone()).or_insert(0) += 1;
-            for dc in &e.desktop_categories {
-                *desktop_buckets.entry(dc.clone()).or_insert(0) += 1;
-                desktop_refs.push(DesktopPresetRef {
-                    name: e.name.clone(),
-                    category: dc.clone(),
-                    patch_path: e.patch_path.clone(),
-                    source_synth_hash: e.source_synth_hash.clone(),
-                    signature_sha256: e.signature_sha256.clone(),
-                    source_sha256: e.source_sha256.clone(),
-                });
-                bucket_map
-                    .entry(dc.clone())
-                    .or_default()
-                    .push(e.patch_path.clone());
-            }
         }
 
         let web_manifest = WebPresetManifest {
@@ -852,27 +826,12 @@ impl FoundryCatalogLedger {
                 shuffle_eligible,
                 roles,
                 categories,
-                desktop_buckets,
             },
             presets: self.entries.clone(),
         };
         let web_json = serde_json::to_string_pretty(&web_manifest).map_err(|e| e.to_string())?;
         std::fs::write(library_dir.join("preset-manifest.json"), web_json)
             .map_err(|e| e.to_string())?;
-
-        let desktop_manifest = DesktopCategoryManifest {
-            plugin: "Simulacrum".to_string(),
-            version: "1.0".to_string(),
-            presets: desktop_refs,
-            buckets: bucket_map,
-        };
-        let desktop_json =
-            serde_json::to_string_pretty(&desktop_manifest).map_err(|e| e.to_string())?;
-        std::fs::write(
-            library_dir.join("desktop-category-manifest.json"),
-            desktop_json,
-        )
-        .map_err(|e| e.to_string())?;
 
         Ok(())
     }
@@ -1897,15 +1856,17 @@ mod tests {
 
         assert_eq!(ledger2.entries.len(), 2);
         let manifest_txt = std::fs::read_to_string(tmp_dir.join("preset-manifest.json")).unwrap();
-        let desktop_txt =
-            std::fs::read_to_string(tmp_dir.join("desktop-category-manifest.json")).unwrap();
+        assert!(
+            !tmp_dir.join("desktop-category-manifest.json").exists(),
+            "legacy split desktop-category-manifest.json must not be emitted"
+        );
         assert!(
             !manifest_txt.to_ascii_lowercase().contains("serum"),
             "manifest must never expose source synth name"
         );
         assert!(
-            !desktop_txt.to_ascii_lowercase().contains("serum"),
-            "desktop manifest must never expose source synth name"
+            !manifest_txt.contains("-Hi") && !manifest_txt.contains("-Low"),
+            "manifest must use unified unsplit categories without -Hi/-Low suffixes"
         );
         for entry in std::fs::read_dir(tmp_dir.join("patches")).unwrap() {
             let path = entry.unwrap().path();
