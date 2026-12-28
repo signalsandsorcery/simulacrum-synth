@@ -146,12 +146,12 @@ impl StereoBuffer {
         let sr = spec.sample_rate as f32;
         let ch = spec.channels.max(1) as usize;
         let samples: Vec<f32> = match spec.sample_format {
-            hound::SampleFormat::Float => reader
-                .samples::<f32>()
-                .map(|s| s.unwrap_or(0.0))
-                .collect(),
+            hound::SampleFormat::Float => {
+                reader.samples::<f32>().map(|s| s.unwrap_or(0.0)).collect()
+            }
             hound::SampleFormat::Int => {
-                let scale = 1.0 / ((1i64 << (spec.bits_per_sample.saturating_sub(1))) as f32).max(1.0);
+                let scale =
+                    1.0 / ((1i64 << (spec.bits_per_sample.saturating_sub(1))) as f32).max(1.0);
                 reader
                     .samples::<i32>()
                     .map(|s| s.unwrap_or(0) as f32 * scale)
@@ -178,7 +178,12 @@ impl StereoBuffer {
 /// Trait implemented by any target synthesizer patch we want to probe, clone, or benchmark.
 pub trait TargetOracle: Send + Sync {
     fn name(&self) -> &str;
-    fn render(&self, sample_rate: f32, total_frames: usize, events: &[MidiEvent]) -> Result<StereoBuffer, String>;
+    fn render(
+        &self,
+        sample_rate: f32,
+        total_frames: usize,
+        events: &[MidiEvent],
+    ) -> Result<StereoBuffer, String>;
 
     /// Renders at an explicit host transport tempo in BPM (used to detect tempo-synced LFOs/delays).
     /// Oracles without host transport tempo fall back to `render`.
@@ -215,7 +220,12 @@ impl TargetOracle for SimulacrumNativeOracle {
         &self.patch.name
     }
 
-    fn render(&self, sample_rate: f32, total_frames: usize, events: &[MidiEvent]) -> Result<StereoBuffer, String> {
+    fn render(
+        &self,
+        sample_rate: f32,
+        total_frames: usize,
+        events: &[MidiEvent],
+    ) -> Result<StereoBuffer, String> {
         let mut engine = SimulacrumEngine::new(sample_rate);
         engine.load_patch(self.patch.clone());
 
@@ -335,8 +345,16 @@ impl TargetOracle for WebAbiSharedLibOracle {
         &self.label
     }
 
-    fn render(&self, sample_rate: f32, total_frames: usize, events: &[MidiEvent]) -> Result<StereoBuffer, String> {
-        let guard = self.vtable.lock().map_err(|_| "Mutex poisoned".to_string())?;
+    fn render(
+        &self,
+        sample_rate: f32,
+        total_frames: usize,
+        events: &[MidiEvent],
+    ) -> Result<StereoBuffer, String> {
+        let guard = self
+            .vtable
+            .lock()
+            .map_err(|_| "Mutex poisoned".to_string())?;
         unsafe {
             let block_size = (guard.get_block_size)().max(1) as usize;
             let handle = (guard.create)(sample_rate);
@@ -359,7 +377,10 @@ impl TargetOracle for WebAbiSharedLibOracle {
                         CStr::from_ptr(err_ptr).to_string_lossy().into_owned()
                     };
                     (guard.destroy)(handle);
-                    return Err(format!("wasm_synth_load_preset failed on {}: {msg}", self.label));
+                    return Err(format!(
+                        "wasm_synth_load_preset failed on {}: {msg}",
+                        self.label
+                    ));
                 }
             }
 
@@ -415,7 +436,12 @@ impl TargetOracle for CommandPluginOracle {
         true
     }
 
-    fn render(&self, sample_rate: f32, total_frames: usize, events: &[MidiEvent]) -> Result<StereoBuffer, String> {
+    fn render(
+        &self,
+        sample_rate: f32,
+        total_frames: usize,
+        events: &[MidiEvent],
+    ) -> Result<StereoBuffer, String> {
         self.render_with_bpm(sample_rate, total_frames, 120.0, events)
     }
 
@@ -446,7 +472,12 @@ impl TargetOracle for CommandPluginOracle {
             .arg(format!("{}", sample_rate.round() as u32))
             .arg(format!("{total_frames}"))
             .status()
-            .map_err(|e| format!("Failed running external plugin host {}: {e}", self.program.display()))?;
+            .map_err(|e| {
+                format!(
+                    "Failed running external plugin host {}: {e}",
+                    self.program.display()
+                )
+            })?;
 
         let _ = std::fs::remove_file(&ev_path);
         if !status.success() {

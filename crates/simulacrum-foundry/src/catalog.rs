@@ -30,7 +30,8 @@ pub fn classify_sands_category(
     patch_name: &str,
     forensics: &ProbeForensics,
 ) -> SandsPresetCategory {
-    if let Some(meta_cat) = match_metadata_to_sands_category(raw_category, folder_hint, patch_name) {
+    if let Some(meta_cat) = match_metadata_to_sands_category(raw_category, folder_hint, patch_name)
+    {
         return meta_cat;
     }
 
@@ -114,11 +115,7 @@ pub fn detect_register_eligibility(
 
     let rms = forensics.register_rms; // [C2=36, C3=48, C4=60, C5=72]
     let harm = forensics.register_harmonicity;
-    let peak_rms = rms
-        .iter()
-        .copied()
-        .fold(0.0f32, f32::max)
-        .max(1e-5);
+    let peak_rms = rms.iter().copied().fold(0.0f32, f32::max).max(1e-5);
 
     let cutoff = category.midi_cutoff();
     // Aggregate representative Low (< cutoff) and Hi (>= cutoff) probe energy & harmonicity
@@ -270,7 +267,11 @@ pub fn compute_acoustic_fingerprint(session: &ProbeSession) -> String {
         for bit in 0..64 {
             let byte = proj[bit / 4];
             let shift = (bit % 4) * 2;
-            let sign = if ((byte >> shift) & 1) == 1 { 1.0 } else { -1.0 };
+            let sign = if ((byte >> shift) & 1) == 1 {
+                1.0
+            } else {
+                -1.0
+            };
             bit_acc[bit] += centered * sign;
         }
     }
@@ -358,13 +359,20 @@ pub fn attach_sands_provenance(
     raw_preset_bytes: &[u8],
     session: &ProbeSession,
 ) -> PatchProvenance {
-    let sands_category =
-        classify_sands_category(raw_category, folder_hint, raw_original_name, &session.forensics);
+    let sands_category = classify_sands_category(
+        raw_category,
+        folder_hint,
+        raw_original_name,
+        &session.forensics,
+    );
     let role = sands_category.instrument_role().to_string();
     let source_synth_id = canonicalize_synth_id(synth_name);
     let source_synth_hash = compute_synth_id_hash(&source_synth_id);
-    let signature_sha256 =
-        compute_patch_signature_sha256(&source_synth_hash, sands_category.as_str(), raw_original_name);
+    let signature_sha256 = compute_patch_signature_sha256(
+        &source_synth_hash,
+        sands_category.as_str(),
+        raw_original_name,
+    );
     let source_sha256 = compute_source_preset_sha256(&source_synth_id, raw_preset_bytes);
     let acoustic_fingerprint = compute_acoustic_fingerprint(session);
 
@@ -523,8 +531,8 @@ pub fn compute_style_vector_hex(patch: &PatchSpec, acoustic_fp: &str) -> String 
     let res_norm = patch.filter.resonance.clamp(0.0, 1.0);
     let fenv_norm = ((patch.filter.env_mod_octaves.clamp(-4.0, 4.0) + 4.0) / 8.0).clamp(0.0, 1.0);
     let lfo_vib = (patch.lfo.pitch_vibrato_cents.abs() / 50.0).clamp(0.0, 1.0);
-    let lfo_mod =
-        (patch.lfo.amp_tremolo.abs() * 2.0 + patch.filter.lfo_mod_octaves.abs() * 0.5).clamp(0.0, 1.0);
+    let lfo_mod = (patch.lfo.amp_tremolo.abs() * 2.0 + patch.filter.lfo_mod_octaves.abs() * 0.5)
+        .clamp(0.0, 1.0);
 
     let curve_nonlin = (patch.waveshaper.curve[12] - 0.5).abs();
     let ws_term = (patch.waveshaper.mix
@@ -538,7 +546,11 @@ pub fn compute_style_vector_hex(patch: &PatchSpec, acoustic_fp: &str) -> String 
         VoiceGeneratorSpec::Wavetable(wt) => (wt.unison_detune_cents, wt.stereo_spread),
         VoiceGeneratorSpec::VirtualAnalog(va) => (va.unison_detune_cents, va.stereo_spread),
         VoiceGeneratorSpec::FmOperators(_) => (0.0, 0.15),
-        VoiceGeneratorSpec::HybridWtVa { wavetable, va, va_mix } => {
+        VoiceGeneratorSpec::HybridWtVa {
+            wavetable,
+            va,
+            va_mix,
+        } => {
             let m = va_mix.clamp(0.0, 1.0);
             (
                 wavetable.unison_detune_cents * (1.0 - m) + va.unison_detune_cents * m,
@@ -548,8 +560,8 @@ pub fn compute_style_vector_hex(patch: &PatchSpec, acoustic_fp: &str) -> String 
     };
     let detune = (detune_cents / 40.0).clamp(0.0, 1.0);
     let width = stereo_spread.clamp(0.0, 1.0);
-    let noise =
-        (patch.transient.sustain_noise_level * 2.5 + patch.transient.attack_burst_level).clamp(0.0, 1.0);
+    let noise = (patch.transient.sustain_noise_level * 2.5 + patch.transient.attack_burst_level)
+        .clamp(0.0, 1.0);
     let reverb_chorus = (0.5 * patch.fx.reverb_mix + 0.5 * patch.fx.chorus_mix).clamp(0.0, 1.0);
 
     let vals = [
@@ -646,8 +658,12 @@ impl FoundryCatalogLedger {
         }
         let txt = std::fs::read_to_string(&manifest_path)
             .map_err(|e| format!("Failed reading {}: {e}", manifest_path.display()))?;
-        let manifest: WebPresetManifest = serde_json::from_str(&txt)
-            .map_err(|e| format!("Invalid preset-manifest.json in {}: {e}", manifest_path.display()))?;
+        let manifest: WebPresetManifest = serde_json::from_str(&txt).map_err(|e| {
+            format!(
+                "Invalid preset-manifest.json in {}: {e}",
+                manifest_path.display()
+            )
+        })?;
 
         let mut ledger = Self::new();
         for e in manifest.presets {
@@ -762,10 +778,9 @@ impl FoundryCatalogLedger {
         mut patch: PatchSpec,
         qa_verdict: QaGateVerdict,
     ) -> Result<PathBuf, String> {
-        let prov = patch
-            .provenance
-            .clone()
-            .ok_or_else(|| "PatchSpec missing PatchProvenance before catalog insertion".to_string())?;
+        let prov = patch.provenance.clone().ok_or_else(|| {
+            "PatchSpec missing PatchProvenance before catalog insertion".to_string()
+        })?;
 
         let file_stem = preset_id.replace('/', "__");
         let rel_patch_path = format!("patches/{file_stem}.json");
@@ -899,7 +914,10 @@ pub fn discover_preset_files(
     allowed_exts: &[String],
 ) -> Result<Vec<DiscoveredPresetMeta>, String> {
     if !bank_dir.exists() {
-        return Err(format!("Preset bank directory does not exist: {}", bank_dir.display()));
+        return Err(format!(
+            "Preset bank directory does not exist: {}",
+            bank_dir.display()
+        ));
     }
     let mut paths = Vec::new();
     collect_files_recursive(bank_dir, allowed_exts, &mut paths)?;
@@ -916,8 +934,8 @@ pub fn discover_preset_files(
                     .to_string_lossy()
                     .trim()
                     .to_ascii_lowercase();
-                let stripped = seg
-                    .trim_start_matches(|c: char| c.is_ascii_digit() || c == '.' || c == ' ');
+                let stripped =
+                    seg.trim_start_matches(|c: char| c.is_ascii_digit() || c == '.' || c == ' ');
                 matches!(
                     stripped,
                     "template" | "templates" | "tutorial" | "tutorials" | "midi programs"
@@ -991,7 +1009,10 @@ fn collect_files_recursive(
             collect_files_recursive(&path, allowed_exts, out)?;
             continue;
         }
-        let Some(ext) = path.extension().map(|e| e.to_string_lossy().to_ascii_lowercase()) else {
+        let Some(ext) = path
+            .extension()
+            .map(|e| e.to_string_lossy().to_ascii_lowercase())
+        else {
             continue;
         };
         if !allowed_exts.iter().any(|a| a == &ext) {
@@ -1049,7 +1070,8 @@ fn extract_embedded_preset_hints(path: &Path, fallback_stem: &str) -> (String, S
 
     // Native Instruments `.nksf` RIFF `NISI` chunk contains readable category keywords
     if ext == "nksf" && bytes.len() > 32 && &bytes[0..4] == b"RIFF" {
-        let head_ascii = String::from_utf8_lossy(&bytes[..bytes.len().min(2048)]).to_ascii_lowercase();
+        let head_ascii =
+            String::from_utf8_lossy(&bytes[..bytes.len().min(2048)]).to_ascii_lowercase();
         let ni_cat = [
             ("808", "808s"),
             ("synth bass", "Basses"),
@@ -1117,9 +1139,7 @@ fn extract_xml_attr(haystack: &str, needle: &str) -> Option<String> {
 fn prettify_stem(stem: &str) -> String {
     let mut s = stem.trim().to_string();
     // Strip internal `-sas-low` / `-sas-hi` export suffixes from curated Surge XT filenames
-    for suf in [
-        "-sas-low", "-sas-hi", "_sas_low", "_sas_hi", "-sas", "_sas",
-    ] {
+    for suf in ["-sas-low", "-sas-hi", "_sas_low", "_sas_hi", "-sas", "_sas"] {
         if s.to_ascii_lowercase().ends_with(suf) {
             let cut = s.len() - suf.len();
             s.truncate(cut);
@@ -1376,12 +1396,14 @@ where
                     rel_display
                 );
                 report.skipped_acoustic_duplicate += 1;
-                report.items.push(CrawlItemOutcome::SkippedAcousticDuplicate {
-                    source_path: rel_display,
-                    matched_preset_id: matched,
-                    erb_diff_db: diff_db,
-                    acoustic_fingerprint: candidate_afp,
-                });
+                report
+                    .items
+                    .push(CrawlItemOutcome::SkippedAcousticDuplicate {
+                        source_path: rel_display,
+                        matched_preset_id: matched,
+                        erb_diff_db: diff_db,
+                        acoustic_fingerprint: candidate_afp,
+                    });
                 continue;
             }
         }
@@ -1423,12 +1445,8 @@ where
             population: 16,
             polish_steps: 2,
         };
-        let (mut compiled_patch, mut comp_rep) = compile_patch_from_probes(
-            &unique_name,
-            sands_cat.as_str(),
-            &session,
-            base_cfg,
-        );
+        let (mut compiled_patch, mut comp_rep) =
+            compile_patch_from_probes(&unique_name, sands_cat.as_str(), &session, base_cfg);
         let mut qa = verify_compiled_on_sequence(
             &compiled_patch,
             opts.sample_rate,
@@ -1453,12 +1471,8 @@ where
                 population: 16,
                 polish_steps: 2,
             };
-            let (retry_patch, retry_rep) = compile_patch_from_probes(
-                &unique_name,
-                sands_cat.as_str(),
-                &session,
-                retry_cfg,
-            );
+            let (retry_patch, retry_rep) =
+                compile_patch_from_probes(&unique_name, sands_cat.as_str(), &session, retry_cfg);
             let retry_qa = verify_compiled_on_sequence(
                 &retry_patch,
                 opts.sample_rate,
@@ -1504,7 +1518,7 @@ where
                 qa.clone(),
             )?;
             report.compiled_accepted += 1;
-            if report.compiled_accepted % 25 == 0 {
+            if report.compiled_accepted.is_multiple_of(25) {
                 ledger.write_manifests(out_library)?;
             }
             if retried && qa.passed {
@@ -1574,11 +1588,7 @@ fn verify_compiled_on_sequence(
     let clone_oracle = SimulacrumNativeOracle::new(patch.clone());
     match clone_oracle.render(sr, seq.total_frames, &seq.events) {
         Ok(buf) => {
-            let finite = buf
-                .left
-                .iter()
-                .chain(&buf.right)
-                .all(|x| x.is_finite());
+            let finite = buf.left.iter().chain(&buf.right).all(|x| x.is_finite());
             let rms = buf.rms();
             let peak = buf.peak();
             let metrics = analyzer.compare(target_prep, &buf);
@@ -1607,8 +1617,11 @@ fn write_ab_showcase_pair(
     seq: &MusicalSequence,
 ) -> Result<(), String> {
     std::fs::create_dir_all(ab_dir).map_err(|e| e.to_string())?;
-    let clone_buf =
-        SimulacrumNativeOracle::new(compiled_patch.clone()).render(sr, seq.total_frames, &seq.events)?;
+    let clone_buf = SimulacrumNativeOracle::new(compiled_patch.clone()).render(
+        sr,
+        seq.total_frames,
+        &seq.events,
+    )?;
     let gap = (0.5 * sr) as usize;
     let mut left = Vec::with_capacity(target_buf.len() + gap + clone_buf.len());
     let mut right = Vec::with_capacity(target_buf.len() + gap + clone_buf.len());
@@ -1675,7 +1688,10 @@ pub fn merge_staged_libraries(
 
         for entry in manifest.presets {
             rep.entries_examined += 1;
-            if ledger.find_exact_source_duplicate(&entry.source_sha256).is_some() {
+            if ledger
+                .find_exact_source_duplicate(&entry.source_sha256)
+                .is_some()
+            {
                 rep.skipped_exact_source_sha += 1;
                 continue;
             }
@@ -1735,11 +1751,10 @@ mod tests {
     use simulacrum_core::SimulacrumEngine;
 
     #[test]
-    fn two_tier_dedup_catches_byte_and_acoustic_duplicates_and_disambiguates_same_name_distinct_patches() {
-        let tmp_dir = std::env::temp_dir().join(format!(
-            "simulacrum_catalog_test_{}",
-            std::process::id()
-        ));
+    fn two_tier_dedup_catches_byte_and_acoustic_duplicates_and_disambiguates_same_name_distinct_patches(
+    ) {
+        let tmp_dir =
+            std::env::temp_dir().join(format!("simulacrum_catalog_test_{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&tmp_dir);
 
         // Build two genuinely distinct Serum bass sounds that both happen to be named "Reese"!
@@ -1770,11 +1785,20 @@ mod tests {
         let afp_a1 = compute_acoustic_fingerprint(&session_a);
         assert!(ledger.find_acoustic_duplicate("Serum", &afp_a1).is_none());
 
-        let cat_a = classify_sands_category("Polysynth", "Serum/BA - Alpha", "Reese", &session_a.forensics);
+        let cat_a = classify_sands_category(
+            "Polysynth",
+            "Serum/BA - Alpha",
+            "Reese",
+            &session_a.forensics,
+        );
         assert_eq!(cat_a, SandsPresetCategory::Basses);
-        let (name_a, id_a) = ledger.allocate_unique_name_and_id(&sha_a1, cat_a, "Reese", Some("Pack Alpha"));
+        let (name_a, id_a) =
+            ledger.allocate_unique_name_and_id(&sha_a1, cat_a, "Reese", Some("Pack Alpha"));
         assert_eq!(name_a, "Reese");
-        assert!(id_a.starts_with("sim_"), "expected obfuscated sim_ hash id, got {id_a}");
+        assert!(
+            id_a.starts_with("sim_"),
+            "expected obfuscated sim_ hash id, got {id_a}"
+        );
         reese_a.name = name_a;
         attach_sands_provenance(
             &mut reese_a,
@@ -1870,10 +1894,20 @@ mod tests {
         );
         for entry in std::fs::read_dir(tmp_dir.join("patches")).unwrap() {
             let path = entry.unwrap().path();
-            let fname = path.file_name().unwrap().to_string_lossy().to_ascii_lowercase();
-            assert!(!fname.contains("serum"), "patch filename must be obfuscated: {fname}");
+            let fname = path
+                .file_name()
+                .unwrap()
+                .to_string_lossy()
+                .to_ascii_lowercase();
+            assert!(
+                !fname.contains("serum"),
+                "patch filename must be obfuscated: {fname}"
+            );
             let body = std::fs::read_to_string(&path).unwrap().to_ascii_lowercase();
-            assert!(!body.contains("serum"), "patch JSON must never expose source synth name");
+            assert!(
+                !body.contains("serum"),
+                "patch JSON must never expose source synth name"
+            );
         }
 
         let _ = std::fs::remove_dir_all(&tmp_dir);
@@ -1881,10 +1915,8 @@ mod tests {
 
     #[test]
     fn batch_crawler_end_to_end_incremental_reimport_and_same_name_disambiguation() {
-        let root = std::env::temp_dir().join(format!(
-            "simulacrum_crawl_e2e_{}",
-            std::process::id()
-        ));
+        let root =
+            std::env::temp_dir().join(format!("simulacrum_crawl_e2e_{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
         let bank_dir = root.join("serum_banks");
         let out_lib = root.join("library");

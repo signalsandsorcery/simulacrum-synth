@@ -6,6 +6,11 @@
 //! - `sas-app/src/music-engine/services/note-range-analyzer.ts` (`ROLE_CUTOFFS`, `NON_SPLIT_ROLES` — 44 Desktop buckets)
 //! - `sas-app/src/music-engine/constants/instrument-classification.ts` (`PRESET_CATEGORY_TO_INSTRUMENT` — Web/track `role`)
 
+use alloc::borrow::ToOwned;
+use alloc::format;
+use alloc::string::{String, ToString};
+use alloc::vec;
+use alloc::vec::Vec;
 use serde::{Deserialize, Serialize};
 
 /// The 24 official Signals & Sorcery base preset categories (`OFFICIAL_PRESET_CATEGORIES`).
@@ -130,11 +135,11 @@ impl SandsPresetCategory {
     /// MIDI note cutoff separating `-Low` (`< cutoff`) from `-Hi` (`>= cutoff`), matching `ROLE_CUTOFFS`.
     pub const fn midi_cutoff(self) -> u8 {
         match self {
-            Self::Basses => 41,                  // F2
-            Self::Drones => 48,                  // C3
-            Self::Pads => 66,                    // F#4
-            Self::Bells | Self::Mallets => 72,   // C5
-            _ => 60,                             // C4
+            Self::Basses => 41,                // F2
+            Self::Drones => 48,                // C3
+            Self::Pads => 66,                  // F#4
+            Self::Bells | Self::Mallets => 72, // C5
+            _ => 60,                           // C4
         }
     }
 
@@ -323,7 +328,9 @@ pub fn sanitize_public_patch_name(raw_name: &str) -> String {
         ("Surge", "Wave"),
         ("Vital", "Spectral"),
     ] {
-        if s.to_ascii_lowercase().contains(&needle.to_ascii_lowercase()) {
+        if s.to_ascii_lowercase()
+            .contains(&needle.to_ascii_lowercase())
+        {
             s = replace_case_insensitive(&s, needle, repl);
         }
     }
@@ -496,19 +503,18 @@ fn match_commercial_prefix(text: &str) -> Option<(SandsPresetCategory, bool)> {
     }
 }
 
-fn match_single_category_token(raw: &str, allow_generic_synth: bool) -> Option<SandsPresetCategory> {
-    let norm = raw
-        .trim()
-        .to_ascii_lowercase()
-        .replace(['_', '-'], " ");
+fn match_single_category_token(
+    raw: &str,
+    allow_generic_synth: bool,
+) -> Option<SandsPresetCategory> {
+    let norm = raw.trim().to_ascii_lowercase().replace(['_', '-'], " ");
     let base = norm
         .strip_suffix(" hi")
         .or_else(|| norm.strip_suffix(" low"))
         .unwrap_or(&norm)
         .trim();
     // Strip leading u-he / Diva numbered folder prefixes like "1 Bass", "2 Leads", "5 Sequences"
-    let base = base
-        .trim_start_matches(|c: char| c.is_ascii_digit() || c == '.' || c == ' ');
+    let base = base.trim_start_matches(|c: char| c.is_ascii_digit() || c == '.' || c == ' ');
     if base.is_empty() {
         return None;
     }
@@ -528,11 +534,21 @@ fn match_single_category_token(raw: &str, allow_generic_synth: bool) -> Option<S
             Some(SandsPresetCategory::Brass)
         }
         "drone" | "drones" => Some(SandsPresetCategory::Drones),
-        "fx" | "sfx" | "effect" | "effects" | "fx & hits" | "experiment" | "experimental"
-        | "experimental fx (a h)" | "experimental fx (i z)" | "second nature fx"
-        | "sound effects" | "riser" | "risers" | "impacts" | "sweeps" => {
-            Some(SandsPresetCategory::FX)
-        }
+        "fx"
+        | "sfx"
+        | "effect"
+        | "effects"
+        | "fx & hits"
+        | "experiment"
+        | "experimental"
+        | "experimental fx (a h)"
+        | "experimental fx (i z)"
+        | "second nature fx"
+        | "sound effects"
+        | "riser"
+        | "risers"
+        | "impacts"
+        | "sweeps" => Some(SandsPresetCategory::FX),
         "guitar" | "guitars" => Some(SandsPresetCategory::Guitars),
         "hat" | "hats" | "hihat" | "hihats" | "hi hat" | "hi hats" => {
             Some(SandsPresetCategory::Hats)
@@ -622,7 +638,9 @@ fn match_keywords_in_phrase(phrase: &str) -> Option<SandsPresetCategory> {
     ]) {
         return Some(SandsPresetCategory::Mallets);
     }
-    if has_word(&["bell", "bells", "chime", "chimes", "tubular", "carillon", "gong"]) {
+    if has_word(&[
+        "bell", "bells", "chime", "chimes", "tubular", "carillon", "gong",
+    ]) {
         return Some(SandsPresetCategory::Bells);
     }
     if has_word(&[
@@ -639,31 +657,67 @@ fn match_keywords_in_phrase(phrase: &str) -> Option<SandsPresetCategory> {
     ]) {
         return Some(SandsPresetCategory::Keys);
     }
-    if has_word(&["organ", "organs", "drawbar", "hammond", "leslie", "b3", "gammond"]) {
+    if has_word(&[
+        "organ", "organs", "drawbar", "hammond", "leslie", "b3", "gammond",
+    ]) {
         return Some(SandsPresetCategory::Organs);
     }
     if has_word(&["piano", "pianos", "grand", "upright"]) && !has_word(&["bass", "ep"]) {
         return Some(SandsPresetCategory::Pianos);
     }
-    if has_word(&["guitar", "guitars", "strat", "nylon", "banjo", "mandolin", "sitar"]) {
+    if has_word(&[
+        "guitar", "guitars", "strat", "nylon", "banjo", "mandolin", "sitar",
+    ]) {
         return Some(SandsPresetCategory::Guitars);
     }
-    if has_word(&["brass", "trumpet", "horn", "horns", "trombone", "tuba", "fanfare"]) {
+    if has_word(&[
+        "brass", "trumpet", "horn", "horns", "trombone", "tuba", "fanfare",
+    ]) {
         return Some(SandsPresetCategory::Brass);
     }
-    if has_word(&["flute", "clarinet", "oboe", "bassoon", "sax", "saxophone", "recorder", "panflute", "wind", "winds"]) {
+    if has_word(&[
+        "flute",
+        "clarinet",
+        "oboe",
+        "bassoon",
+        "sax",
+        "saxophone",
+        "recorder",
+        "panflute",
+        "wind",
+        "winds",
+    ]) {
         return Some(SandsPresetCategory::Winds);
     }
-    if has_word(&["violin", "viola", "cello", "contrabass", "strings", "string", "solina", "orchestra"]) {
+    if has_word(&[
+        "violin",
+        "viola",
+        "cello",
+        "contrabass",
+        "strings",
+        "string",
+        "solina",
+        "orchestra",
+    ]) {
         return Some(SandsPresetCategory::Strings);
     }
-    if has_word(&["choir", "vocal", "vocals", "vox", "voice", "formant", "soprano", "tenor"]) {
+    if has_word(&[
+        "choir", "vocal", "vocals", "vox", "voice", "formant", "soprano", "tenor",
+    ]) {
         return Some(SandsPresetCategory::Vocals);
     }
     if has_word(&["bass", "basses", "bassline", "sub", "reese", "slap"]) {
         return Some(SandsPresetCategory::Basses);
     }
-    if has_word(&["pluck", "plucks", "plucked", "harp", "koto", "pizz", "pizzicato"]) {
+    if has_word(&[
+        "pluck",
+        "plucks",
+        "plucked",
+        "harp",
+        "koto",
+        "pizz",
+        "pizzicato",
+    ]) {
         return Some(SandsPresetCategory::Plucks);
     }
     if has_word(&["soundscape", "soundscapes"]) {
@@ -678,10 +732,29 @@ fn match_keywords_in_phrase(phrase: &str) -> Option<SandsPresetCategory> {
     if has_word(&["pad", "pads", "lush", "ensemble"]) {
         return Some(SandsPresetCategory::Pads);
     }
-    if has_word(&["riser", "downlifter", "sweep", "impact", "whoosh", "zap", "laser", "sfx", "fx"]) {
+    if has_word(&[
+        "riser",
+        "downlifter",
+        "sweep",
+        "impact",
+        "whoosh",
+        "zap",
+        "laser",
+        "sfx",
+        "fx",
+    ]) {
         return Some(SandsPresetCategory::FX);
     }
-    if has_word(&["perc", "percussion", "bongo", "conga", "tom", "shaker", "drum", "kit"]) {
+    if has_word(&[
+        "perc",
+        "percussion",
+        "bongo",
+        "conga",
+        "tom",
+        "shaker",
+        "drum",
+        "kit",
+    ]) {
         return Some(SandsPresetCategory::Percussion);
     }
     if has_word(&["rhythm", "rhythms"]) {
@@ -732,8 +805,8 @@ impl Sha256 {
     pub const fn new() -> Self {
         Self {
             state: [
-                0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
-                0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19,
+                0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab,
+                0x5be0cd19,
             ],
             buf: [0u8; 64],
             buf_len: 0,
@@ -884,7 +957,10 @@ mod tests {
         assert_eq!(ALL_SANDS_CATEGORIES.len(), 24);
         let both = [RegisterRange::Low, RegisterRange::Hi];
         for cat in ALL_SANDS_CATEGORIES {
-            assert_eq!(cat.desktop_categories(&both), vec![cat.as_str().to_string()]);
+            assert_eq!(
+                cat.desktop_categories(&both),
+                vec![cat.as_str().to_string()]
+            );
         }
     }
 
@@ -918,7 +994,11 @@ mod tests {
         );
         // u-he Diva hierarchical `Main:Sub` embedded category tags
         assert_eq!(
-            match_metadata_to_sands_category("Bass:Analogue, Bass:Plucks", "1 BASS", "MK Bass In Tube"),
+            match_metadata_to_sands_category(
+                "Bass:Analogue, Bass:Plucks",
+                "1 BASS",
+                "MK Bass In Tube"
+            ),
             Some(SandsPresetCategory::Basses)
         );
         assert_eq!(

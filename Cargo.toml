@@ -13,8 +13,8 @@ license = "MIT"
 repository = "https://github.com/signalsandsorcery/simulacrum-synth"
 
 [workspace.dependencies]
-serde = { version = "1.0", features = ["derive"] }
-serde_json = "1.0"
+serde = { version = "1.0", default-features = false, features = ["alloc", "derive"] }
+serde_json = { version = "1.0", default-features = false, features = ["alloc"] }
 rustfft = "6.2"
 rayon = "1.10"
 libloading = "0.8"

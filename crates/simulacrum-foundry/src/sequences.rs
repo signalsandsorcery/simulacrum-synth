@@ -16,7 +16,7 @@ pub struct MusicalSequence {
 /// 1. Held-out TB-303 style Acid Bassline (130 BPM, 16th-note groove across C2..D#3 with overlapping slides & >100 accents).
 pub fn acid_bassline_sequence(sr: f32) -> MusicalSequence {
     let step = ((60.0 / 130.0 / 4.0) * sr) as usize; // ~115 ms per 16th note
-    // (step_idx, note, velocity, gate_steps_fraction_x100) -> >100 gate overlaps next step (= 303 slide!)
+                                                     // (step_idx, note, velocity, gate_steps_fraction_x100) -> >100 gate overlaps next step (= 303 slide!)
     let pattern: &[(usize, u8, u8, usize)] = &[
         (0, 36, 118, 55),  // C2 Accented staccato
         (1, 36, 82, 55),   // C2 normal
@@ -55,10 +55,20 @@ pub fn acid_bassline_sequence(sr: f32) -> MusicalSequence {
 pub fn poly_chord_progression(sr: f32) -> MusicalSequence {
     let ms = |m: f32| ((m * 0.001) * sr) as usize;
     let chords: &[(&[u8], &[u8], f32, f32)] = &[
-        (&[48, 55, 58, 62, 67], &[86, 82, 88, 94, 102], 0.0, 620.0),     // Cm9
-        (&[44, 51, 56, 60, 67], &[84, 80, 86, 92, 98], 700.0, 1320.0),   // Abmaj7
-        (&[41, 48, 56, 60, 63], &[90, 84, 88, 96, 106], 1400.0, 2020.0), // Fm7
-        (&[43, 50, 59, 62, 68], &[92, 88, 94, 100, 112], 2100.0, 2780.0), // G7b9
+        (&[48, 55, 58, 62, 67], &[86, 82, 88, 94, 102], 0.0, 620.0), // Cm9
+        (&[44, 51, 56, 60, 67], &[84, 80, 86, 92, 98], 700.0, 1320.0), // Abmaj7
+        (
+            &[41, 48, 56, 60, 63],
+            &[90, 84, 88, 96, 106],
+            1400.0,
+            2020.0,
+        ), // Fm7
+        (
+            &[43, 50, 59, 62, 68],
+            &[92, 88, 94, 100, 112],
+            2100.0,
+            2780.0,
+        ), // G7b9
     ];
 
     let mut events = Vec::new();
@@ -72,7 +82,8 @@ pub fn poly_chord_progression(sr: f32) -> MusicalSequence {
     }
     MusicalSequence {
         id: "poly_chords_sequence",
-        description: "4-chord polyphonic progression (Cm9 -> Abmaj7 -> Fm7 -> G7b9) with human voice stagger",
+        description:
+            "4-chord polyphonic progression (Cm9 -> Abmaj7 -> Fm7 -> G7b9) with human voice stagger",
         total_frames: ms(3250.0),
         events,
     }

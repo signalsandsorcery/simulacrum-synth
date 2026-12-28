@@ -1,7 +1,13 @@
 //! Core allocation-free DSP primitives for `simulacrum-core`.
 
-use std::f32::consts::TAU;
+use alloc::vec;
+use alloc::vec::Vec;
+use core::f32::consts::{FRAC_PI_2, PI, TAU};
 
+use crate::math::{
+    ceil_f32, cos_f64, exp_f32, floor_f32, ln_1p_f32, log2_f32, powf_f32, powf_f64, sin_f32,
+    sin_f64, sqrt_f32, sqrt_f64, tan_f32,
+};
 use crate::patch::{
     AdsrSpec, FilterSpec, FilterTopology, HarmonicFrame, MasterFxSpec, WaveshaperSpec,
     WAVESHAPER_POINTS,
@@ -24,12 +30,20 @@ pub fn clamp_sample_rate(sample_rate: f32) -> f32 {
 
 #[inline]
 fn flush_denormal_f32(x: f32) -> f32 {
-    if x.abs() < 1e-24 { 0.0 } else { x }
+    if x.abs() < 1e-24 {
+        0.0
+    } else {
+        x
+    }
 }
 
 #[inline]
 fn flush_denormal_f64(x: f64) -> f64 {
-    if x.abs() < 1e-24 { 0.0 } else { x }
+    if x.abs() < 1e-24 {
+        0.0
+    } else {
+        x
+    }
 }
 
 /// Fast rational `tanh` approximation smooth across `(-inf, +inf)`.
@@ -43,7 +57,75 @@ pub fn fast_tanh(x: f32) -> f32 {
 /// Converts MIDI note number (`69.0` = A4 = `440.0` Hz) to frequency in Hz.
 #[inline]
 pub fn midi_to_hz(note: f32) -> f32 {
-    440.0 * 2.0f32.powf((note - 69.0) * (1.0 / 12.0))
+    midi_to_hz_at(note, 440.0)
+}
+
+/// Converts fractional semitone position (`69.0` = A4) to frequency in Hz using `a4_hz` concert pitch.
+#[inline]
+pub fn midi_to_hz_at(note: f32, a4_hz: f32) -> f32 {
+    a4_hz * powf_f32(2.0, (note - 69.0) * (1.0 / 12.0))
+}
+
+/// 128-note microtonal tuning table (mapping MIDI key `0..128` to fractional semitones relative to key `69 = a4_hz`).
+///
+/// Compatible with Scala (`.scl`), MTS-ESP, and Runepact `HarmonicMap` microtonal layouts.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct TuningTable {
+    pub a4_hz: f32,
+    pub semitones: [f32; 128],
+}
+
+impl Default for TuningTable {
+    fn default() -> Self {
+        Self::equal_temperament(440.0)
+    }
+}
+
+impl TuningTable {
+    /// Standard 12-TET equal temperament anchored at `a4_hz` (e.g. `440.0`, `442.0`, `432.0` Hz).
+    #[must_use]
+    pub fn equal_temperament(a4_hz: f32) -> Self {
+        let a4 = if a4_hz.is_finite() {
+            a4_hz.clamp(100.0, 1_760.0)
+        } else {
+            440.0
+        };
+        let mut semitones = [0.0f32; 128];
+        let mut k = 0usize;
+        while k < 128 {
+            semitones[k] = k as f32;
+            k += 1;
+        }
+        Self {
+            a4_hz: a4,
+            semitones,
+        }
+    }
+
+    /// Builds a repeating octave scale from `degree_cents` (where `0.0` is `root_key`, repeating every `period_cents`, e.g. `1200.0`).
+    #[must_use]
+    pub fn from_scale_cents(
+        a4_hz: f32,
+        root_key: u8,
+        degree_cents: &[f32],
+        period_cents: f32,
+    ) -> Self {
+        if degree_cents.is_empty() || !period_cents.is_finite() || period_cents <= 0.0 {
+            return Self::equal_temperament(a4_hz);
+        }
+        let mut table = Self::equal_temperament(a4_hz);
+        let n_deg = degree_cents.len() as i32;
+        let root = i32::from(root_key.min(127));
+        let period_semi = period_cents * 0.01;
+        for k in 0..128i32 {
+            let rel = k - root;
+            let oct = rel.div_euclid(n_deg) as f32;
+            let deg = rel.rem_euclid(n_deg) as usize;
+            table.semitones[k as usize] =
+                (root as f32) + oct * period_semi + degree_cents[deg] * 0.01;
+        }
+        table
+    }
 }
 
 /// Deterministic xorshift32 PRNG for repeatable noise & analog voice drift.
@@ -52,7 +134,16 @@ pub struct Rng32(u32);
 
 impl Rng32 {
     pub const fn new(seed: u32) -> Self {
-        Self(if seed == 0 { 0x9E37_79B9 } else { seed })
+        // Avalanche small integer seeds via Murmur3/SplitMix32 mixer so seeds 1, 2, 3 decorrelate immediately.
+        let mut z = if seed == 0 {
+            0x9E37_79B9
+        } else {
+            seed.wrapping_add(0x9E37_79B9)
+        };
+        z = (z ^ (z >> 16)).wrapping_mul(0x85EB_CA6B);
+        z = (z ^ (z >> 13)).wrapping_mul(0xC2B2_AE35);
+        z ^= z >> 16;
+        Self(if z == 0 { 0x9E37_79B9 } else { z })
     }
 
     #[inline]
@@ -117,9 +208,9 @@ impl MipWavetableBank {
         for (fi, frame) in frames.iter().take(count).enumerate() {
             // Compute full-bandwidth normalization scale from mip 0 so all mip levels preserve perceived gain.
             let mut peak = 0.0f32;
-            for mip in 0..MAX_MIP_LEVELS {
+            for (mip, mip_table) in tables[fi].iter_mut().enumerate().take(MAX_MIP_LEVELS) {
                 let max_h = mip_max_harm[mip].min(frame.magnitudes.len());
-                for s in 0..WT_LEN {
+                for (s, cell) in mip_table.iter_mut().enumerate().take(WT_LEN) {
                     let base_theta = (s as f32) * (TAU / WT_LEN as f32);
                     let mut acc = 0.0f32;
                     for h_idx in 0..max_h {
@@ -129,18 +220,18 @@ impl MipWavetableBank {
                         }
                         let h = (h_idx + 1) as f32;
                         let ph = frame.phases.get(h_idx).copied().unwrap_or(0.0);
-                        acc += mag * (h * base_theta + ph).sin();
+                        acc += mag * sin_f32(h * base_theta + ph);
                     }
-                    tables[fi][mip][s] = acc;
+                    *cell = acc;
                     if mip == 0 && acc.abs() > peak {
                         peak = acc.abs();
                     }
                 }
             }
             let norm = if peak > 1e-5 { 1.0 / peak } else { 1.0 };
-            for mip in 0..MAX_MIP_LEVELS {
-                for s in 0..WT_LEN {
-                    tables[fi][mip][s] *= norm;
+            for mip_table in tables[fi].iter_mut().take(MAX_MIP_LEVELS) {
+                for cell in mip_table.iter_mut().take(WT_LEN) {
+                    *cell *= norm;
                 }
             }
         }
@@ -156,9 +247,9 @@ impl MipWavetableBank {
         // Choose mip level so highest harmonic stays safely below 0.45 * sample_rate.
         // At mip 0 (128 harmonics), safe when phase_inc <= 0.45 / 128 ~= 0.003515.
         let ratio = (phase_inc * (128.0 / 0.45)).max(1.0);
-        let mip = (ratio.log2().ceil() as usize).min(MAX_MIP_LEVELS - 1);
+        let mip = (ceil_f32(log2_f32(ratio)) as usize).min(MAX_MIP_LEVELS - 1);
 
-        let p = (phase - phase.floor()) * (WT_LEN as f32);
+        let p = (phase - floor_f32(phase)) * (WT_LEN as f32);
         let idx0 = (p as usize) & WT_MASK;
         let idx1 = (idx0 + 1) & WT_MASK;
         let frac = p - (p as usize as f32);
@@ -246,10 +337,11 @@ impl CurvedAdsr {
         match self.stage {
             EnvStage::Idle => 0.0,
             EnvStage::Attack => {
-                let atk_samples = ((spec.attack_ms.max(0.4) * 0.001) * self.sample_rate / rs).max(1.0);
+                let atk_samples =
+                    ((spec.attack_ms.max(0.4) * 0.001) * self.sample_rate / rs).max(1.0);
                 // Overshoot target slightly above 1.0 for authentic analog RC charging curve.
                 let target = 1.0 + curve * 0.35;
-                let coeff = 1.0 - (-2.2 / atk_samples).exp();
+                let coeff = 1.0 - exp_f32(-2.2 / atk_samples);
                 self.level += (target - self.level) * coeff;
                 if self.level >= 1.0 {
                     self.level = 1.0;
@@ -258,9 +350,10 @@ impl CurvedAdsr {
                 self.level
             }
             EnvStage::Decay => {
-                let dec_samples = ((spec.decay_ms.max(1.0) * 0.001) * self.sample_rate / rs).max(1.0);
+                let dec_samples =
+                    ((spec.decay_ms.max(1.0) * 0.001) * self.sample_rate / rs).max(1.0);
                 let time_const = 1.5 + (1.0 - curve) * 3.5;
-                let coeff = 1.0 - (-time_const / dec_samples).exp();
+                let coeff = 1.0 - exp_f32(-time_const / dec_samples);
                 let sus = spec.sustain.clamp(0.0, 1.0);
                 self.level += (sus - self.level) * coeff;
                 if (self.level - sus).abs() < 1e-4 {
@@ -274,15 +367,16 @@ impl CurvedAdsr {
                 let alpha = if (self.sample_rate - 48_000.0).abs() < 0.5 {
                     0.01
                 } else {
-                    1.0 - 0.99f32.powf(48_000.0 / self.sample_rate)
+                    1.0 - powf_f32(0.99, 48_000.0 / self.sample_rate)
                 };
                 self.level += (sus - self.level) * alpha;
                 self.level
             }
             EnvStage::Release => {
-                let rel_samples = ((spec.release_ms.max(1.5) * 0.001) * self.sample_rate / rs).max(1.0);
+                let rel_samples =
+                    ((spec.release_ms.max(1.5) * 0.001) * self.sample_rate / rs).max(1.0);
                 let time_const = 1.8 + (1.0 - curve) * 3.2;
-                let coeff = 1.0 - (-time_const / rel_samples).exp();
+                let coeff = 1.0 - exp_f32(-time_const / rel_samples);
                 self.level -= self.level * coeff;
                 if self.level < 1e-4 {
                     self.level = 0.0;
@@ -299,7 +393,8 @@ impl CurvedAdsr {
 #[inline]
 pub fn eval_waveshaper_curve(x: f32, curve: &[f32; WAVESHAPER_POINTS]) -> f32 {
     let s = x / (1.0 + x.abs());
-    let pos = ((s * 0.5 + 0.5) * ((WAVESHAPER_POINTS - 1) as f32)).clamp(0.0, (WAVESHAPER_POINTS - 1) as f32);
+    let pos = ((s * 0.5 + 0.5) * ((WAVESHAPER_POINTS - 1) as f32))
+        .clamp(0.0, (WAVESHAPER_POINTS - 1) as f32);
     let idx = (pos as usize).min(WAVESHAPER_POINTS - 2);
     let frac = pos - (idx as f32);
 
@@ -364,7 +459,7 @@ impl NonlinearWaveshaper {
 
         // 1-pole pre-shaper highpass (tightens sub-bass before heavy saturation, like 303 coupling cap)
         let hp_fc = spec.pre_hpf_hz.clamp(8.0, 450.0);
-        let hp_r = (-TAU * hp_fc / self.sample_rate).exp();
+        let hp_r = exp_f32(-TAU * hp_fc / self.sample_rate);
         let hp_out = hp_r * (self.pre_hp_y + input - self.pre_hp_x);
         self.pre_hp_x = input;
         self.pre_hp_y = hp_out;
@@ -376,7 +471,7 @@ impl NonlinearWaveshaper {
         // 2x linear oversampling through the nonlinear LUT + 1-pole post-shaper anti-fizz lowpass
         let os_sr = self.sample_rate * 2.0;
         let lp_fc = spec.post_lpf_hz.clamp(800.0, self.sample_rate * 0.46);
-        let lp_g = 1.0 - (-TAU * lp_fc / os_sr).exp();
+        let lp_g = 1.0 - exp_f32(-TAU * lp_fc / os_sr);
 
         let mid_x = 0.5 * (self.prev_in + hp_out);
         self.prev_in = hp_out;
@@ -388,7 +483,7 @@ impl NonlinearWaveshaper {
         self.post_lp += lp_g * (y_cur - self.post_lp);
 
         // Tight 20 Hz DC blocker after asymmetric waveshaping
-        let dc_r = (-TAU * 20.0 / self.sample_rate).exp();
+        let dc_r = exp_f32(-TAU * 20.0 / self.sample_rate);
         let wet = flush_denormal_f32(dc_r * (self.dc_y + self.post_lp - self.dc_x));
         self.pre_hp_y = flush_denormal_f32(self.pre_hp_y);
         self.post_lp = flush_denormal_f32(self.post_lp);
@@ -396,7 +491,7 @@ impl NonlinearWaveshaper {
         self.dc_y = wet;
 
         // Normalize gain gently when drive is high so loudness stays bounded before master_gain calibration
-        let norm = 1.0 / (1.0 + 0.15 * (drive - 1.0).max(0.0).ln_1p());
+        let norm = 1.0 / (1.0 + 0.15 * ln_1p_f32((drive - 1.0).max(0.0)));
         input * (1.0 - mix) + (wet * norm) * mix
     }
 }
@@ -450,12 +545,12 @@ impl VoiceFilter {
     fn tick_svf(&mut self, input: f32, cutoff_hz: f32, spec: &FilterSpec) -> f32 {
         let nyq = self.sample_rate * 0.46;
         let fc = cutoff_hz.clamp(20.0, nyq);
-        let g = (std::f32::consts::PI * fc / self.sample_rate).tan();
+        let g = tan_f32(PI * fc / self.sample_rate);
         let res = spec.resonance.clamp(0.0, 0.985);
         let k = 2.0 - 1.96 * res;
         let drive = spec.drive.clamp(0.5, 6.0);
 
-        let x = fast_tanh(input * drive) / drive.sqrt();
+        let x = fast_tanh(input * drive) / sqrt_f32(drive);
         let a1 = 1.0 / (1.0 + g * (g + k));
         let a2 = g * a1;
         let a3 = g * a2;
@@ -483,21 +578,27 @@ impl VoiceFilter {
 
     /// 2x-oversampled Zero-Delay-Feedback 4-pole nonlinear Ladder / Acid Diode filter.
     #[inline]
-    fn tick_ladder(&mut self, input: f32, cutoff_hz: f32, spec: &FilterSpec, diode_mode: bool) -> f32 {
+    fn tick_ladder(
+        &mut self,
+        input: f32,
+        cutoff_hz: f32,
+        spec: &FilterSpec,
+        diode_mode: bool,
+    ) -> f32 {
         let os_rate = self.sample_rate * 2.0;
         let fc = cutoff_hz.clamp(20.0, self.sample_rate * 0.45);
-        let g = (std::f32::consts::PI * fc / os_rate).tan();
+        let g = tan_f32(PI * fc / os_rate);
         let gg = g / (1.0 + g);
 
         let res = spec.resonance.clamp(0.0, 0.985);
         // 4-pole ladder self-oscillates near k = 4.0; diode ladder pushes higher Q with feedback HPF coupling.
         let k = if diode_mode {
-            res.powf(0.82) * 4.45
+            powf_f32(res, 0.82) * 4.45
         } else {
             res * 4.05
         };
         let drive = spec.drive.clamp(0.5, 10.0);
-        let fb_hp_alpha = 1.0 - (-TAU * 135.0 / os_rate).exp();
+        let fb_hp_alpha = 1.0 - exp_f32(-TAU * 135.0 / os_rate);
         let mut out = 0.0f32;
 
         for _ in 0..2 {
@@ -541,7 +642,11 @@ impl VoiceFilter {
             self.fb_lp = flush_denormal_f32(self.fb_lp);
 
             // Compensate ladder passband gain drop at high resonance when in diode/acid mode.
-            let comp = if diode_mode { 1.0 + 0.45 * res } else { 1.0 + 0.25 * res };
+            let comp = if diode_mode {
+                1.0 + 0.45 * res
+            } else {
+                1.0 + 0.25 * res
+            };
             out = y4 * comp;
         }
         out
@@ -571,11 +676,11 @@ impl Biquad {
             return;
         }
         let sr64 = f64::from(clamp_sample_rate(sr));
-        let a = 10.0f64.powf(f64::from(db) / 40.0);
-        let w0 = std::f64::consts::TAU * f64::from(freq).clamp(20.0, sr64 * 0.45) / sr64;
-        let cos_w = w0.cos();
-        let alpha = w0.sin() * 0.5 * std::f64::consts::SQRT_2;
-        let two_sqrt_a_alpha = 2.0 * a.sqrt() * alpha;
+        let a = powf_f64(10.0, f64::from(db) / 40.0);
+        let w0 = core::f64::consts::TAU * f64::from(freq).clamp(20.0, sr64 * 0.45) / sr64;
+        let cos_w = cos_f64(w0);
+        let alpha = sin_f64(w0) * 0.5 * core::f64::consts::SQRT_2;
+        let two_sqrt_a_alpha = 2.0 * sqrt_f64(a) * alpha;
 
         let a0 = (a + 1.0) + (a - 1.0) * cos_w + two_sqrt_a_alpha;
         self.b0 = (a * ((a + 1.0) - (a - 1.0) * cos_w + two_sqrt_a_alpha)) / a0;
@@ -591,10 +696,10 @@ impl Biquad {
             return;
         }
         let sr64 = f64::from(clamp_sample_rate(sr));
-        let a = 10.0f64.powf(f64::from(db) / 40.0);
-        let w0 = std::f64::consts::TAU * f64::from(freq).clamp(30.0, sr64 * 0.45) / sr64;
-        let cos_w = w0.cos();
-        let alpha = w0.sin() / (2.0 * f64::from(q).max(0.25));
+        let a = powf_f64(10.0, f64::from(db) / 40.0);
+        let w0 = core::f64::consts::TAU * f64::from(freq).clamp(30.0, sr64 * 0.45) / sr64;
+        let cos_w = cos_f64(w0);
+        let alpha = sin_f64(w0) / (2.0 * f64::from(q).max(0.25));
 
         let a0 = 1.0 + alpha / a;
         self.b0 = (1.0 + alpha * a) / a0;
@@ -610,11 +715,11 @@ impl Biquad {
             return;
         }
         let sr64 = f64::from(clamp_sample_rate(sr));
-        let a = 10.0f64.powf(f64::from(db) / 40.0);
-        let w0 = std::f64::consts::TAU * f64::from(freq).clamp(200.0, sr64 * 0.45) / sr64;
-        let cos_w = w0.cos();
-        let alpha = w0.sin() * 0.5 * std::f64::consts::SQRT_2;
-        let two_sqrt_a_alpha = 2.0 * a.sqrt() * alpha;
+        let a = powf_f64(10.0, f64::from(db) / 40.0);
+        let w0 = core::f64::consts::TAU * f64::from(freq).clamp(200.0, sr64 * 0.45) / sr64;
+        let cos_w = cos_f64(w0);
+        let alpha = sin_f64(w0) * 0.5 * core::f64::consts::SQRT_2;
+        let two_sqrt_a_alpha = 2.0 * sqrt_f64(a) * alpha;
 
         let a0 = (a + 1.0) - (a - 1.0) * cos_w + two_sqrt_a_alpha;
         self.b0 = (a * ((a + 1.0) + (a - 1.0) * cos_w + two_sqrt_a_alpha)) / a0;
@@ -729,9 +834,12 @@ impl MasterBus {
     }
 
     pub fn update_eq(&mut self, fx: &MasterFxSpec) {
-        self.eq_low.set_low_shelf(self.sample_rate, 160.0, fx.low_shelf_db);
-        self.eq_mid.set_peaking(self.sample_rate, fx.mid_peak_hz, 1.1, fx.mid_peak_db);
-        self.eq_high.set_high_shelf(self.sample_rate, 4200.0, fx.high_shelf_db);
+        self.eq_low
+            .set_low_shelf(self.sample_rate, 160.0, fx.low_shelf_db);
+        self.eq_mid
+            .set_peaking(self.sample_rate, fx.mid_peak_hz, 1.1, fx.mid_peak_db);
+        self.eq_high
+            .set_high_shelf(self.sample_rate, 4200.0, fx.high_shelf_db);
     }
 
     pub fn reset(&mut self) {
@@ -761,10 +869,12 @@ impl MasterBus {
             let dc_alpha = if (self.sample_rate - 48_000.0).abs() < 0.5 {
                 0.002
             } else {
-                1.0 - 0.998f32.powf(48_000.0 / self.sample_rate)
+                1.0 - powf_f32(0.998, 48_000.0 / self.sample_rate)
             };
-            self.drive_dc_l = flush_denormal_f32(self.drive_dc_l + dc_alpha * (wl - self.drive_dc_l));
-            self.drive_dc_r = flush_denormal_f32(self.drive_dc_r + dc_alpha * (wr - self.drive_dc_r));
+            self.drive_dc_l =
+                flush_denormal_f32(self.drive_dc_l + dc_alpha * (wl - self.drive_dc_l));
+            self.drive_dc_r =
+                flush_denormal_f32(self.drive_dc_r + dc_alpha * (wr - self.drive_dc_r));
             let dl = wl - self.drive_dc_l;
             let dr = wr - self.drive_dc_r;
             let m = fx.drive_mix.clamp(0.0, 1.0);
@@ -789,8 +899,8 @@ impl MasterBus {
                 self.chorus_phase -= 1.0;
             }
             let phase32 = self.chorus_phase as f32;
-            let mod_l = (phase32 * TAU).sin();
-            let mod_r = (phase32 * TAU + std::f32::consts::FRAC_PI_2).sin();
+            let mod_l = sin_f32(phase32 * TAU);
+            let mod_r = sin_f32(phase32 * TAU + FRAC_PI_2);
             let base_samps = 0.009 * self.sample_rate;
             let depth_samps = (fx.chorus_depth_ms.clamp(0.2, 12.0) * 0.001) * self.sample_rate;
 
@@ -803,8 +913,16 @@ impl MasterBus {
                 buf[i0] + frac * (buf[i1] - buf[i0])
             };
 
-            let cl = read_interp(&self.chorus_buf_l, self.chorus_idx, base_samps + mod_l * depth_samps);
-            let cr = read_interp(&self.chorus_buf_r, self.chorus_idx, base_samps + mod_r * depth_samps);
+            let cl = read_interp(
+                &self.chorus_buf_l,
+                self.chorus_idx,
+                base_samps + mod_l * depth_samps,
+            );
+            let cr = read_interp(
+                &self.chorus_buf_r,
+                self.chorus_idx,
+                base_samps + mod_r * depth_samps,
+            );
             self.chorus_idx = (self.chorus_idx + 1) & mask;
 
             let m = fx.chorus_mix.clamp(0.0, 1.0);
@@ -815,7 +933,8 @@ impl MasterBus {
         // 4. Stereo Ping-Pong Delay
         if fx.delay_mix > 1e-3 {
             let cap = self.delay_buf_l.len();
-            let d_samps = ((fx.delay_time_ms.clamp(20.0, 1000.0) * 0.001) * self.sample_rate) as usize;
+            let d_samps =
+                ((fx.delay_time_ms.clamp(20.0, 1000.0) * 0.001) * self.sample_rate) as usize;
             let d_clamped = d_samps.clamp(1, cap - 1);
             let r_idx = (self.delay_idx + cap - d_clamped) % cap;
             let dl = self.delay_buf_l[r_idx];
@@ -837,7 +956,7 @@ impl MasterBus {
             let damp = if (self.sample_rate - 48_000.0).abs() < 0.5 {
                 raw_damp
             } else {
-                raw_damp.powf(48_000.0 / self.sample_rate)
+                powf_f32(raw_damp, 48_000.0 / self.sample_rate)
             };
             for i in 0..4 {
                 let raw = self.fdn_bufs[i][self.fdn_idx[i]];

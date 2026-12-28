@@ -6,6 +6,10 @@ license.workspace = true
 repository.workspace = true
 description = "Composable zero-allocation Rust synthesizer engine for inverse-compiled PatchSpecs"
 
+[features]
+default = ["std"]
+std = ["serde/std", "serde_json/std"]
+
 [dependencies]
 serde.workspace = true
 serde_json.workspace = true

@@ -1,15 +1,20 @@
 //! Polyphonic & Monophonic-Legato Realtime Synthesizer Engine (`SimulacrumEngine`).
 //! Zero heap allocations occur inside `midi_event` or `process_block`.
 
-use std::f32::consts::TAU;
+use alloc::format;
+use alloc::string::{String, ToString};
+use alloc::vec;
+use alloc::vec::Vec;
+use core::f32::consts::TAU;
 
 use crate::dsp::{
-    clamp_sample_rate, fast_tanh, midi_to_hz, poly_blep, Biquad, CurvedAdsr, MasterBus,
-    MipWavetableBank, NonlinearWaveshaper, Rng32, VoiceFilter,
+    clamp_sample_rate, fast_tanh, midi_to_hz_at, poly_blep, Biquad, CurvedAdsr, MasterBus,
+    MipWavetableBank, NonlinearWaveshaper, Rng32, TuningTable, VoiceFilter,
 };
+use crate::math::{exp_f32, floor_f32, fract_f32, fract_f64, powf_f32, sin_f32, sqrt_f32};
 use crate::patch::{
-    AdsrSpec, FilterSpec, FilterTopology, FmGroupSpec, HarmonicFrame, PatchSpec,
-    VirtualAnalogSpec, VoiceGeneratorSpec, VoiceMode, WaveshaperSpec, WavetableSpec,
+    AdsrSpec, FilterSpec, FilterTopology, FmGroupSpec, HarmonicFrame, PatchSpec, VirtualAnalogSpec,
+    VoiceGeneratorSpec, VoiceMode, WaveshaperSpec, WavetableSpec,
 };
 
 pub const MAX_VOICES: usize = 16;
@@ -33,8 +38,10 @@ struct Voice {
     active: bool,
     held: bool,
     sustained: bool,
+    channel: u8,
     note: u8,
     velocity: f32,
+    poly_pressure: f32,
     is_accent: bool,
     age: u64,
 
@@ -74,8 +81,10 @@ impl Voice {
             active: false,
             held: false,
             sustained: false,
+            channel: 0,
             note: 60,
             velocity: 0.0,
+            poly_pressure: 0.0,
             is_accent: false,
             age: 0,
             current_note: 60.0,
@@ -97,7 +106,7 @@ impl Voice {
             accent_cap: 0.0,
             transient_env: 0.0,
             chirp_env: 0.0,
-            lfo_phase: (f64::from(seed) * 0.137).fract(),
+            lfo_phase: fract_f64(f64::from(seed) * 0.137),
             lfo_fade: 0.0,
             noise_bp: Biquad::default(),
             filter_l: VoiceFilter::new(sample_rate),
@@ -112,6 +121,7 @@ impl Voice {
         self.active = false;
         self.held = false;
         self.sustained = false;
+        self.poly_pressure = 0.0;
         self.accent_cap = 0.0;
         self.transient_env = 0.0;
         self.chirp_env = 0.0;
@@ -133,21 +143,35 @@ impl Voice {
         self.filter_r.set_sample_rate(sample_rate);
         self.shaper_l.set_sample_rate(sample_rate);
         self.shaper_r.set_sample_rate(sample_rate);
-        self.noise_bp.set_peaking(sample_rate, bandpass_hz, 1.4, 9.0);
+        self.noise_bp
+            .set_peaking(sample_rate, bandpass_hz, 1.4, 9.0);
+    }
+    fn reseed(&mut self, seed: u32) {
+        let mut rng = Rng32::new(seed);
+        self.analog_drift_semi = rng.next_f32() * 0.08;
+        self.rng = rng;
+        self.lfo_phase = fract_f64(f64::from(seed) * 0.137);
     }
 }
 
 /// Complete realtime-safe Simulacrum synthesizer instance.
 pub struct SimulacrumEngine {
     sample_rate: f32,
+    base_seed: u32,
     polyphony_limit: usize,
     patch: PatchSpec,
     wt_bank: MipWavetableBank,
+    tuning: TuningTable,
     voices: Vec<Voice>,
-    mono_stack: [(u8, u8); 16],
+    mono_stack: [(u8, u8, u8); 16],
     mono_stack_len: usize,
     note_counter: u64,
     pitch_bend_semitones: f32,
+    pitch_bend_range_semi: f32,
+    mpe_enabled: bool,
+    channel_bend_norm: [f32; 16],
+    channel_pressure: [f32; 16],
+    channel_timbre: [f32; 16],
     sustain_pedal: bool,
     macros: MacroState,
     bus_shaper_l: NonlinearWaveshaper,
@@ -157,6 +181,11 @@ pub struct SimulacrumEngine {
 
 impl SimulacrumEngine {
     pub fn new(sample_rate: f32) -> Self {
+        Self::with_seed(sample_rate, 0x1234_5678)
+    }
+
+    /// Creates a deterministic synthesizer instance seeded with `base_seed`.
+    pub fn with_seed(sample_rate: f32, base_seed: u32) -> Self {
         let sr = clamp_sample_rate(sample_rate);
         let default_patch = Self::default_patch();
         let wt_bank = Self::compile_wt_bank(&default_patch);
@@ -164,7 +193,7 @@ impl SimulacrumEngine {
         for i in 0..MAX_VOICES {
             voices.push(Voice::new(
                 sr,
-                0x1234_5678 ^ (i as u32 + 1).wrapping_mul(0x9E37_79B9),
+                base_seed ^ (i as u32 + 1).wrapping_mul(0x9E37_79B9),
             ));
         }
         let mut master_bus = MasterBus::new(sr);
@@ -172,14 +201,21 @@ impl SimulacrumEngine {
 
         Self {
             sample_rate: sr,
+            base_seed,
             polyphony_limit: MAX_VOICES,
             patch: default_patch,
             wt_bank,
+            tuning: TuningTable::default(),
             voices,
-            mono_stack: [(0, 0); 16],
+            mono_stack: [(0, 0, 0); 16],
             mono_stack_len: 0,
             note_counter: 0,
             pitch_bend_semitones: 0.0,
+            pitch_bend_range_semi: 2.0,
+            mpe_enabled: false,
+            channel_bend_norm: [0.0; 16],
+            channel_pressure: [0.0; 16],
+            channel_timbre: [0.0; 16],
             sustain_pedal: false,
             macros: MacroState::default(),
             bus_shaper_l: NonlinearWaveshaper::new(sr),
@@ -320,6 +356,47 @@ impl SimulacrumEngine {
         self.polyphony_limit = voices.clamp(1, MAX_VOICES);
     }
 
+    /// Resets all voices, FX buffers, and PRNG states deterministically from `base_seed`.
+    pub fn reseed(&mut self, base_seed: u32) {
+        self.base_seed = base_seed;
+        self.note_counter = 0;
+        self.all_sound_off();
+        for (i, v) in self.voices.iter_mut().enumerate() {
+            v.reseed(base_seed ^ (i as u32 + 1).wrapping_mul(0x9E37_79B9));
+        }
+    }
+
+    /// Installs a custom 128-note microtonal [`TuningTable`].
+    pub fn set_tuning_table(&mut self, tuning: TuningTable) {
+        self.tuning = tuning;
+    }
+
+    /// Returns the active [`TuningTable`].
+    pub fn tuning_table(&self) -> &TuningTable {
+        &self.tuning
+    }
+
+    /// Sets the A4 concert pitch reference in Hz (`100.0..=1760.0`, default `440.0` Hz), keeping scale intervals.
+    pub fn set_concert_pitch_hz(&mut self, a4_hz: f32) {
+        if a4_hz.is_finite() {
+            self.tuning.a4_hz = a4_hz.clamp(100.0, 1_760.0);
+        }
+    }
+
+    /// Enables or disables MIDI Polyphonic Expression (MPE) per-channel routing and sets the pitch-bend range
+    /// in semitones (for example `48.0` semitones in MPE mode, or `2.0` / `12.0` in standard MIDI mode).
+    pub fn set_mpe_mode(&mut self, enabled: bool, pitch_bend_range_semitones: f32) {
+        self.mpe_enabled = enabled;
+        if pitch_bend_range_semitones.is_finite() {
+            self.pitch_bend_range_semi = pitch_bend_range_semitones.clamp(0.0, 96.0);
+        }
+    }
+
+    /// Whether MPE per-channel expression mode is active.
+    pub fn mpe_enabled(&self) -> bool {
+        self.mpe_enabled
+    }
+
     pub fn all_notes_off(&mut self) {
         self.mono_stack_len = 0;
         self.sustain_pedal = false;
@@ -341,6 +418,9 @@ impl SimulacrumEngine {
         self.sustain_pedal = false;
         self.macros = MacroState::default();
         self.pitch_bend_semitones = 0.0;
+        self.channel_bend_norm = [0.0; 16];
+        self.channel_pressure = [0.0; 16];
+        self.channel_timbre = [0.0; 16];
         for v in &mut self.voices {
             v.reset();
         }
@@ -352,21 +432,41 @@ impl SimulacrumEngine {
     /// Handles raw 3-byte MIDI event on the realtime thread with zero allocations.
     pub fn midi_event(&mut self, status: u8, data1: u8, data2: u8) {
         let cmd = status & 0xF0;
+        let ch = status & 0x0F;
         match cmd {
             0x90 => {
                 if data2 == 0 {
-                    self.note_off(data1);
+                    self.note_off(ch, data1);
                 } else {
-                    self.note_on(data1, data2);
+                    self.note_on(ch, data1, data2);
                 }
             }
-            0x80 => self.note_off(data1),
+            0x80 => self.note_off(ch, data1),
+            0xA0 => {
+                let note = data1 & 0x7F;
+                let press = (data2.min(127) as f32) / 127.0;
+                for v in &mut self.voices {
+                    if v.active && v.note == note && (!self.mpe_enabled || v.channel == ch) {
+                        v.poly_pressure = press;
+                    }
+                }
+            }
+            0xD0 => {
+                self.channel_pressure[ch as usize] = (data1.min(127) as f32) / 127.0;
+            }
             0xE0 => {
                 let raw = ((data2 as i32) << 7) | (data1 as i32);
-                let norm = ((raw - 8192) as f32) / 8192.0;
-                self.pitch_bend_semitones = norm.clamp(-1.0, 1.0) * 2.0;
+                let norm = (((raw - 8192) as f32) / 8192.0).clamp(-1.0, 1.0);
+                self.channel_bend_norm[ch as usize] = norm;
+                self.pitch_bend_semitones = norm * self.pitch_bend_range_semi;
             }
-            0xB0 => self.control_change(data1, data2),
+            0xB0 => {
+                if self.mpe_enabled && ch > 0 && data1 == 74 {
+                    self.channel_timbre[ch as usize] = (data2 as f32 / 63.5) - 1.0;
+                } else {
+                    self.control_change(data1, data2);
+                }
+            }
             _ => {}
         }
     }
@@ -404,7 +504,9 @@ impl SimulacrumEngine {
         }
     }
 
-    fn note_on(&mut self, note: u8, vel: u8) {
+    fn note_on(&mut self, ch: u8, note: u8, vel: u8) {
+        let note = note & 0x7F;
+        let tuned_target = self.tuning.semitones[note as usize];
         self.note_counter = self.note_counter.wrapping_add(1);
         let vel_norm = (vel.clamp(1, 127) as f32) / 127.0;
         let is_accent = vel > 100;
@@ -413,12 +515,18 @@ impl SimulacrumEngine {
             VoiceMode::MonoLegatoAcid | VoiceMode::MonoRetrigger => {
                 let was_holding = self.mono_stack_len > 0;
                 // Push onto mono stack (evicting duplicate or oldest)
-                self.mono_stack_push(note, vel);
+                self.mono_stack_push(ch, note, vel);
                 let v = &mut self.voices[0];
-                let prev_note = if v.active { v.current_note } else { note as f32 };
+                let prev_note = if v.active {
+                    v.current_note
+                } else {
+                    tuned_target
+                };
+                v.channel = ch;
                 v.note = note;
-                v.target_note = note as f32;
+                v.target_note = tuned_target;
                 v.velocity = vel_norm;
+                v.poly_pressure = 0.0;
                 v.is_accent = is_accent;
                 v.held = true;
                 v.sustained = false;
@@ -436,7 +544,7 @@ impl SimulacrumEngine {
                     v.current_note = if self.patch.glide_ms > 1.0 && v.active {
                         prev_note
                     } else {
-                        note as f32
+                        tuned_target
                     };
                     let was_active = v.active;
                     v.active = true;
@@ -451,12 +559,22 @@ impl SimulacrumEngine {
             }
             VoiceMode::Polyphonic => {
                 let limit = self.polyphony_limit.min(MAX_VOICES);
-                // 1. Check for same-note retrigger or free voice
                 let mut chosen = None;
-                for (i, v) in self.voices[..limit].iter().enumerate() {
-                    if !v.active {
-                        chosen = Some(i);
-                        break;
+                // In MPE mode, if a member channel (>0) already has an active voice, reuse/glide it per MPE spec
+                if self.mpe_enabled && ch > 0 {
+                    for (i, v) in self.voices[..limit].iter().enumerate() {
+                        if v.active && v.channel == ch && v.held {
+                            chosen = Some(i);
+                            break;
+                        }
+                    }
+                }
+                if chosen.is_none() {
+                    for (i, v) in self.voices[..limit].iter().enumerate() {
+                        if !v.active {
+                            chosen = Some(i);
+                            break;
+                        }
                     }
                 }
                 if chosen.is_none() {
@@ -476,14 +594,16 @@ impl SimulacrumEngine {
                 let idx = chosen.unwrap_or(0);
                 let v = &mut self.voices[idx];
                 let was_active = v.active;
+                v.channel = ch;
                 v.note = note;
-                v.target_note = note as f32;
+                v.target_note = tuned_target;
                 v.current_note = if self.patch.glide_ms > 1.0 && was_active {
                     v.current_note
                 } else {
-                    note as f32
+                    tuned_target
                 };
                 v.velocity = vel_norm;
+                v.poly_pressure = 0.0;
                 v.is_accent = is_accent;
                 v.held = true;
                 v.sustained = false;
@@ -543,15 +663,17 @@ impl SimulacrumEngine {
         }
     }
 
-    fn note_off(&mut self, note: u8) {
+    fn note_off(&mut self, ch: u8, note: u8) {
+        let note = note & 0x7F;
         match self.patch.voice_mode {
             VoiceMode::MonoLegatoAcid | VoiceMode::MonoRetrigger => {
-                self.mono_stack_remove(note);
+                self.mono_stack_remove(ch, note);
                 if self.mono_stack_len > 0 {
-                    let (prev_note, _prev_vel) = self.mono_stack[self.mono_stack_len - 1];
+                    let (prev_ch, prev_note, _prev_vel) = self.mono_stack[self.mono_stack_len - 1];
                     let v = &mut self.voices[0];
+                    v.channel = prev_ch;
                     v.note = prev_note;
-                    v.target_note = prev_note as f32;
+                    v.target_note = self.tuning.semitones[prev_note as usize];
                 } else {
                     let v = &mut self.voices[0];
                     v.held = false;
@@ -568,7 +690,8 @@ impl SimulacrumEngine {
             }
             VoiceMode::Polyphonic => {
                 for v in &mut self.voices {
-                    if v.active && v.held && v.note == note {
+                    let ch_match = !self.mpe_enabled || v.channel == ch;
+                    if v.active && v.held && v.note == note && ch_match {
                         v.held = false;
                         if self.sustain_pedal {
                             v.sustained = true;
@@ -585,20 +708,22 @@ impl SimulacrumEngine {
         }
     }
 
-    fn mono_stack_push(&mut self, note: u8, vel: u8) {
-        self.mono_stack_remove(note);
+    fn mono_stack_push(&mut self, ch: u8, note: u8, vel: u8) {
+        self.mono_stack_remove(ch, note);
         if self.mono_stack_len == self.mono_stack.len() {
             self.mono_stack.copy_within(1.., 0);
             self.mono_stack_len -= 1;
         }
-        self.mono_stack[self.mono_stack_len] = (note, vel);
+        self.mono_stack[self.mono_stack_len] = (ch, note, vel);
         self.mono_stack_len += 1;
     }
 
-    fn mono_stack_remove(&mut self, note: u8) {
+    fn mono_stack_remove(&mut self, ch: u8, note: u8) {
         let mut w = 0;
         for r in 0..self.mono_stack_len {
-            if self.mono_stack[r].0 != note {
+            let (rch, rnote, _) = self.mono_stack[r];
+            let matches = rnote == note && (!self.mpe_enabled || rch == ch);
+            if !matches {
                 self.mono_stack[w] = self.mono_stack[r];
                 w += 1;
             }
@@ -616,8 +741,8 @@ impl SimulacrumEngine {
         let inv_sr = 1.0 / sr;
 
         // Effective macro-modulated envelopes & FX
-        let atk_scale = 2.0f32.powf(self.macros.attack * 1.5);
-        let dec_scale = 2.0f32.powf(self.macros.decay_release * 1.5);
+        let atk_scale = powf_f32(2.0, self.macros.attack * 1.5);
+        let dec_scale = powf_f32(2.0, self.macros.decay_release * 1.5);
         let mut amp_env_spec = self.patch.amp_env;
         amp_env_spec.attack_ms *= atk_scale;
         amp_env_spec.decay_ms *= dec_scale;
@@ -633,18 +758,18 @@ impl SimulacrumEngine {
         accent_mod_spec.sustain = 0.0;
 
         let glide_coeff = if self.patch.glide_ms > 0.5 {
-            1.0 - (-1.0 / ((self.patch.glide_ms * 0.001) * sr).max(1.0)).exp()
+            1.0 - exp_f32(-1.0 / ((self.patch.glide_ms * 0.001) * sr).max(1.0))
         } else {
             1.0
         };
 
         let trans_decay = if self.patch.transient.attack_burst_ms > 0.5 {
-            (-1.0 / ((self.patch.transient.attack_burst_ms * 0.001) * sr).max(1.0)).exp()
+            exp_f32(-1.0 / ((self.patch.transient.attack_burst_ms * 0.001) * sr).max(1.0))
         } else {
             0.0
         };
-        let chirp_decay = (-1.0 / (0.007 * sr).max(1.0)).exp();
-        let accent_cap_decay = (-1.0 / (0.160 * sr).max(1.0)).exp();
+        let chirp_decay = exp_f32(-1.0 / (0.007 * sr).max(1.0));
+        let accent_cap_decay = exp_f32(-1.0 / (0.160 * sr).max(1.0));
         let lfo_fade_inc = if self.patch.lfo.delay_onset_ms > 1.0 {
             1.0 / ((self.patch.lfo.delay_onset_ms * 0.001) * sr)
         } else {
@@ -661,11 +786,11 @@ impl SimulacrumEngine {
         if self.macros.drive.abs() > 1e-3 {
             if eff_shaper.mix > 1e-3 {
                 eff_shaper.pre_gain =
-                    (eff_shaper.pre_gain * 2.0f32.powf(self.macros.drive * 1.5)).clamp(0.5, 64.0);
+                    (eff_shaper.pre_gain * powf_f32(2.0, self.macros.drive * 1.5)).clamp(0.5, 64.0);
             } else {
                 eff_fx.drive_mix = (eff_fx.drive_mix + self.macros.drive * 0.5).clamp(0.0, 1.0);
                 eff_fx.drive_amount =
-                    (eff_fx.drive_amount * 2.0f32.powf(self.macros.drive)).clamp(1.0, 12.0);
+                    (eff_fx.drive_amount * powf_f32(2.0, self.macros.drive)).clamp(1.0, 12.0);
             }
         }
         if self.macros.chorus.abs() > 1e-3 {
@@ -690,11 +815,12 @@ impl SimulacrumEngine {
                     continue;
                 }
 
-                let active_mod_spec = if v.is_accent && self.patch.voice_mode == VoiceMode::MonoLegatoAcid {
-                    &accent_mod_spec
-                } else {
-                    &mod_env_spec
-                };
+                let active_mod_spec =
+                    if v.is_accent && self.patch.voice_mode == VoiceMode::MonoLegatoAcid {
+                        &accent_mod_spec
+                    } else {
+                        &mod_env_spec
+                    };
                 let mod_e = v.mod_env.tick(active_mod_spec, 1.0);
                 v.accent_cap *= accent_cap_decay;
 
@@ -706,7 +832,7 @@ impl SimulacrumEngine {
                 }
                 v.lfo_fade = (v.lfo_fade + lfo_fade_inc).min(1.0);
                 let lfo_phase32 = v.lfo_phase as f32;
-                let lfo_sine = (lfo_phase32 * TAU).sin();
+                let lfo_sine = sin_f32(lfo_phase32 * TAU);
                 let lfo_tri = 1.0 - 4.0 * (lfo_phase32 - 0.5).abs();
                 let shape = self.patch.lfo.shape.clamp(0.0, 1.0);
                 let lfo_raw = if shape <= 0.5 {
@@ -715,7 +841,7 @@ impl SimulacrumEngine {
                 } else {
                     // Smooth stepped / Sample-&-Hold blend for `0.5 < shape <= 1.0`
                     let t = (shape - 0.5) * 2.0;
-                    let quant = ((lfo_phase32 * 4.0).floor() * 0.5 - 0.75).clamp(-1.0, 1.0);
+                    let quant = (floor_f32(lfo_phase32 * 4.0) * 0.5 - 0.75).clamp(-1.0, 1.0);
                     lfo_tri * (1.0 - t) + quant * t
                 };
                 let lfo_sig = lfo_raw * v.lfo_fade;
@@ -724,8 +850,23 @@ impl SimulacrumEngine {
                 let chirp_semi = self.patch.transient.pitch_chirp_semitones * v.chirp_env;
                 v.chirp_env *= chirp_decay;
 
-                let pitch_note = v.current_note + self.pitch_bend_semitones + vib_semi + chirp_semi;
-                let base_hz = midi_to_hz(pitch_note);
+                let voice_bend_semi = if self.mpe_enabled && v.channel > 0 {
+                    self.channel_bend_norm[0] * 2.0
+                        + self.channel_bend_norm[v.channel as usize] * self.pitch_bend_range_semi
+                } else {
+                    self.pitch_bend_semitones
+                };
+                let voice_pressure = v
+                    .poly_pressure
+                    .max(self.channel_pressure[v.channel as usize]);
+                let voice_timbre = if self.mpe_enabled && v.channel > 0 {
+                    self.channel_timbre[v.channel as usize]
+                } else {
+                    0.0
+                };
+
+                let pitch_note = v.current_note + voice_bend_semi + vib_semi + chirp_semi;
+                let base_hz = midi_to_hz_at(pitch_note, self.tuning.a4_hz);
 
                 // Synthesize voice generator
                 let (mut sig_l, mut sig_r) = match &self.patch.generator {
@@ -743,8 +884,14 @@ impl SimulacrumEngine {
                         va,
                         va_mix,
                     } => {
-                        let (wl, wr) =
-                            Self::render_wt_voice(v, wavetable, &self.wt_bank, base_hz, inv_sr, mod_e);
+                        let (wl, wr) = Self::render_wt_voice(
+                            v,
+                            wavetable,
+                            &self.wt_bank,
+                            base_hz,
+                            inv_sr,
+                            mod_e,
+                        );
                         let (vl, vr) = Self::render_va_voice(v, va, base_hz, inv_sr, lfo_sig);
                         let m = va_mix.clamp(0.0, 1.0);
                         (wl * (1.0 - m) + vl * m, wr * (1.0 - m) + vr * m)
@@ -767,15 +914,17 @@ impl SimulacrumEngine {
                 // Per-voice nonlinear ZDF filter
                 if self.patch.filter.topology != FilterTopology::Bypass {
                     let key_oct = ((pitch_note - 60.0) / 12.0) * self.patch.filter.keytrack;
-                    let env_oct = (self.patch.filter.env_mod_octaves + self.macros.env_mod * 2.5) * mod_e;
+                    let env_oct =
+                        (self.patch.filter.env_mod_octaves + self.macros.env_mod * 2.5) * mod_e;
                     let vel_oct = self.patch.filter.vel_mod_octaves * v.velocity;
                     let acc_oct = self.patch.filter.accent_sweep_octaves * v.accent_cap;
                     let lfo_oct = self.patch.filter.lfo_mod_octaves * lfo_sig;
-                    let macro_oct = self.macros.cutoff * 3.0;
+                    let macro_oct =
+                        self.macros.cutoff * 3.0 + voice_timbre * 2.5 + voice_pressure * 0.75;
 
-                    let total_oct =
-                        (key_oct + env_oct + vel_oct + acc_oct + lfo_oct + macro_oct).clamp(-6.0, 8.0);
-                    let fc = self.patch.filter.cutoff_hz * 2.0f32.powf(total_oct);
+                    let total_oct = (key_oct + env_oct + vel_oct + acc_oct + lfo_oct + macro_oct)
+                        .clamp(-6.0, 8.0);
+                    let fc = self.patch.filter.cutoff_hz * powf_f32(2.0, total_oct);
 
                     let mut f_spec = self.patch.filter;
                     if self.macros.resonance.abs() > 1e-3 {
@@ -811,7 +960,8 @@ impl SimulacrumEngine {
                     1.0
                 };
                 let trem = 1.0 - self.patch.lfo.amp_tremolo.clamp(0.0, 0.9) * (0.5 + 0.5 * lfo_sig);
-                let vca = amp_e * vel_gain * acc_boost * trem;
+                let press_gain = 1.0 + 0.25 * voice_pressure;
+                let vca = amp_e * vel_gain * acc_boost * trem * press_gain;
 
                 mix_l += sig_l * vca;
                 mix_r += sig_r * vca;
@@ -860,22 +1010,22 @@ impl SimulacrumEngine {
 
         let mut acc_l = 0.0f32;
         let mut acc_r = 0.0f32;
-        let norm = 1.0 / (u_count as f32).sqrt();
+        let norm = 1.0 / sqrt_f32(u_count as f32);
         let center = (u_count - 1) as f32 * 0.5;
 
-        for i in 0..u_count {
+        for (i, phase) in v.phases.iter_mut().enumerate().take(u_count) {
             let pos = ((i as f32) - center) / center.max(1.0);
             let detune_semi = pos * (wt.unison_detune_cents * 0.01);
-            let hz = base_hz * 2.0f32.powf(detune_semi * (1.0 / 12.0));
+            let hz = base_hz * powf_f32(2.0, detune_semi * (1.0 / 12.0));
             let dt = (hz * inv_sr).clamp(1e-6, 0.48);
-            let s = bank.sample(v.phases[i], dt, frame_pos);
-            v.phases[i] += dt;
-            if v.phases[i] >= 1.0 {
-                v.phases[i] -= 1.0;
+            let s = bank.sample(*phase, dt, frame_pos);
+            *phase += dt;
+            if *phase >= 1.0 {
+                *phase -= 1.0;
             }
             let pan = 0.5 + 0.5 * pos * wt.stereo_spread.clamp(0.0, 1.0);
-            acc_l += s * (1.0 - pan).sqrt();
-            acc_r += s * pan.sqrt();
+            acc_l += s * sqrt_f32(1.0 - pan);
+            acc_r += s * sqrt_f32(pan);
         }
         (acc_l * norm, acc_r * norm)
     }
@@ -890,15 +1040,18 @@ impl SimulacrumEngine {
     ) -> (f32, f32) {
         let u_count = (va.unison_voices.clamp(1, 4)) as usize;
         let drift_semi = v.analog_drift_semi * va.analog_drift_cents * 0.12;
-        let drifted_hz = base_hz * 2.0f32.powf(drift_semi * (1.0 / 12.0));
+        let drifted_hz = base_hz * powf_f32(2.0, drift_semi * (1.0 / 12.0));
         let pw = (va.osc1_pulse_width + va.pwm_depth * lfo_sig).clamp(0.06, 0.94);
         let saw_pulse = va.osc1_saw_pulse.clamp(0.0, 1.0);
-        let osc2_ratio = 2.0f32.powf((va.osc2_semitones + va.osc2_detune_cents * 0.01) * (1.0 / 12.0));
+        let osc2_ratio = powf_f32(
+            2.0,
+            (va.osc2_semitones + va.osc2_detune_cents * 0.01) * (1.0 / 12.0),
+        );
 
         let mut acc_l = 0.0f32;
         let mut acc_r = 0.0f32;
         let center = (u_count - 1) as f32 * 0.5;
-        let norm = 1.0 / (u_count as f32).sqrt();
+        let norm = 1.0 / sqrt_f32(u_count as f32);
 
         for i in 0..u_count {
             let pos = if u_count > 1 {
@@ -906,7 +1059,7 @@ impl SimulacrumEngine {
             } else {
                 0.0
             };
-            let det_mult = 2.0f32.powf((pos * va.unison_detune_cents * 0.01) * (1.0 / 12.0));
+            let det_mult = powf_f32(2.0, (pos * va.unison_detune_cents * 0.01) * (1.0 / 12.0));
             let dt1 = (drifted_hz * det_mult * inv_sr).clamp(1e-6, 0.46);
             let p1 = v.phases[i];
 
@@ -917,7 +1070,7 @@ impl SimulacrumEngine {
             // Bandlimited Pulse
             let mut pulse1 = if p1 < pw { 1.0 } else { -1.0 };
             pulse1 += poly_blep(p1, dt1);
-            let p1_pw = (p1 + 1.0 - pw).fract();
+            let p1_pw = fract_f32(p1 + 1.0 - pw);
             pulse1 -= poly_blep(p1_pw, dt1);
 
             v.phases[i] += dt1;
@@ -934,7 +1087,7 @@ impl SimulacrumEngine {
                 if va.osc2_shape > 0.01 {
                     let mut sq2 = if p2 < 0.5 { 1.0 } else { -1.0 };
                     sq2 += poly_blep(p2, dt2);
-                    sq2 -= poly_blep((p2 + 0.5).fract(), dt2);
+                    sq2 -= poly_blep(fract_f32(p2 + 0.5), dt2);
                     let m = va.osc2_shape.clamp(0.0, 1.0);
                     saw2 = saw2 * (1.0 - m) + sq2 * m;
                 } else if va.osc2_shape < -0.01 {
@@ -950,13 +1103,13 @@ impl SimulacrumEngine {
             }
 
             let pan = 0.5 + 0.5 * pos * va.stereo_spread.clamp(0.0, 1.0);
-            acc_l += s * (1.0 - pan).sqrt();
-            acc_r += s * pan.sqrt();
+            acc_l += s * sqrt_f32(1.0 - pan);
+            acc_r += s * sqrt_f32(pan);
         }
 
         if va.sub_level > 1e-4 {
             let sub_dt = (drifted_hz * 0.5 * inv_sr).clamp(1e-6, 0.46);
-            let sub_s = (v.sub_phase * TAU).sin() * va.sub_level;
+            let sub_s = sin_f32(v.sub_phase * TAU) * va.sub_level;
             v.sub_phase += sub_dt;
             if v.sub_phase >= 1.0 {
                 v.sub_phase -= 1.0;
@@ -1002,14 +1155,14 @@ impl SimulacrumEngine {
             let hz = (base_hz * op.ratio + op.detune_hz).max(0.1);
             // Anti-alias FM operators whose base frequency exceeds Nyquist
             if hz * inv_sr < 0.47 {
-                let raw = (v.fm_phases[i] * TAU + pm).sin();
+                let raw = sin_f32(v.fm_phases[i] * TAU + pm);
                 if i == 0 {
                     v.fm_op0_prev = 0.5 * (v.fm_op0_prev + raw);
                 }
                 op_out[i] = raw * amp;
                 v.fm_phases[i] += hz * inv_sr;
                 if v.fm_phases[i] >= 1.0 {
-                    v.fm_phases[i] -= v.fm_phases[i].floor();
+                    v.fm_phases[i] -= floor_f32(v.fm_phases[i]);
                 }
             }
         }

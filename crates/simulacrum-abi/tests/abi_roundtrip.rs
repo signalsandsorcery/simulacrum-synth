@@ -3,7 +3,9 @@ use std::ffi::CStr;
 use simulacrum_abi::{
     wasm_synth_create, wasm_synth_destroy, wasm_synth_get_block_size, wasm_synth_last_error,
     wasm_synth_load_preset, wasm_synth_midi_event, wasm_synth_process, wasm_synth_process_32,
-    wasm_synth_set_polyphony, wasm_synth_set_sample_rate, wasm_synth_source_info, ABI_BLOCK_SIZE,
+    wasm_synth_reseed, wasm_synth_set_concert_pitch, wasm_synth_set_mpe_mode,
+    wasm_synth_set_polyphony, wasm_synth_set_sample_rate, wasm_synth_set_tuning_table,
+    wasm_synth_source_info, ABI_BLOCK_SIZE,
 };
 use simulacrum_core::SimulacrumEngine;
 
@@ -41,18 +43,35 @@ fn web_instrument_abi_v1_lifecycle_and_preset_roundtrip() {
                 total_energy += l * l + r * r;
             }
         }
-        assert!(total_energy > 0.05, "expected audible stereo output, got {total_energy}");
+        assert!(
+            total_energy > 0.05,
+            "expected audible stereo output, got {total_energy}"
+        );
 
         wasm_synth_midi_event(handle, 0x80, 60, 0);
         wasm_synth_midi_event(handle, 0x80, 67, 0);
 
-        // Variable block sizes (e.g. 17, 128, 480) and runtime sample-rate switching (DXD 352.8 kHz)
+        // Variable block sizes (e.g. 17, 128, 480), MPE, microtonal tuning, reseed, and runtime sample-rate switching
         wasm_synth_set_sample_rate(handle, 352_800.0);
-        wasm_synth_midi_event(handle, 0x90, 64, 110);
+        wasm_synth_set_mpe_mode(handle, 1, 48.0);
+        wasm_synth_set_concert_pitch(handle, 432.0);
+        let mut custom_table = [0.0f32; 128];
+        for (i, slot) in custom_table.iter_mut().enumerate() {
+            *slot = (i as f32) * 0.5; // 24-TET quarter-tone scale
+        }
+        wasm_synth_set_tuning_table(handle, 440.0, custom_table.as_ptr());
+        wasm_synth_reseed(handle, 12345);
+        wasm_synth_midi_event(handle, 0x91, 64, 110);
+        wasm_synth_midi_event(handle, 0xE1, 0, 80);
         for &frames in &[17usize, 128, 480] {
             let mut var_l = vec![0.0f32; frames];
             let mut var_r = vec![0.0f32; frames];
-            wasm_synth_process(handle, var_l.as_mut_ptr(), var_r.as_mut_ptr(), frames as i32);
+            wasm_synth_process(
+                handle,
+                var_l.as_mut_ptr(),
+                var_r.as_mut_ptr(),
+                frames as i32,
+            );
             assert!(var_l.iter().all(|x| x.is_finite()));
             assert!(var_r.iter().all(|x| x.is_finite()));
         }

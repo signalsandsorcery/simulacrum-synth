@@ -41,7 +41,12 @@ struct ScaleAnalyzer {
 }
 
 impl ScaleAnalyzer {
-    fn new(planner: &mut FftPlanner<f32>, sample_rate: f32, win_size: usize, hop_size: usize) -> Self {
+    fn new(
+        planner: &mut FftPlanner<f32>,
+        sample_rate: f32,
+        win_size: usize,
+        hop_size: usize,
+    ) -> Self {
         let fft = planner.plan_fft_forward(win_size);
         let window: Vec<f32> = (0..win_size)
             .map(|n| 0.5 * (1.0 - (2.0 * PI * n as f32 / win_size as f32).cos()))
@@ -235,7 +240,11 @@ impl PerceptualAnalyzer {
         }
     }
 
-    pub fn compare(&self, target: &PrecomputedTarget, candidate: &StereoBuffer) -> PerceptualMetrics {
+    pub fn compare(
+        &self,
+        target: &PrecomputedTarget,
+        candidate: &StereoBuffer,
+    ) -> PerceptualMetrics {
         let cand_feat = self.prepare_target(candidate);
 
         let mut erb_db_sum = 0.0f32;
@@ -313,8 +322,9 @@ impl PerceptualAnalyzer {
         };
 
         let stereo_width_error = (target.stereo_ratio - cand_feat.stereo_ratio).abs();
-        let loudness_db_err =
-            (20.0 * (target.overall_rms + 1e-4).log10() - 20.0 * (cand_feat.overall_rms + 1e-4).log10()).abs();
+        let loudness_db_err = (20.0 * (target.overall_rms + 1e-4).log10()
+            - 20.0 * (cand_feat.overall_rms + 1e-4).log10())
+        .abs();
 
         let total_loss = erb_envelope_db * 0.50
             + multi_res_stft_db * 0.25

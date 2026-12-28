@@ -1,5 +1,7 @@
 //! Declarative `PatchSpec` schema: every preset defines its own tailored micro-synth topology.
 
+use alloc::string::String;
+use alloc::vec::Vec;
 use serde::{Deserialize, Serialize};
 
 use crate::taxonomy::PatchProvenance;

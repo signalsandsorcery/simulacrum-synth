@@ -88,7 +88,10 @@ pub struct ProbeSession {
 }
 
 /// Runs the 6-part Diagnostic MIDI Probe Suite on `oracle`.
-pub fn run_active_probes(oracle: &dyn TargetOracle, sample_rate: f32) -> Result<ProbeSession, String> {
+pub fn run_active_probes(
+    oracle: &dyn TargetOracle,
+    sample_rate: f32,
+) -> Result<ProbeSession, String> {
     let sr = sample_rate;
     let ms = |m: f32| ((m * 0.001) * sr).round() as usize;
 
@@ -182,9 +185,12 @@ pub fn run_active_probes(oracle: &dyn TargetOracle, sample_rate: f32) -> Result<
 
     // B. Exact pitch-synchronous harmonic projection on C3 (130.81 Hz -> 48 harmonics fit well below 24 kHz!)
     let f0_c3 = midi_to_hz(48.0);
-    let (frame_early, harm_early) = extract_harmonic_frame(&mono_c3, sr, f0_c3, ms(12.0), ms(65.0), 48);
-    let (frame_mid, harm_mid) = extract_harmonic_frame(&mono_c3, sr, f0_c3, ms(85.0), ms(175.0), 48);
-    let (frame_late, harm_late) = extract_harmonic_frame(&mono_c3, sr, f0_c3, ms(210.0), ms(340.0), 48);
+    let (frame_early, harm_early) =
+        extract_harmonic_frame(&mono_c3, sr, f0_c3, ms(12.0), ms(65.0), 48);
+    let (frame_mid, harm_mid) =
+        extract_harmonic_frame(&mono_c3, sr, f0_c3, ms(85.0), ms(175.0), 48);
+    let (frame_late, harm_late) =
+        extract_harmonic_frame(&mono_c3, sr, f0_c3, ms(210.0), ms(340.0), 48);
     let harmonicity_ratio = ((harm_early + harm_mid + harm_late) / 3.0).clamp(0.0, 1.0);
 
     let mut odd_e = 0.0f32;
@@ -244,7 +250,10 @@ pub fn run_active_probes(oracle: &dyn TargetOracle, sample_rate: f32) -> Result<
     let cent_v50 = spectral_centroid(&buf_v50.mono()[ms(12.0)..ms(90.0)], sr);
     let cent_v92 = spectral_centroid(&buf_v92.mono()[ms(12.0)..ms(90.0)], sr);
     let cent_v122 = spectral_centroid(&buf_v122.mono()[ms(12.0)..ms(90.0)], sr);
-    let vel_brightness_octaves = (cent_v92 / cent_v50.max(60.0)).max(0.5).log2().clamp(0.0, 3.5);
+    let vel_brightness_octaves = (cent_v92 / cent_v50.max(60.0))
+        .max(0.5)
+        .log2()
+        .clamp(0.0, 3.5);
     let accent_oct_jump = (cent_v122 / cent_v92.max(60.0)).max(0.8).log2();
     let accent_amp_jump = (rms_v122 / rms_v92).max(0.8) - 1.0;
     let accent_jump_score = (accent_oct_jump * 0.8 + accent_amp_jump * 1.2).clamp(0.0, 3.0);
@@ -281,8 +290,7 @@ pub fn run_active_probes(oracle: &dyn TargetOracle, sample_rate: f32) -> Result<
     let e_c3_solo = stereo_comb_energy(&buf_c3, 48.0).max(1e-5);
     let e_fs3_solo = stereo_comb_energy(&buf_fs3, 54.0).max(1e-5);
 
-    let both_notes_present =
-        (e_c3_in_tri / e_c3_solo) > 0.24 && (e_fs3_in_tri / e_fs3_solo) > 0.24;
+    let both_notes_present = (e_c3_in_tri / e_c3_solo) > 0.24 && (e_fs3_in_tri / e_fs3_solo) > 0.24;
 
     let mono_leg = buf_legato.mono();
     let (detected_voice_mode, estimated_glide_ms) = if !both_notes_present {
@@ -309,13 +317,21 @@ pub fn run_active_probes(oracle: &dyn TargetOracle, sample_rate: f32) -> Result<
         0.0
     };
 
-    let (distortion_index, waveform_asymmetry) =
-        estimate_distortion_forensics(&mono_c2, &mono_c3, &frame_mid, chord_nonlinearity, gate_frames);
+    let (distortion_index, waveform_asymmetry) = estimate_distortion_forensics(
+        &mono_c2,
+        &mono_c3,
+        &frame_mid,
+        chord_nonlinearity,
+        gate_frames,
+    );
 
     // Per-octave register audibility & harmonicity across [C2, C3, C4, C5]
-    let (_, harm_c2) = extract_harmonic_frame(&mono_c2, sr, midi_to_hz(36.0), ms(60.0), ms(280.0), 32);
-    let (_, harm_c4) = extract_harmonic_frame(&mono_c4, sr, midi_to_hz(60.0), ms(60.0), ms(280.0), 32);
-    let (_, harm_c5) = extract_harmonic_frame(&mono_c5, sr, midi_to_hz(72.0), ms(60.0), ms(280.0), 24);
+    let (_, harm_c2) =
+        extract_harmonic_frame(&mono_c2, sr, midi_to_hz(36.0), ms(60.0), ms(280.0), 32);
+    let (_, harm_c4) =
+        extract_harmonic_frame(&mono_c4, sr, midi_to_hz(60.0), ms(60.0), ms(280.0), 32);
+    let (_, harm_c5) =
+        extract_harmonic_frame(&mono_c5, sr, midi_to_hz(72.0), ms(60.0), ms(280.0), 24);
     let register_rms = [buf_c2.rms(), buf_c3.rms(), buf_c4.rms(), buf_c5.rms()];
     let register_harmonicity = [harm_c2, harmonicity_ratio, harm_c4, harm_c5];
 
@@ -541,13 +557,7 @@ fn extract_harmonic_frame(
         *m /= peak_mag;
     }
 
-    (
-        HarmonicFrame {
-            magnitudes,
-            phases,
-        },
-        harmonicity,
-    )
+    (HarmonicFrame { magnitudes, phases }, harmonicity)
 }
 
 fn single_freq_mag(slice: &[f32], sr: f32, freq: f32) -> f32 {
@@ -644,7 +654,11 @@ fn estimate_amp_adsr(
     let decay_ms = ((dec_offset as f32 + 1.0) * frame_ms * 1.45).clamp(15.0, 2500.0);
 
     // Release: after gate_idx to drop to 10% of pre-release level
-    let pre_rel = env.get(gate_idx.saturating_sub(1)).copied().unwrap_or(sus_abs).max(peak_val * 0.15);
+    let pre_rel = env
+        .get(gate_idx.saturating_sub(1))
+        .copied()
+        .unwrap_or(sus_abs)
+        .max(peak_val * 0.15);
     let rel_offset = env[gate_idx..]
         .iter()
         .position(|&v| v <= pre_rel * 0.12)
@@ -657,7 +671,8 @@ fn estimate_amp_adsr(
         .map(|c| (c.iter().map(|x| x * x).sum::<f32>() / c.len().max(1) as f32).sqrt())
         .collect();
     let stac_off_idx = (stac_gate / hop).min(stac_env.len().saturating_sub(1));
-    let tail_check_idx = (stac_off_idx + (180.0 / frame_ms) as usize).min(stac_env.len().saturating_sub(1));
+    let tail_check_idx =
+        (stac_off_idx + (180.0 / frame_ms) as usize).min(stac_env.len().saturating_sub(1));
     let reverb_tail_ratio = if tail_check_idx > stac_off_idx {
         (stac_env[tail_check_idx] / peak_val).clamp(0.0, 1.0)
     } else {
@@ -700,7 +715,10 @@ fn estimate_brightness_decay_ms(signal: &[f32], sr: f32, gate_frames: usize) -> 
         return 350.0;
     }
     let thresh = end + 0.30 * (peak - end);
-    let steps = cents.iter().position(|&c| c <= thresh).unwrap_or(cents.len() / 2);
+    let steps = cents
+        .iter()
+        .position(|&c| c <= thresh)
+        .unwrap_or(cents.len() / 2);
     ((steps as f32 + 1.0) * 20.0 * 1.5).clamp(35.0, 1800.0)
 }
 
@@ -789,8 +807,8 @@ fn estimate_distortion_forensics(
     let crest_compression = ((1.85 - crest) / 0.85).clamp(0.0, 1.0);
     let skew = ((m3 / n) / (rms * rms * rms)).clamp(-1.5, 1.5);
 
-    let dist_idx = (hf_ratio * 1.15 + crest_compression * 0.45 + chord_nonlinearity * 0.55)
-        .clamp(0.0, 1.5);
+    let dist_idx =
+        (hf_ratio * 1.15 + crest_compression * 0.45 + chord_nonlinearity * 0.55).clamp(0.0, 1.5);
     (dist_idx, (skew * 0.65).clamp(-1.0, 1.0))
 }
 
@@ -850,7 +868,11 @@ fn analyze_lfo_trajectory(traj: &[f32], frame_rate: f32) -> (f32, f32, f32, f32)
     }
 
     powers.sort_by(|a, b| a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Equal));
-    let median_p = powers.get(powers.len() / 2).copied().unwrap_or(0.0).max(1e-12);
+    let median_p = powers
+        .get(powers.len() / 2)
+        .copied()
+        .unwrap_or(0.0)
+        .max(1e-12);
     let peak_p = best_amp * best_amp;
     let snr = (peak_p / median_p).sqrt();
 
@@ -882,7 +904,9 @@ fn extract_lfo_modulation(buf: &StereoBuffer, sr: f32, gate_frames: usize) -> (L
     let f0_c4 = midi_to_hz(60.0);
 
     let start_sample = ((0.075 * sr) as usize).min(gate_frames / 4);
-    let end_sample = gate_frames.saturating_sub(win + hop).min(mono.len().saturating_sub(win + hop));
+    let end_sample = gate_frames
+        .saturating_sub(win + hop)
+        .min(mono.len().saturating_sub(win + hop));
     if end_sample <= start_sample + win * 4 {
         return (LfoSpec::default(), 0.0, 0.0);
     }
@@ -957,10 +981,13 @@ fn extract_lfo_modulation(buf: &StereoBuffer, sr: f32, gate_frames: usize) -> (L
     let mean_rms = (rms_traj.iter().sum::<f32>() / (rms_traj.len().max(1) as f32)).max(1e-5);
     let norm_rms_traj: Vec<f32> = rms_traj.iter().map(|&r| r / mean_rms).collect();
 
-    let (f_vib, amp_vib_cents, snr_vib, shape_vib) = analyze_lfo_trajectory(&pitch_cents_traj, frame_rate);
-    let (f_trem, amp_trem_norm, snr_trem, shape_trem) = analyze_lfo_trajectory(&norm_rms_traj, frame_rate);
+    let (f_vib, amp_vib_cents, snr_vib, shape_vib) =
+        analyze_lfo_trajectory(&pitch_cents_traj, frame_rate);
+    let (f_trem, amp_trem_norm, snr_trem, shape_trem) =
+        analyze_lfo_trajectory(&norm_rms_traj, frame_rate);
     let (f_h2, _, _, _) = analyze_lfo_trajectory(&h2_mag_traj, frame_rate);
-    let (f_filt, amp_filt_oct, snr_filt, shape_filt) = analyze_lfo_trajectory(&cent_oct_traj, frame_rate);
+    let (f_filt, amp_filt_oct, snr_filt, shape_filt) =
+        analyze_lfo_trajectory(&cent_oct_traj, frame_rate);
     let (f_pwm, amp_pwm, snr_pwm, shape_pwm) = analyze_lfo_trajectory(&even_odd_traj, frame_rate);
 
     // Physics veto against dual-oscillator / unison detune beating:

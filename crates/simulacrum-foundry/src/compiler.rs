@@ -15,7 +15,7 @@ use simulacrum_core::{
     VoiceGeneratorSpec, VoiceMode, WaveshaperSpec, WavetableSpec, WAVESHAPER_POINTS,
 };
 
-use crate::loss::{NUM_ERB_BANDS, PerceptualAnalyzer, PerceptualMetrics, PrecomputedTarget};
+use crate::loss::{PerceptualAnalyzer, PerceptualMetrics, PrecomputedTarget, NUM_ERB_BANDS};
 use crate::oracle::{SimulacrumNativeOracle, TargetOracle};
 use crate::probe::{ProbeForensics, ProbeSession};
 
@@ -131,7 +131,11 @@ pub fn compile_patch_from_probes(
             prepared.clone()
         };
         let core_probes: Vec<PreparedProbe> = if prepared.len() >= 5 {
-            vec![prepared[0].clone(), prepared[1].clone(), prepared[4].clone()]
+            vec![
+                prepared[0].clone(),
+                prepared[1].clone(),
+                prepared[4].clone(),
+            ]
         } else {
             prepared.clone()
         };
@@ -177,41 +181,41 @@ pub fn compile_patch_from_probes(
 
         for (idx, (kind, scout_patch, scout_m)) in scouted.into_iter().enumerate() {
             // Promote Top-1 plus Top-2 only if genuinely close (within 0.22 total loss of leader)
-            let (fitted, metrics) = if idx == 0 || (idx == 1 && scout_m.total_loss <= leader_loss + 0.22) {
-                let (cma_patch, _) = optimize_topology(
-                    kind,
-                    &scout_patch,
-                    &session.forensics,
-                    session.sample_rate,
-                    &analyzer,
-                    &core_probes,
-                    rem_cma_cfg,
-                );
-                // Run coordinate polish & final scoring across ALL 5 multi-octave/velocity probes
-                optimize_topology(
-                    kind,
-                    &cma_patch,
-                    &session.forensics,
-                    session.sample_rate,
-                    &analyzer,
-                    &prepared,
-                    full_polish_cfg,
-                )
-            } else {
-                (scout_patch, scout_m)
-            };
+            let (fitted, metrics) =
+                if idx == 0 || (idx == 1 && scout_m.total_loss <= leader_loss + 0.22) {
+                    let (cma_patch, _) = optimize_topology(
+                        kind,
+                        &scout_patch,
+                        &session.forensics,
+                        session.sample_rate,
+                        &analyzer,
+                        &core_probes,
+                        rem_cma_cfg,
+                    );
+                    // Run coordinate polish & final scoring across ALL 5 multi-octave/velocity probes
+                    optimize_topology(
+                        kind,
+                        &cma_patch,
+                        &session.forensics,
+                        session.sample_rate,
+                        &analyzer,
+                        &prepared,
+                        full_polish_cfg,
+                    )
+                } else {
+                    (scout_patch, scout_m)
+                };
             candidate_scores.push(CandidateScore {
                 topology: kind.label().to_string(),
                 train_loss: metrics.total_loss,
                 train_stft_db: metrics.multi_res_stft_db,
                 train_erb_db: metrics.erb_envelope_db,
             });
-            if idx == 0 || metrics.total_loss < best_metrics.total_loss {
-                if idx == 0 || idx == 1 {
-                    best_metrics = metrics;
-                    best_patch = Some(fitted);
-                    best_kind = kind;
-                }
+            if (idx == 0 || metrics.total_loss < best_metrics.total_loss) && (idx == 0 || idx == 1)
+            {
+                best_metrics = metrics;
+                best_patch = Some(fitted);
+                best_kind = kind;
             }
         }
     } else {
@@ -239,7 +243,7 @@ pub fn compile_patch_from_probes(
         }
     }
 
-    let mut winner = best_patch.unwrap_or_else( simulacrum_core::SimulacrumEngine::default_patch );
+    let mut winner = best_patch.unwrap_or_else(simulacrum_core::SimulacrumEngine::default_patch);
 
     // 2. OUTER LOOP (Round 2): Residual Forensics Graph Mutation + Final Polish
     let mut mutations = Vec::new();
@@ -325,7 +329,11 @@ pub fn synthesize_waveshaper_curve(
         // Invert `s = x / (1 + |x|)` safely inside `[-0.96, +0.96]` so knots represent physical input amplitude
         let sc = s.clamp(-0.96, 0.96);
         let x = sc / (1.0 - sc.abs());
-        let side_gain = if x < 0.0 { 1.0 - asym } else { 1.0 + asym * 0.5 };
+        let side_gain = if x < 0.0 {
+            1.0 - asym
+        } else {
+            1.0 + asym * 0.5
+        };
         let u = x * h * side_gain;
         let sat = u / (1.0 + u * u).sqrt();
         let folded = if fld > 1e-4 {
@@ -357,8 +365,16 @@ fn architect_propose_topologies(
         } else {
             0.0
         },
-        drive_mix: if f.chord_nonlinearity > 0.18 { 0.35 } else { 0.0 },
-        drive_amount: if f.chord_nonlinearity > 0.18 { 2.2 } else { 1.0 },
+        drive_mix: if f.chord_nonlinearity > 0.18 {
+            0.35
+        } else {
+            0.0
+        },
+        drive_amount: if f.chord_nonlinearity > 0.18 {
+            2.2
+        } else {
+            1.0
+        },
         ..Default::default()
     };
 
@@ -369,8 +385,13 @@ fn architect_propose_topologies(
             bias: (f.waveform_asymmetry * 0.45).clamp(-0.55, 0.55),
             pre_hpf_hz: 40.0,
             post_lpf_hz: 9500.0,
-            per_voice: f.detected_voice_mode == VoiceMode::Polyphonic && f.chord_nonlinearity < 0.25,
-            curve: synthesize_waveshaper_curve(1.8 + f.distortion_index * 2.2, f.waveform_asymmetry * 0.3, 0.0),
+            per_voice: f.detected_voice_mode == VoiceMode::Polyphonic
+                && f.chord_nonlinearity < 0.25,
+            curve: synthesize_waveshaper_curve(
+                1.8 + f.distortion_index * 2.2,
+                f.waveform_asymmetry * 0.3,
+                0.0,
+            ),
         }
     } else {
         WaveshaperSpec::default()
@@ -388,14 +409,26 @@ fn architect_propose_topologies(
         accent_gain_boost: (f.accent_jump_score * 0.35).clamp(0.0, 0.8),
         generator: VoiceGeneratorSpec::Wavetable(WavetableSpec {
             frames: f.extracted_frames.clone(),
-            frame_pos: if f.extracted_frames.len() > 1 { 0.85 } else { 0.0 },
-            env_to_frame: if f.extracted_frames.len() > 1 { -0.80 } else { 0.0 },
+            frame_pos: if f.extracted_frames.len() > 1 {
+                0.85
+            } else {
+                0.0
+            },
+            env_to_frame: if f.extracted_frames.len() > 1 {
+                -0.80
+            } else {
+                0.0
+            },
             unison_voices: if f.stereo_width > 0.18 && f.phase_determinism < 0.75 {
                 3
             } else {
                 1
             },
-            unison_detune_cents: if f.phase_determinism < 0.75 { 11.0 } else { 0.0 },
+            unison_detune_cents: if f.phase_determinism < 0.75 {
+                11.0
+            } else {
+                0.0
+            },
             stereo_spread: (f.stereo_width * 1.4).clamp(0.0, 0.9),
             phase_reset: f.phase_determinism > 0.72,
         }),
@@ -1145,11 +1178,16 @@ fn fit_waveshaper_transfer_curve(
         for &center in &centers {
             for sign in [-1.0f32, 1.0f32] {
                 let mut c = best_cand.clone();
-                for k in 0..WAVESHAPER_POINTS {
+                for (k, cell) in c
+                    .waveshaper
+                    .curve
+                    .iter_mut()
+                    .enumerate()
+                    .take(WAVESHAPER_POINTS)
+                {
                     let dist = (k as f32 - center) / 2.2;
                     let bump = (-0.5 * dist * dist).exp();
-                    c.waveshaper.curve[k] =
-                        (c.waveshaper.curve[k] + sign * step * bump).clamp(-1.25, 1.25);
+                    *cell = (*cell + sign * step * bump).clamp(-1.25, 1.25);
                 }
                 let mid = c.waveshaper.curve[8];
                 for v in &mut c.waveshaper.curve {
@@ -1223,9 +1261,11 @@ fn calibrate_and_evaluate_patch(
     let ref_probe = &probes[ref_idx];
 
     patch.master_gain = 0.5;
-    let Ok(mut ref_buf) =
-        SimulacrumNativeOracle::new(patch.clone()).render(sr, ref_probe.total_frames, &ref_probe.events)
-    else {
+    let Ok(mut ref_buf) = SimulacrumNativeOracle::new(patch.clone()).render(
+        sr,
+        ref_probe.total_frames,
+        &ref_probe.events,
+    ) else {
         return PerceptualMetrics {
             total_loss: 999.0,
             multi_res_stft_db: 99.0,

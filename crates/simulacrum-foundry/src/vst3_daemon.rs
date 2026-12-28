@@ -85,7 +85,9 @@ pub fn unwrap_preset_for_vst3(preset_path: &Path, raw_bytes: &[u8]) -> Result<Ve
     }
 
     // 4. Native Instruments `.nksf` RIFF container -> extract `PCHK[4..]`
-    if ext == "nksf" || (raw_bytes.len() > 16 && &raw_bytes[0..4] == b"RIFF" && &raw_bytes[8..12] == b"NIKS") {
+    if ext == "nksf"
+        || (raw_bytes.len() > 16 && &raw_bytes[0..4] == b"RIFF" && &raw_bytes[8..12] == b"NIKS")
+    {
         let mut pos = 12usize;
         while pos + 8 <= raw_bytes.len() {
             let cid = &raw_bytes[pos..pos + 4];
@@ -103,7 +105,10 @@ pub fn unwrap_preset_for_vst3(preset_path: &Path, raw_bytes: &[u8]) -> Result<Ve
             }
             pos = data_start + clen + (clen & 1);
         }
-        return Err(format!("No PCHK chunk found in NKSF file {}", preset_path.display()));
+        return Err(format!(
+            "No PCHK chunk found in NKSF file {}",
+            preset_path.display()
+        ));
     }
 
     // 5. Steinberg `.vstpreset` (`VST3` 48-byte header) -> extract `Comp` chunk
@@ -178,7 +183,10 @@ impl Vst3DaemonPool {
             ));
         }
         if !vst3_path.exists() {
-            return Err(format!("VST3 plugin bundle not found: {}", vst3_path.display()));
+            return Err(format!(
+                "VST3 plugin bundle not found: {}",
+                vst3_path.display()
+            ));
         }
         let pool = Self {
             daemon_bin,
@@ -239,9 +247,7 @@ impl Vst3DaemonPool {
                 p.stdin
                     .write_all(&(state_bytes.len() as u32).to_le_bytes())
                     .map_err(|e| e.to_string())?;
-                p.stdin
-                    .write_all(state_bytes)
-                    .map_err(|e| e.to_string())?;
+                p.stdin.write_all(state_bytes).map_err(|e| e.to_string())?;
                 p.stdin.flush().map_err(|e| e.to_string())?;
 
                 let mut hdr = [0u8; 5];
@@ -333,12 +339,8 @@ impl Vst3DaemonPool {
             let byte_len = len_field * 4;
             let mut raw_l = vec![0u8; byte_len];
             let mut raw_r = vec![0u8; byte_len];
-            p.stdout
-                .read_exact(&mut raw_l)
-                .map_err(|e| e.to_string())?;
-            p.stdout
-                .read_exact(&mut raw_r)
-                .map_err(|e| e.to_string())?;
+            p.stdout.read_exact(&mut raw_l).map_err(|e| e.to_string())?;
+            p.stdout.read_exact(&mut raw_r).map_err(|e| e.to_string())?;
 
             let mut left = Vec::with_capacity(len_field);
             let mut right = Vec::with_capacity(len_field);

@@ -256,8 +256,9 @@ fn main() -> Result<(), String> {
                     .map(|par| par.to_string_lossy().into_owned())
                     .unwrap_or_default();
                 if actual_file.is_file() {
-                    raw_preset_bytes = std::fs::read(&actual_file)
-                        .map_err(|e| format!("Failed reading preset {}: {e}", actual_file.display()))?;
+                    raw_preset_bytes = std::fs::read(&actual_file).map_err(|e| {
+                        format!("Failed reading preset {}: {e}", actual_file.display())
+                    })?;
                     resolved_preset_file = Some(actual_file);
                 }
             }
@@ -306,12 +307,8 @@ fn main() -> Result<(), String> {
                 session.forensics.stereo_width
             );
 
-            let sands_cat = classify_sands_category(
-                &category,
-                &folder_hint,
-                &name,
-                &session.forensics,
-            );
+            let sands_cat =
+                classify_sands_category(&category, &folder_hint, &name, &session.forensics);
 
             let cfg = CompilerConfig {
                 generations,
@@ -385,7 +382,9 @@ fn main() -> Result<(), String> {
                 "keys" | "lead" | "arp" | "ep" => expressive_keys_phrase(sample_rate),
                 _ => {
                     let cat_lower = spec.category.to_ascii_lowercase();
-                    if format!("{:?}", spec.voice_mode).contains("Mono") || cat_lower.contains("bass") {
+                    if format!("{:?}", spec.voice_mode).contains("Mono")
+                        || cat_lower.contains("bass")
+                    {
                         acid_bassline_sequence(sample_rate)
                     } else if cat_lower.contains("pad")
                         || cat_lower.contains("string")
@@ -617,10 +616,7 @@ fn run_benchmark(
         PathBuf::from(format!("target/release/libsimulacrum_abi.{ext}")),
         PathBuf::from(format!("target/debug/libsimulacrum_abi.{ext}")),
     ];
-    let sim_abi_lib = sim_abi_candidates
-        .iter()
-        .find(|p| p.exists())
-        .cloned();
+    let sim_abi_lib = sim_abi_candidates.iter().find(|p| p.exists()).cloned();
 
     let targets: &[TargetSpec] = &[
         // --- Family 1: Open303 (TB-303 Diode-Ladder Acid Engine) ---
@@ -721,9 +717,7 @@ fn run_benchmark(
     println!(
         "====================================================================================="
     );
-    println!(
-        " SIMULACRUM PATCH FOUNDRY — CROSS-SYNTH BLIND PROBE & HELD-OUT SEQUENCE BENCHMARK"
-    );
+    println!(" SIMULACRUM PATCH FOUNDRY — CROSS-SYNTH BLIND PROBE & HELD-OUT SEQUENCE BENCHMARK");
     println!(
         "====================================================================================="
     );
@@ -744,7 +738,10 @@ fn run_benchmark(
         let target_oracle =
             WebAbiSharedLibOracle::load(t.id, &lib_path, preset_bytes.clone(), None)?;
 
-        println!("\n--> [{}] Target: {} :: {}", t.id, t.engine_label, t.preset_rel_path);
+        println!(
+            "\n--> [{}] Target: {} :: {}",
+            t.id, t.engine_label, t.preset_rel_path
+        );
         let session = run_active_probes(&target_oracle, sr)?;
         println!(
             "    Forensics: mode={:?}, glide={:.1}ms, harm={:.2}, odd/even={:.2}, accent={:.2}, dist={:.2}, centroid={:.0}Hz, width={:.2}, lfo={:.1}Hz/{:.1}c",
@@ -791,8 +788,11 @@ fn run_benchmark(
 
         // Baseline: loudness-matched default Init-Saw patch
         let mut init_patch = SimulacrumEngine::default_patch();
-        let init_probe = SimulacrumNativeOracle::new(init_patch.clone())
-            .render(sr, seq.total_frames, &seq.events)?;
+        let init_probe = SimulacrumNativeOracle::new(init_patch.clone()).render(
+            sr,
+            seq.total_frames,
+            &seq.events,
+        )?;
         if init_probe.rms() > 1e-4 {
             init_patch.master_gain =
                 (0.45 * (target_seq_audio.rms() / init_probe.rms())).clamp(0.03, 3.0);
@@ -807,13 +807,24 @@ fn run_benchmark(
                 WebAbiSharedLibOracle::load(t.simulacrum_name, abi_so, patch_json.clone(), None)?;
             abi_oracle.render(sr, seq.total_frames, &seq.events)?
         } else {
-            SimulacrumNativeOracle::new(compiled_patch.clone())
-                .render(sr, seq.total_frames, &seq.events)?
+            SimulacrumNativeOracle::new(compiled_patch.clone()).render(
+                sr,
+                seq.total_frames,
+                &seq.events,
+            )?
         };
         let clone_metrics = analyzer.compare(&target_seq_prep, &clone_audio);
 
-        target_seq_audio.write_wav(&report_dir.join("audio").join(format!("{}_target.wav", t.id)))?;
-        clone_audio.write_wav(&report_dir.join("audio").join(format!("{}_simulacrum.wav", t.id)))?;
+        target_seq_audio.write_wav(
+            &report_dir
+                .join("audio")
+                .join(format!("{}_target.wav", t.id)),
+        )?;
+        clone_audio.write_wav(
+            &report_dir
+                .join("audio")
+                .join(format!("{}_simulacrum.wav", t.id)),
+        )?;
 
         let stft_imp = init_metrics.multi_res_stft_db - clone_metrics.multi_res_stft_db;
         let erb_imp = init_metrics.erb_envelope_db - clone_metrics.erb_envelope_db;
@@ -883,7 +894,10 @@ fn run_benchmark(
     let md = format_markdown_report(&entries);
     std::fs::write(report_dir.join("VALIDATION_REPORT.md"), &md).map_err(|e| e.to_string())?;
 
-    println!("\n==> Saved full benchmark report to {}/VALIDATION_REPORT.md", report_dir.display());
+    println!(
+        "\n==> Saved full benchmark report to {}/VALIDATION_REPORT.md",
+        report_dir.display()
+    );
     Ok(())
 }
 
@@ -892,7 +906,9 @@ fn format_markdown_report(entries: &[BenchmarkEntryReport]) -> String {
     out.push_str("# Simulacrum Cross-Synth Validation Report\n\n");
     out.push_str("Evaluated strictly on **held-out multi-bar musical MIDI sequences** (never seen during active probing or optimization) through the `WEB_INSTRUMENT_ABI_V1` (`0x46574901`) binary interface.\n\n");
     out.push_str("| Patch ID | Source Synth Engine | S&S Category & Buckets | Synthesized Topology | Voice Mode | Held-Out Sequence | Init MR-STFT (dB) | Simulacrum MR-STFT (dB) | ERB Env (dB) | Timbre Cosine | Env Corr | Patch Size |\n");
-    out.push_str("| :--- | :--- | :--- | :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |\n");
+    out.push_str(
+        "| :--- | :--- | :--- | :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |\n",
+    );
 
     let n = entries.len().max(1) as f32;
     let mut sum_init_stft = 0.0f32;

@@ -2,14 +2,18 @@
 //!
 //! Every preset specifies its own tailored voice and FX topology (`Wavetable`, `VirtualAnalog`, `FmOperators`,
 //! or `HybridWtVa`, routed through nonlinear ZDF `SVF` / `Ladder` / `AcidDiode` filters and a stereo master bus).
+#![cfg_attr(not(feature = "std"), no_std)]
 #![forbid(unsafe_code)]
+
+extern crate alloc;
 
 pub mod dsp;
 pub mod engine;
+pub mod math;
 pub mod patch;
 pub mod taxonomy;
 
-pub use dsp::{clamp_sample_rate, MAX_SAMPLE_RATE, MIN_SAMPLE_RATE};
+pub use dsp::{clamp_sample_rate, TuningTable, MAX_SAMPLE_RATE, MIN_SAMPLE_RATE};
 pub use engine::{MacroState, SimulacrumEngine, MAX_VOICES};
 pub use patch::{
     default_waveshaper_curve, AdsrSpec, FilterSpec, FilterTopology, FmGroupSpec, FmOperatorSpec,
@@ -88,15 +92,17 @@ mod tests {
         engine.process_block(&mut l, &mut r);
         assert!(l.iter().all(|x| x.is_finite() && x.abs() <= 1.05));
         let dc_mean = l[1024..].iter().sum::<f32>() / 1024.0;
-        assert!(dc_mean.abs() < 0.12, "DC blocker keeps offset bounded: {dc_mean}");
+        assert!(
+            dc_mean.abs() < 0.12,
+            "DC blocker keeps offset bounded: {dc_mean}"
+        );
     }
 
     #[test]
     fn extended_sample_rates_from_4khz_to_768khz_and_set_sample_rate() {
         for &sr in &[
-            4_000.0, 8_000.0, 11_025.0, 22_050.0, 37_800.0, 44_056.0, 44_100.0, 47_952.0,
-            48_000.0, 48_048.0, 88_200.0, 96_000.0, 176_400.0, 192_000.0, 352_800.0, 384_000.0,
-            768_000.0,
+            4_000.0, 8_000.0, 11_025.0, 22_050.0, 37_800.0, 44_056.0, 44_100.0, 47_952.0, 48_000.0,
+            48_048.0, 88_200.0, 96_000.0, 176_400.0, 192_000.0, 352_800.0, 384_000.0, 768_000.0,
         ] {
             let mut engine = SimulacrumEngine::new(sr);
             assert!((engine.sample_rate() - sr).abs() < 1e-3);
@@ -115,7 +121,10 @@ mod tests {
             assert!(l.iter().all(|x| x.is_finite()), "non-finite L at {sr} Hz");
             assert!(r.iter().all(|x| x.is_finite()), "non-finite R at {sr} Hz");
             let rms = (l.iter().map(|x| x * x).sum::<f32>() / frames as f32).sqrt();
-            assert!(rms > 0.01, "expected audible output at {sr} Hz, got rms={rms}");
+            assert!(
+                rms > 0.01,
+                "expected audible output at {sr} Hz, got rms={rms}"
+            );
         }
 
         // Dynamic sample-rate switch preserves loaded patch
@@ -153,5 +162,103 @@ mod tests {
             (1.30..=1.55).contains(&peak),
             "expected ~1.41x 30 Hz shelf gain at 384 kHz, got {peak}"
         );
+    }
+
+    #[test]
+    fn mpe_per_channel_pitchbend_microtonal_tuning_and_deterministic_reseed() {
+        let mut engine = SimulacrumEngine::with_seed(48_000.0, 42);
+        // Pure sine wavetable patch with bypass filter so frequency measurement via zero crossings is exact
+        let mut patch = SimulacrumEngine::default_patch();
+        patch.generator = VoiceGeneratorSpec::Wavetable(WavetableSpec {
+            frames: alloc::vec![HarmonicFrame {
+                magnitudes: alloc::vec![1.0],
+                phases: alloc::vec![],
+            }],
+            frame_pos: 0.0,
+            env_to_frame: 0.0,
+            unison_voices: 1,
+            unison_detune_cents: 0.0,
+            stereo_spread: 0.0,
+            phase_reset: true,
+        });
+        patch.filter.topology = FilterTopology::Bypass;
+        patch.amp_env.attack_ms = 0.5;
+        engine.load_patch(patch);
+
+        // 1. Microtonal 432 Hz concert pitch + Just Intonation major third (+386.31 cents on key 64 vs 400 cents)
+        let ji = TuningTable::from_scale_cents(
+            432.0,
+            69,
+            &[
+                0.0, 111.73, 203.91, 315.64, 386.31, 498.04, 590.22, 701.96, 813.69, 884.36,
+                996.09, 1088.27,
+            ],
+            1200.0,
+        );
+        engine.set_tuning_table(ji);
+        engine.midi_event(0x90, 69, 127); // A4 = 432 Hz
+        let mut l = alloc::vec![0.0f32; 24_000]; // 0.5 s -> 216 cycles of 432 Hz
+        let mut r = alloc::vec![0.0f32; 24_000];
+        engine.process_block(&mut l, &mut r);
+        let mut crossings = 0usize;
+        for i in 1..l.len() {
+            if l[i - 1] <= 0.0 && l[i] > 0.0 {
+                crossings += 1;
+            }
+        }
+        assert!(
+            (215..=217).contains(&crossings),
+            "expected ~216 cycles at 432 Hz A4, got {crossings}"
+        );
+
+        // 2. MPE per-channel independent pitchbend:
+        // Channel 1 holds A4 (440 Hz, 0 bend), Channel 2 holds A4 bent up +12 st (880 Hz) with +/-48 st range
+        engine.set_tuning_table(TuningTable::equal_temperament(440.0));
+        engine.set_mpe_mode(true, 48.0);
+        engine.all_sound_off();
+
+        engine.midi_event(0x91, 69, 100); // Ch 1: 440 Hz
+        engine.midi_event(0x92, 69, 100); // Ch 2: starts at 440 Hz
+                                          // Pitchbend on Ch 2: +12 / 48 = +0.25 -> raw = 8192 + 2048 = 10240 (lsb = 0, msb = 80)
+        engine.midi_event(0xE2, 0, 80);
+        // Channel pressure & CC74 slide on Ch 2
+        engine.midi_event(0xD2, 110, 0);
+        engine.midi_event(0xB2, 74, 120);
+        engine.process_block(&mut l[..2048], &mut r[..2048]);
+        assert!(l[..2048].iter().all(|x| x.is_finite()));
+
+        // Release ONLY Ch 2 -> Ch 1 remains sounding unbent at 440 Hz!
+        engine.midi_event(0x82, 69, 0);
+        engine.process_block(&mut l[..12_000], &mut r[..12_000]); // let Ch 2 release finish
+        engine.process_block(&mut l, &mut r); // measure Ch 1 over 0.5 s = 220 cycles of 440 Hz
+        let mut ch1_crossings = 0usize;
+        for i in 1..l.len() {
+            if l[i - 1] <= 0.0 && l[i] > 0.0 {
+                ch1_crossings += 1;
+            }
+        }
+        assert!(
+            (219..=221).contains(&ch1_crossings),
+            "Ch 1 must stay unbent at 440 Hz (~220 cycles) while Ch 2 bent +12 st, got {ch1_crossings}"
+        );
+
+        // 3. Deterministic `reseed` reproduces bit-identical noise/drift buffers
+        let mut noisy = SimulacrumEngine::default_patch();
+        noisy.transient.sustain_noise_level = 0.4;
+        engine.set_mpe_mode(false, 2.0);
+        engine.load_patch(noisy);
+
+        engine.reseed(0xCAFE_BABE);
+        engine.midi_event(0x90, 60, 100);
+        let mut pass1 = [0.0f32; 256];
+        let mut pass1_r = [0.0f32; 256];
+        engine.process_block(&mut pass1, &mut pass1_r);
+
+        engine.reseed(0xCAFE_BABE);
+        engine.midi_event(0x90, 60, 100);
+        let mut pass2 = [0.0f32; 256];
+        let mut pass2_r = [0.0f32; 256];
+        engine.process_block(&mut pass2, &mut pass2_r);
+        assert_eq!(pass1, pass2, "reseed must yield bit-exact replay");
     }
 }

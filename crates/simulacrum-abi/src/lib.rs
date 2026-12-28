@@ -1,20 +1,21 @@
 //! `simulacrum-abi`: `WEB_INSTRUMENT_ABI_V1` (`0x46574901`) FFI exports for native (`.so`/`.dylib`)
 //! and WebAssembly (`wasm32-unknown-unknown` `AudioWorklet`) hosts.
 
+#![allow(clippy::missing_safety_doc)]
+
 use std::alloc::{alloc, dealloc, Layout};
 use std::ffi::{c_char, c_void, CString};
 use std::slice;
 use std::sync::Mutex;
 
-use simulacrum_core::SimulacrumEngine;
+use simulacrum_core::{SimulacrumEngine, TuningTable};
 
 pub const WEB_INSTRUMENT_ABI_V1: u32 = 0x4657_4901;
 pub const ABI_BLOCK_SIZE: i32 = 32;
 
 static LAST_ERROR: Mutex<Option<CString>> = Mutex::new(None);
 static EMPTY_CSTR: &[u8] = b"\0";
-static SOURCE_INFO: &[u8] =
-    b"MIT https://github.com/signalsandsorcery/simulacrum-synth 0.1.0\0";
+static SOURCE_INFO: &[u8] = b"MIT https://github.com/signalsandsorcery/simulacrum-synth 0.1.0\0";
 
 fn set_last_error(msg: &str) {
     if let Ok(mut guard) = LAST_ERROR.lock() {
@@ -163,6 +164,53 @@ pub unsafe extern "C" fn wasm_synth_midi_event(
     }
     let engine = unsafe { &mut *(handle as *mut SimulacrumEngine) };
     engine.midi_event(status, data1, data2);
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn wasm_synth_reseed(handle: *mut c_void, seed: u32) {
+    if handle.is_null() {
+        return;
+    }
+    let engine = unsafe { &mut *(handle as *mut SimulacrumEngine) };
+    engine.reseed(seed);
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn wasm_synth_set_mpe_mode(
+    handle: *mut c_void,
+    enabled: i32,
+    pitch_bend_range_semitones: f32,
+) {
+    if handle.is_null() {
+        return;
+    }
+    let engine = unsafe { &mut *(handle as *mut SimulacrumEngine) };
+    engine.set_mpe_mode(enabled != 0, pitch_bend_range_semitones);
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn wasm_synth_set_concert_pitch(handle: *mut c_void, a4_hz: f32) {
+    if handle.is_null() || !a4_hz.is_finite() || a4_hz <= 0.0 {
+        return;
+    }
+    let engine = unsafe { &mut *(handle as *mut SimulacrumEngine) };
+    engine.set_concert_pitch_hz(a4_hz);
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn wasm_synth_set_tuning_table(
+    handle: *mut c_void,
+    a4_hz: f32,
+    semitones_128: *const f32,
+) {
+    if handle.is_null() || semitones_128.is_null() || !a4_hz.is_finite() || a4_hz <= 0.0 {
+        return;
+    }
+    let engine = unsafe { &mut *(handle as *mut SimulacrumEngine) };
+    let slice = unsafe { slice::from_raw_parts(semitones_128, 128) };
+    let mut table = TuningTable::equal_temperament(a4_hz);
+    table.semitones.copy_from_slice(slice);
+    engine.set_tuning_table(table);
 }
 
 #[no_mangle]
