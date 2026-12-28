@@ -1,3 +1,5 @@
+![Simulacrum by Signals & Sorcery](docs/images/simulacrum.png)
+
 # Simulacrum
 
 > *"Instead of starting with the synth to create patches, start with the patch to create the synth."*
@@ -24,6 +26,11 @@ Out of the box, this repository ships **both**:
 
 ## How the Transmutation Works
 
+![The Foundry probes a synth with MIDI, analyzes 48 ERB bands, fits a model, checks it against unseen phrases, and exports PatchSpec JSON.](docs/images/foundry.png)
+
+<details>
+<summary>View the detailed compilation steps as text</summary>
+
 ```text
 ┌──────────────────────────────┐
 │  Any Target Synth + Preset   │  VST3 · AudioUnit · Headless C++ (.dylib / .so)
@@ -44,6 +51,8 @@ Out of the box, this repository ships **both**:
 │   PatchSpec JSON (3–8 KB)    │ ──► simulacrum-core (Rust)  &  simulacrum_abi.wasm (319 KB WebAudio)
 └──────────────────────────────┘
 ```
+
+</details>
 
 ---
 
@@ -241,6 +250,8 @@ chmod +x ./scripts/pedalboard_vst_oracle.py
 ---
 
 ## Step 3: Embed Simulacrum in Your Own Software
+
+![The playback engine takes a PatchSpec and MIDI, synthesizes up to 16 voices, filters each voice, then mixes and processes the stereo output.](docs/images/playback-engine.png)
 
 ### Option 1: Pure Rust (`simulacrum-core`)
 `simulacrum-core` has `#![forbid(unsafe_code)]`, zero runtime allocations on the audio thread, and depends only on `serde` / `serde_json` for loading `PatchSpec` JSONs:
