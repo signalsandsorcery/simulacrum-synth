@@ -71,16 +71,9 @@ Any installed macOS `.vst3` (`/Library/Audio/Plug-Ins/VST3/`) can be hosted dire
 ```
 
 ### Unified Signals & Sorcery Multi-Synth Library (`library/`)
-`library/` now contains **3,369 QA-verified, two-tier deduplicated Simulacrum presets** (28 MB total JSON, `3,369 / 3,369` verified through `simulacrum_abi.wasm`):
-- **u-he Diva** (Factory + Atmos/Deform/Oxide/Performer): **1,575** presets
-- **Surge XT** (S&S Curated `~/Documents/Surge XT` + Factory): **673** presets
-- **OB-Xf** (Oberheim Polyphonic Virtual Analog): **480** presets
-- **Vital**: **297** presets
-- **Xfer Serum**: **278** presets
-- **MSFA DX7** (6-Operator FM): **39** presets
-- **Open303** (TB-303 Diode-Ladder Acid): **27** presets
-- *(Note on Native Instruments Massive X: `.nksf` RIFF `PCHK` unwrapping is built into `vst3_daemon.rs`; run `simulacrum crawl --synth "Massive X" --vst3 "/Library/Audio/Plug-Ins/VST3/Massive X.vst3" --bank-dir "/Users/Shared/Massive X Factory Library" --out-library library` whenever Native Access / `NTKDaemon` is active on the host Mac.)*
+`library/` contains **3,369 QA-verified, two-tier deduplicated Simulacrum presets** (28 MB total JSON, `3,369 / 3,369` verified through `simulacrum_abi.wasm`) spanning wavetable, polyphonic virtual-analog, 4-operator FM, and diode-ladder acid topologies:
 - **Coverage & Fidelity:** Populates **24/24** official S&S categories and **44/44** Desktop `-Low`/`-Hi` register buckets at **`1.68 dB`** mean held-out Multi-Resolution STFT error, **`5.61 dB`** mean Log-ERB error, and **`0.960`** mean timbre cosine similarity.
+- **Incremental Deduplication:** Pre-probe `source_sha256` + post-probe `afp1` acoustic fingerprinting prevent duplicate imports when crawling updated preset banks.
 
 ### Optional Python `pedalboard` Fallback Bridge
 ```bash

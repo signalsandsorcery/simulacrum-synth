@@ -5,9 +5,9 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 OUT_DIR="${REPO_ROOT}/target/oracles"
 mkdir -p "${OUT_DIR}"
 
-VST3_SDK_ROOT="${VST3_SDK_ROOT:-/Users/stevehiehn/sas-lab/cache/vst3sdk/v3.8.1_build_84/root}"
+VST3_SDK_ROOT="${VST3_SDK_ROOT:-${HOME}/.cache/vst3sdk}"
 if [[ ! -d "${VST3_SDK_ROOT}/pluginterfaces" ]]; then
-  echo "ERROR: VST3_SDK_ROOT not found at ${VST3_SDK_ROOT}" >&2
+  echo "ERROR: VST3_SDK_ROOT not found at ${VST3_SDK_ROOT} (set VST3_SDK_ROOT=/path/to/vst3sdk)" >&2
   exit 1
 fi
 
