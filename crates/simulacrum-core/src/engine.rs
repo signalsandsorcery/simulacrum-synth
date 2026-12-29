@@ -8,10 +8,13 @@ use alloc::vec::Vec;
 use core::f32::consts::TAU;
 
 use crate::dsp::{
-    clamp_sample_rate, fast_tanh, midi_to_hz_at, poly_blep, Biquad, CurvedAdsr, MasterBus,
-    MipWavetableBank, NonlinearWaveshaper, Rng32, TuningTable, VoiceFilter,
+    clamp_sample_rate, fast_tanh, poly_blep, Biquad, CurvedAdsr, MasterBus, MipWavetableBank,
+    NonlinearWaveshaper, PreparedAdsr, PreparedFilter, PreparedMasterFx, PreparedWaveshaper, Rng32,
+    TuningTable, VoiceFilter,
 };
-use crate::math::{exp_f32, floor_f32, fract_f32, fract_f64, powf_f32, sin_f32, sqrt_f32};
+use crate::math::{
+    exp2_f32, exp_f32, floor_f32, fract_f32, fract_f64, powf_f32, sin_f32, sqrt_f32,
+};
 use crate::patch::{
     AdsrSpec, FilterSpec, FilterTopology, FmGroupSpec, HarmonicFrame, PatchSpec, VirtualAnalogSpec,
     VoiceGeneratorSpec, VoiceMode, WaveshaperSpec, WavetableSpec,
@@ -740,22 +743,25 @@ impl SimulacrumEngine {
         let sr = self.sample_rate;
         let inv_sr = 1.0 / sr;
 
-        // Effective macro-modulated envelopes & FX
+        // Effective macro-modulated envelopes & FX (precomputed once per block)
         let atk_scale = powf_f32(2.0, self.macros.attack * 1.5);
         let dec_scale = powf_f32(2.0, self.macros.decay_release * 1.5);
         let mut amp_env_spec = self.patch.amp_env;
         amp_env_spec.attack_ms *= atk_scale;
         amp_env_spec.decay_ms *= dec_scale;
         amp_env_spec.release_ms *= dec_scale;
+        let amp_env_prep = PreparedAdsr::new(sr, &amp_env_spec, 1.0);
 
         let mut mod_env_spec = self.patch.mod_env;
         mod_env_spec.attack_ms *= atk_scale;
         mod_env_spec.decay_ms *= dec_scale;
         mod_env_spec.release_ms *= dec_scale;
+        let mod_env_prep = PreparedAdsr::new(sr, &mod_env_spec, 1.0);
         // Authentic 303 accent shortens filter envelope decay to snappy ~180 ms
         let mut accent_mod_spec = mod_env_spec;
         accent_mod_spec.decay_ms = accent_mod_spec.decay_ms.min(185.0);
         accent_mod_spec.sustain = 0.0;
+        let accent_mod_prep = PreparedAdsr::new(sr, &accent_mod_spec, 1.0);
 
         let glide_coeff = if self.patch.glide_ms > 0.5 {
             1.0 - exp_f32(-1.0 / ((self.patch.glide_ms * 0.001) * sr).max(1.0))
@@ -775,6 +781,12 @@ impl SimulacrumEngine {
         } else {
             1.0
         };
+        let lfo_phase_inc = f64::from(self.patch.lfo.rate_hz) / f64::from(sr);
+        let lfo_shape = self.patch.lfo.shape.clamp(0.0, 1.0);
+        let vib_scale = self.patch.lfo.pitch_vibrato_cents * 0.01;
+        let trem_amt = self.patch.lfo.amp_tremolo.clamp(0.0, 0.9);
+        let noise_active = self.patch.transient.sustain_noise_level > 1e-4
+            || self.patch.transient.attack_burst_level > 1e-4;
 
         let limit = match self.patch.voice_mode {
             VoiceMode::Polyphonic => self.polyphony_limit.min(MAX_VOICES),
@@ -799,34 +811,118 @@ impl SimulacrumEngine {
         if self.macros.reverb.abs() > 1e-3 {
             eff_fx.reverb_mix = (eff_fx.reverb_mix + self.macros.reverb * 0.4).clamp(0.0, 1.0);
         }
+        let shaper_prep = PreparedWaveshaper::new(sr, &eff_shaper);
+        let fx_prep = PreparedMasterFx::new(sr, &eff_fx);
 
-        for n in 0..frames {
-            let mut mix_l = 0.0f32;
-            let mut mix_r = 0.0f32;
+        let mut f_spec = self.patch.filter;
+        if self.macros.resonance.abs() > 1e-3 {
+            f_spec.resonance = (f_spec.resonance + self.macros.resonance * 0.4).clamp(0.0, 0.985);
+        }
+        let filter_prep = PreparedFilter::new(sr, &f_spec);
+        let filter_env_scale = self.patch.filter.env_mod_octaves + self.macros.env_mod * 2.5;
+        let filter_macro_cutoff = self.macros.cutoff * 3.0;
+        let is_acid_mono = self.patch.voice_mode == VoiceMode::MonoLegatoAcid;
+        let per_voice_shaper = eff_shaper.per_voice && shaper_prep.active;
 
-            for v in &mut self.voices[..limit] {
-                if !v.active {
-                    continue;
+        // Precompute unison tables once per block for the active generator topology.
+        let wt_prep = match &self.patch.generator {
+            VoiceGeneratorSpec::Wavetable(wt) => Some(PreparedWtBlock::new(wt)),
+            VoiceGeneratorSpec::HybridWtVa { wavetable, .. } => {
+                Some(PreparedWtBlock::new(wavetable))
+            }
+            _ => None,
+        };
+        let va_prep = match &self.patch.generator {
+            VoiceGeneratorSpec::VirtualAnalog(va) => Some(PreparedVaBlock::new(va)),
+            VoiceGeneratorSpec::HybridWtVa { va, .. } => Some(PreparedVaBlock::new(va)),
+            _ => None,
+        };
+
+        let a4_hz = self.tuning.a4_hz;
+        let mpe_enabled = self.mpe_enabled;
+        let bend_range = self.pitch_bend_range_semi;
+        let global_bend = self.pitch_bend_semitones;
+        let ch0_bend = self.channel_bend_norm[0];
+        let filter_cutoff_base = self.patch.filter.cutoff_hz;
+        let filter_keytrack = self.patch.filter.keytrack;
+        let filter_vel_mod = self.patch.filter.vel_mod_octaves;
+        let filter_acc_mod = self.patch.filter.accent_sweep_octaves;
+        let filter_lfo_mod = self.patch.filter.lfo_mod_octaves;
+        let amp_vel_sens = self.patch.amp_vel_sens;
+        let accent_gain_boost = self.patch.accent_gain_boost;
+        let pitch_chirp_semi = self.patch.transient.pitch_chirp_semitones;
+        let sus_noise = self.patch.transient.sustain_noise_level;
+        let atk_burst = self.patch.transient.attack_burst_level;
+
+        // Render one active voice across the whole block to keep filter, envelope, and phase
+        // state hot in registers and hoist per-voice invariants out of the sample loop.
+        for v in &mut self.voices[..limit] {
+            if !v.active {
+                continue;
+            }
+
+            let active_mod_prep = if v.is_accent && is_acid_mono {
+                &accent_mod_prep
+            } else {
+                &mod_env_prep
+            };
+            let voice_drift_mult = match &self.patch.generator {
+                VoiceGeneratorSpec::VirtualAnalog(va)
+                | VoiceGeneratorSpec::HybridWtVa { va, .. } => {
+                    exp2_f32((v.analog_drift_semi * va.analog_drift_cents * 0.12) * (1.0 / 12.0))
                 }
+                _ => 1.0,
+            };
+            let fm_preps: [PreparedAdsr; 4] = match &self.patch.generator {
+                VoiceGeneratorSpec::FmOperators(fm) => {
+                    let key_above = ((v.current_note - 48.0) / 36.0).clamp(0.0, 2.0);
+                    core::array::from_fn(|i| {
+                        let rs = 1.0 + fm.ops[i].key_rate_scale * key_above * 2.0;
+                        PreparedAdsr::new(sr, &fm.ops[i].env, rs)
+                    })
+                }
+                _ => [amp_env_prep; 4],
+            };
 
-                let amp_e = v.amp_env.tick(&amp_env_spec, 1.0);
+            let voice_bend_semi = if mpe_enabled && v.channel > 0 {
+                ch0_bend * 2.0 + self.channel_bend_norm[v.channel as usize] * bend_range
+            } else {
+                global_bend
+            };
+            let voice_pressure = v
+                .poly_pressure
+                .max(self.channel_pressure[v.channel as usize]);
+            let voice_timbre = if mpe_enabled && v.channel > 0 {
+                self.channel_timbre[v.channel as usize]
+            } else {
+                0.0
+            };
+            let vel_gain = (1.0 - amp_vel_sens) + amp_vel_sens * v.velocity;
+            let press_gain = 1.0 + 0.25 * voice_pressure;
+            let vel_press_gain = vel_gain * press_gain;
+            let filter_const_oct = filter_vel_mod * v.velocity
+                + filter_macro_cutoff
+                + voice_timbre * 2.5
+                + voice_pressure * 0.75;
+
+            let mut last_pitch_note = f32::NAN;
+            let mut last_base_hz = 0.0f32;
+            let mut last_total_oct = f32::NAN;
+            let mut last_fc = filter_cutoff_base;
+
+            for n in 0..frames {
+                let amp_e = v.amp_env.tick_prepared(&amp_env_prep);
                 if !v.amp_env.is_active() {
                     v.active = false;
-                    continue;
+                    break;
                 }
 
-                let active_mod_spec =
-                    if v.is_accent && self.patch.voice_mode == VoiceMode::MonoLegatoAcid {
-                        &accent_mod_spec
-                    } else {
-                        &mod_env_spec
-                    };
-                let mod_e = v.mod_env.tick(active_mod_spec, 1.0);
+                let mod_e = v.mod_env.tick_prepared(active_mod_prep);
                 v.accent_cap *= accent_cap_decay;
 
                 // Pitch glide + vibrato + attack chirp
                 v.current_note += (v.target_note - v.current_note) * glide_coeff;
-                v.lfo_phase += f64::from(self.patch.lfo.rate_hz) / f64::from(sr);
+                v.lfo_phase += lfo_phase_inc;
                 if v.lfo_phase >= 1.0 {
                     v.lfo_phase -= 1.0;
                 }
@@ -834,50 +930,49 @@ impl SimulacrumEngine {
                 let lfo_phase32 = v.lfo_phase as f32;
                 let lfo_sine = sin_f32(lfo_phase32 * TAU);
                 let lfo_tri = 1.0 - 4.0 * (lfo_phase32 - 0.5).abs();
-                let shape = self.patch.lfo.shape.clamp(0.0, 1.0);
-                let lfo_raw = if shape <= 0.5 {
-                    let t = shape * 2.0;
+                let lfo_raw = if lfo_shape <= 0.5 {
+                    let t = lfo_shape * 2.0;
                     lfo_sine * (1.0 - t) + lfo_tri * t
                 } else {
-                    // Smooth stepped / Sample-&-Hold blend for `0.5 < shape <= 1.0`
-                    let t = (shape - 0.5) * 2.0;
+                    let t = (lfo_shape - 0.5) * 2.0;
                     let quant = (floor_f32(lfo_phase32 * 4.0) * 0.5 - 0.75).clamp(-1.0, 1.0);
                     lfo_tri * (1.0 - t) + quant * t
                 };
                 let lfo_sig = lfo_raw * v.lfo_fade;
 
-                let vib_semi = (self.patch.lfo.pitch_vibrato_cents * 0.01) * lfo_sig;
-                let chirp_semi = self.patch.transient.pitch_chirp_semitones * v.chirp_env;
+                let vib_semi = vib_scale * lfo_sig;
+                let chirp_semi = pitch_chirp_semi * v.chirp_env;
                 v.chirp_env *= chirp_decay;
 
-                let voice_bend_semi = if self.mpe_enabled && v.channel > 0 {
-                    self.channel_bend_norm[0] * 2.0
-                        + self.channel_bend_norm[v.channel as usize] * self.pitch_bend_range_semi
-                } else {
-                    self.pitch_bend_semitones
-                };
-                let voice_pressure = v
-                    .poly_pressure
-                    .max(self.channel_pressure[v.channel as usize]);
-                let voice_timbre = if self.mpe_enabled && v.channel > 0 {
-                    self.channel_timbre[v.channel as usize]
-                } else {
-                    0.0
-                };
-
                 let pitch_note = v.current_note + voice_bend_semi + vib_semi + chirp_semi;
-                let base_hz = midi_to_hz_at(pitch_note, self.tuning.a4_hz);
+                if pitch_note != last_pitch_note {
+                    last_pitch_note = pitch_note;
+                    last_base_hz = a4_hz * exp2_f32((pitch_note - 69.0) * (1.0 / 12.0));
+                }
+                let base_hz = last_base_hz;
 
                 // Synthesize voice generator
                 let (mut sig_l, mut sig_r) = match &self.patch.generator {
-                    VoiceGeneratorSpec::Wavetable(wt) => {
-                        Self::render_wt_voice(v, wt, &self.wt_bank, base_hz, inv_sr, mod_e)
-                    }
-                    VoiceGeneratorSpec::VirtualAnalog(va) => {
-                        Self::render_va_voice(v, va, base_hz, inv_sr, lfo_sig)
-                    }
+                    VoiceGeneratorSpec::Wavetable(wt) => Self::render_wt_voice(
+                        v,
+                        wt,
+                        wt_prep.as_ref().unwrap(),
+                        &self.wt_bank,
+                        base_hz,
+                        inv_sr,
+                        mod_e,
+                    ),
+                    VoiceGeneratorSpec::VirtualAnalog(va) => Self::render_va_voice(
+                        v,
+                        va,
+                        va_prep.as_ref().unwrap(),
+                        base_hz,
+                        voice_drift_mult,
+                        inv_sr,
+                        lfo_sig,
+                    ),
                     VoiceGeneratorSpec::FmOperators(fm) => {
-                        Self::render_fm_voice(v, fm, base_hz, inv_sr, pitch_note)
+                        Self::render_fm_voice(v, fm, &fm_preps, base_hz, inv_sr)
                     }
                     VoiceGeneratorSpec::HybridWtVa {
                         wavetable,
@@ -887,100 +982,100 @@ impl SimulacrumEngine {
                         let (wl, wr) = Self::render_wt_voice(
                             v,
                             wavetable,
+                            wt_prep.as_ref().unwrap(),
                             &self.wt_bank,
                             base_hz,
                             inv_sr,
                             mod_e,
                         );
-                        let (vl, vr) = Self::render_va_voice(v, va, base_hz, inv_sr, lfo_sig);
+                        let (vl, vr) = Self::render_va_voice(
+                            v,
+                            va,
+                            va_prep.as_ref().unwrap(),
+                            base_hz,
+                            voice_drift_mult,
+                            inv_sr,
+                            lfo_sig,
+                        );
                         let m = va_mix.clamp(0.0, 1.0);
                         (wl * (1.0 - m) + vl * m, wr * (1.0 - m) + vr * m)
                     }
                 };
 
                 // Parallel noise + transient attack burst
-                if self.patch.transient.sustain_noise_level > 1e-4
-                    || self.patch.transient.attack_burst_level > 1e-4
-                {
+                if noise_active {
                     let raw_n = v.rng.next_f32();
                     let (bp_n, _) = v.noise_bp.tick_stereo(raw_n, raw_n);
-                    let n_gain = self.patch.transient.sustain_noise_level
-                        + self.patch.transient.attack_burst_level * v.transient_env;
+                    let n_gain = sus_noise + atk_burst * v.transient_env;
                     sig_l += bp_n * n_gain;
                     sig_r += bp_n * n_gain;
                 }
                 v.transient_env *= trans_decay;
 
-                // Per-voice nonlinear ZDF filter
-                if self.patch.filter.topology != FilterTopology::Bypass {
-                    let key_oct = ((pitch_note - 60.0) / 12.0) * self.patch.filter.keytrack;
-                    let env_oct =
-                        (self.patch.filter.env_mod_octaves + self.macros.env_mod * 2.5) * mod_e;
-                    let vel_oct = self.patch.filter.vel_mod_octaves * v.velocity;
-                    let acc_oct = self.patch.filter.accent_sweep_octaves * v.accent_cap;
-                    let lfo_oct = self.patch.filter.lfo_mod_octaves * lfo_sig;
-                    let macro_oct =
-                        self.macros.cutoff * 3.0 + voice_timbre * 2.5 + voice_pressure * 0.75;
-
-                    let total_oct = (key_oct + env_oct + vel_oct + acc_oct + lfo_oct + macro_oct)
-                        .clamp(-6.0, 8.0);
-                    let fc = self.patch.filter.cutoff_hz * powf_f32(2.0, total_oct);
-
-                    let mut f_spec = self.patch.filter;
-                    if self.macros.resonance.abs() > 1e-3 {
-                        f_spec.resonance =
-                            (f_spec.resonance + self.macros.resonance * 0.4).clamp(0.0, 0.985);
+                // Per-voice nonlinear ZDF filter (shared stereo tan_f32 pre-warp)
+                if filter_prep.topology != FilterTopology::Bypass {
+                    let key_oct = ((pitch_note - 60.0) / 12.0) * filter_keytrack;
+                    let env_oct = filter_env_scale * mod_e;
+                    let acc_oct = filter_acc_mod * v.accent_cap;
+                    let lfo_oct = filter_lfo_mod * lfo_sig;
+                    let total_oct =
+                        (key_oct + env_oct + acc_oct + lfo_oct + filter_const_oct).clamp(-6.0, 8.0);
+                    if total_oct != last_total_oct {
+                        last_total_oct = total_oct;
+                        last_fc = filter_cutoff_base * exp2_f32(total_oct);
                     }
-
-                    sig_l = v.filter_l.process(sig_l, fc, &f_spec);
-                    if (sig_l - sig_r).abs() < 1e-6 {
-                        sig_r = sig_l;
-                    } else {
-                        sig_r = v.filter_r.process(sig_r, fc, &f_spec);
-                    }
+                    (sig_l, sig_r) = VoiceFilter::process_stereo_prepared(
+                        &mut v.filter_l,
+                        &mut v.filter_r,
+                        sig_l,
+                        sig_r,
+                        last_fc,
+                        &filter_prep,
+                    );
                 }
 
                 // Optional per-voice post-filter learnable waveshaper
-                if eff_shaper.per_voice && eff_shaper.mix > 1e-4 {
+                if per_voice_shaper {
                     let mono_same = (sig_l - sig_r).abs() < 1e-6;
-                    sig_l = v.shaper_l.process(sig_l, &eff_shaper);
+                    sig_l = v.shaper_l.process_prepared(sig_l, &shaper_prep);
                     if mono_same {
                         sig_r = sig_l;
                     } else {
-                        sig_r = v.shaper_r.process(sig_r, &eff_shaper);
+                        sig_r = v.shaper_r.process_prepared(sig_r, &shaper_prep);
                     }
                 }
 
                 // VCA with velocity sensitivity, accent boost, and tremolo
-                let vel_gain =
-                    (1.0 - self.patch.amp_vel_sens) + self.patch.amp_vel_sens * v.velocity;
                 let acc_boost = if v.is_accent {
-                    1.0 + self.patch.accent_gain_boost * (0.4 + 0.6 * v.accent_cap)
+                    1.0 + accent_gain_boost * (0.4 + 0.6 * v.accent_cap)
                 } else {
                     1.0
                 };
-                let trem = 1.0 - self.patch.lfo.amp_tremolo.clamp(0.0, 0.9) * (0.5 + 0.5 * lfo_sig);
-                let press_gain = 1.0 + 0.25 * voice_pressure;
-                let vca = amp_e * vel_gain * acc_boost * trem * press_gain;
+                let trem = 1.0 - trem_amt * (0.5 + 0.5 * lfo_sig);
+                let vca = amp_e * vel_press_gain * acc_boost * trem;
 
-                mix_l += sig_l * vca;
-                mix_r += sig_r * vca;
+                out_l[n] += sig_l * vca;
+                out_r[n] += sig_r * vca;
             }
+        }
 
-            // Optional post-VCA / bus nonlinear waveshaper (authentic 303 overdrive pedal & bus saturation)
-            if !eff_shaper.per_voice && eff_shaper.mix > 1e-4 {
+        let bus_shaper = !eff_shaper.per_voice && shaper_prep.active;
+        let master_gain = self.patch.master_gain;
+        for n in 0..frames {
+            let mut mix_l = out_l[n];
+            let mut mix_r = out_r[n];
+            if bus_shaper {
                 let mono_same = (mix_l - mix_r).abs() < 1e-6;
-                mix_l = self.bus_shaper_l.process(mix_l, &eff_shaper);
+                mix_l = self.bus_shaper_l.process_prepared(mix_l, &shaper_prep);
                 if mono_same {
                     mix_r = mix_l;
                 } else {
-                    mix_r = self.bus_shaper_r.process(mix_r, &eff_shaper);
+                    mix_r = self.bus_shaper_r.process_prepared(mix_r, &shaper_prep);
                 }
             }
-
-            let pre_l = mix_l * self.patch.master_gain;
-            let pre_r = mix_r * self.patch.master_gain;
-            let (post_l, post_r) = self.master_bus.tick(pre_l, pre_r, &eff_fx);
+            let (post_l, post_r) =
+                self.master_bus
+                    .tick_prepared(mix_l * master_gain, mix_r * master_gain, &fx_prep);
             out_l[n] = post_l;
             out_r[n] = post_r;
         }
@@ -990,12 +1085,13 @@ impl SimulacrumEngine {
     fn render_wt_voice(
         v: &mut Voice,
         wt: &WavetableSpec,
+        prep: &PreparedWtBlock,
         bank: &MipWavetableBank,
         base_hz: f32,
         inv_sr: f32,
         mod_e: f32,
     ) -> (f32, f32) {
-        let u_count = (wt.unison_voices.clamp(1, MAX_UNISON as u8)) as usize;
+        let u_count = prep.u_count;
         let frame_pos = (wt.frame_pos + wt.env_to_frame * mod_e).clamp(0.0, 1.0);
 
         if u_count == 1 {
@@ -1010,57 +1106,41 @@ impl SimulacrumEngine {
 
         let mut acc_l = 0.0f32;
         let mut acc_r = 0.0f32;
-        let norm = 1.0 / sqrt_f32(u_count as f32);
-        let center = (u_count - 1) as f32 * 0.5;
-
+        let base_dt = base_hz * inv_sr;
         for (i, phase) in v.phases.iter_mut().enumerate().take(u_count) {
-            let pos = ((i as f32) - center) / center.max(1.0);
-            let detune_semi = pos * (wt.unison_detune_cents * 0.01);
-            let hz = base_hz * powf_f32(2.0, detune_semi * (1.0 / 12.0));
-            let dt = (hz * inv_sr).clamp(1e-6, 0.48);
+            let dt = (base_dt * prep.det_mult[i]).clamp(1e-6, 0.48);
             let s = bank.sample(*phase, dt, frame_pos);
             *phase += dt;
             if *phase >= 1.0 {
                 *phase -= 1.0;
             }
-            let pan = 0.5 + 0.5 * pos * wt.stereo_spread.clamp(0.0, 1.0);
-            acc_l += s * sqrt_f32(1.0 - pan);
-            acc_r += s * sqrt_f32(pan);
+            acc_l += s * prep.pan_l[i];
+            acc_r += s * prep.pan_r[i];
         }
-        (acc_l * norm, acc_r * norm)
+        (acc_l * prep.norm, acc_r * prep.norm)
     }
 
     #[inline]
     fn render_va_voice(
         v: &mut Voice,
         va: &VirtualAnalogSpec,
+        prep: &PreparedVaBlock,
         base_hz: f32,
+        voice_drift_mult: f32,
         inv_sr: f32,
         lfo_sig: f32,
     ) -> (f32, f32) {
-        let u_count = (va.unison_voices.clamp(1, 4)) as usize;
-        let drift_semi = v.analog_drift_semi * va.analog_drift_cents * 0.12;
-        let drifted_hz = base_hz * powf_f32(2.0, drift_semi * (1.0 / 12.0));
+        let u_count = prep.u_count;
+        let drifted_dt = base_hz * voice_drift_mult * inv_sr;
         let pw = (va.osc1_pulse_width + va.pwm_depth * lfo_sig).clamp(0.06, 0.94);
         let saw_pulse = va.osc1_saw_pulse.clamp(0.0, 1.0);
-        let osc2_ratio = powf_f32(
-            2.0,
-            (va.osc2_semitones + va.osc2_detune_cents * 0.01) * (1.0 / 12.0),
-        );
+        let osc2_active = va.osc2_level > 1e-4;
 
         let mut acc_l = 0.0f32;
         let mut acc_r = 0.0f32;
-        let center = (u_count - 1) as f32 * 0.5;
-        let norm = 1.0 / sqrt_f32(u_count as f32);
 
         for i in 0..u_count {
-            let pos = if u_count > 1 {
-                ((i as f32) - center) / center.max(1.0)
-            } else {
-                0.0
-            };
-            let det_mult = powf_f32(2.0, (pos * va.unison_detune_cents * 0.01) * (1.0 / 12.0));
-            let dt1 = (drifted_hz * det_mult * inv_sr).clamp(1e-6, 0.46);
+            let dt1 = (drifted_dt * prep.det_mult[i]).clamp(1e-6, 0.46);
             let p1 = v.phases[i];
 
             // Bandlimited Saw
@@ -1080,8 +1160,8 @@ impl SimulacrumEngine {
 
             let mut s = saw1 * (1.0 - saw_pulse) + pulse1 * saw_pulse;
 
-            if va.osc2_level > 1e-4 {
-                let dt2 = (drifted_hz * det_mult * osc2_ratio * inv_sr).clamp(1e-6, 0.46);
+            if osc2_active {
+                let dt2 = (drifted_dt * prep.det_mult[i] * prep.osc2_ratio).clamp(1e-6, 0.46);
                 let p2 = v.osc2_phases[i];
                 let mut saw2 = 2.0 * p2 - 1.0 - poly_blep(p2, dt2);
                 if va.osc2_shape > 0.01 {
@@ -1099,16 +1179,15 @@ impl SimulacrumEngine {
                 if v.osc2_phases[i] >= 1.0 {
                     v.osc2_phases[i] -= 1.0;
                 }
-                s = (s + saw2 * va.osc2_level) / (1.0 + 0.5 * va.osc2_level);
+                s = (s + saw2 * va.osc2_level) * prep.osc2_norm;
             }
 
-            let pan = 0.5 + 0.5 * pos * va.stereo_spread.clamp(0.0, 1.0);
-            acc_l += s * sqrt_f32(1.0 - pan);
-            acc_r += s * sqrt_f32(pan);
+            acc_l += s * prep.pan_l[i];
+            acc_r += s * prep.pan_r[i];
         }
 
         if va.sub_level > 1e-4 {
-            let sub_dt = (drifted_hz * 0.5 * inv_sr).clamp(1e-6, 0.46);
+            let sub_dt = (drifted_dt * 0.5).clamp(1e-6, 0.46);
             let sub_s = sin_f32(v.sub_phase * TAU) * va.sub_level;
             v.sub_phase += sub_dt;
             if v.sub_phase >= 1.0 {
@@ -1118,24 +1197,22 @@ impl SimulacrumEngine {
             acc_r += sub_s * 0.7;
         }
 
-        (acc_l * norm, acc_r * norm)
+        (acc_l * prep.norm, acc_r * prep.norm)
     }
 
     #[inline]
     fn render_fm_voice(
         v: &mut Voice,
         fm: &FmGroupSpec,
+        fm_preps: &[PreparedAdsr; 4],
         base_hz: f32,
         inv_sr: f32,
-        pitch_note: f32,
     ) -> (f32, f32) {
         let mut op_out = [0.0f32; 4];
-        let key_above = ((pitch_note - 48.0) / 36.0).clamp(0.0, 2.0);
 
         for i in 0..4 {
             let op = &fm.ops[i];
-            let rate_scale = 1.0 + op.key_rate_scale * key_above * 2.0;
-            let env_val = v.fm_envs[i].tick(&op.env, rate_scale);
+            let env_val = v.fm_envs[i].tick_prepared(&fm_preps[i]);
             let vel_scale = (1.0 - op.vel_sens) + op.vel_sens * v.velocity;
             let amp = op.level * env_val * vel_scale;
 
@@ -1182,5 +1259,88 @@ impl SimulacrumEngine {
             0.0
         };
         (s, s)
+    }
+}
+
+struct PreparedWtBlock {
+    u_count: usize,
+    norm: f32,
+    det_mult: [f32; MAX_UNISON],
+    pan_l: [f32; MAX_UNISON],
+    pan_r: [f32; MAX_UNISON],
+}
+
+impl PreparedWtBlock {
+    #[inline]
+    fn new(wt: &WavetableSpec) -> Self {
+        let u_count = (wt.unison_voices.clamp(1, MAX_UNISON as u8)) as usize;
+        let norm = 1.0 / sqrt_f32(u_count as f32);
+        let center = (u_count - 1) as f32 * 0.5;
+        let spread = wt.stereo_spread.clamp(0.0, 1.0);
+        let mut det_mult = [1.0f32; MAX_UNISON];
+        let mut pan_l = [0.707_106_77_f32; MAX_UNISON];
+        let mut pan_r = [0.707_106_77_f32; MAX_UNISON];
+        if u_count > 1 {
+            for i in 0..u_count {
+                let pos = ((i as f32) - center) / center.max(1.0);
+                let detune_semi = pos * (wt.unison_detune_cents * 0.01);
+                det_mult[i] = exp2_f32(detune_semi * (1.0 / 12.0));
+                let pan = 0.5 + 0.5 * pos * spread;
+                pan_l[i] = sqrt_f32(1.0 - pan);
+                pan_r[i] = sqrt_f32(pan);
+            }
+        }
+        Self {
+            u_count,
+            norm,
+            det_mult,
+            pan_l,
+            pan_r,
+        }
+    }
+}
+
+struct PreparedVaBlock {
+    u_count: usize,
+    norm: f32,
+    osc2_ratio: f32,
+    osc2_norm: f32,
+    det_mult: [f32; 4],
+    pan_l: [f32; 4],
+    pan_r: [f32; 4],
+}
+
+impl PreparedVaBlock {
+    #[inline]
+    fn new(va: &VirtualAnalogSpec) -> Self {
+        let u_count = (va.unison_voices.clamp(1, 4)) as usize;
+        let norm = 1.0 / sqrt_f32(u_count as f32);
+        let center = (u_count - 1) as f32 * 0.5;
+        let spread = va.stereo_spread.clamp(0.0, 1.0);
+        let osc2_ratio = exp2_f32((va.osc2_semitones + va.osc2_detune_cents * 0.01) * (1.0 / 12.0));
+        let osc2_norm = 1.0 / (1.0 + 0.5 * va.osc2_level);
+        let mut det_mult = [1.0f32; 4];
+        let mut pan_l = [0.707_106_77_f32; 4];
+        let mut pan_r = [0.707_106_77_f32; 4];
+        for i in 0..u_count {
+            let pos = if u_count > 1 {
+                ((i as f32) - center) / center.max(1.0)
+            } else {
+                0.0
+            };
+            det_mult[i] = exp2_f32((pos * va.unison_detune_cents * 0.01) * (1.0 / 12.0));
+            let pan = 0.5 + 0.5 * pos * spread;
+            pan_l[i] = sqrt_f32(1.0 - pan);
+            pan_r[i] = sqrt_f32(pan);
+        }
+        Self {
+            u_count,
+            norm,
+            osc2_ratio,
+            osc2_norm,
+            det_mult,
+            pan_l,
+            pan_r,
+        }
     }
 }

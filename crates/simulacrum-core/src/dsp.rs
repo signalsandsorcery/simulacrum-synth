@@ -329,20 +329,198 @@ impl CurvedAdsr {
     pub fn level(&self) -> f32 {
         self.level
     }
+}
 
+/// Block-rate precomputed coefficients for [`CurvedAdsr`].
+#[derive(Debug, Clone, Copy)]
+pub struct PreparedAdsr {
+    pub atk_target: f32,
+    pub atk_coeff: f32,
+    pub dec_coeff: f32,
+    pub sus: f32,
+    pub sus_alpha: f32,
+    pub rel_coeff: f32,
+}
+
+impl PreparedAdsr {
     #[inline]
-    pub fn tick(&mut self, spec: &AdsrSpec, rate_scale: f32) -> f32 {
+    pub fn new(sample_rate: f32, spec: &AdsrSpec, rate_scale: f32) -> Self {
+        let sr = clamp_sample_rate(sample_rate);
         let curve = spec.curve.clamp(0.05, 1.0);
         let rs = rate_scale.max(0.25);
+        let atk_samples = ((spec.attack_ms.max(0.4) * 0.001) * sr / rs).max(1.0);
+        let dec_samples = ((spec.decay_ms.max(1.0) * 0.001) * sr / rs).max(1.0);
+        let rel_samples = ((spec.release_ms.max(1.5) * 0.001) * sr / rs).max(1.0);
+        let dec_tc = 1.5 + (1.0 - curve) * 3.5;
+        let rel_tc = 1.8 + (1.0 - curve) * 3.2;
+        let sus_alpha = if (sr - 48_000.0).abs() < 0.5 {
+            0.01
+        } else {
+            1.0 - powf_f32(0.99, 48_000.0 / sr)
+        };
+        Self {
+            atk_target: 1.0 + curve * 0.35,
+            atk_coeff: 1.0 - exp_f32(-2.2 / atk_samples),
+            dec_coeff: 1.0 - exp_f32(-dec_tc / dec_samples),
+            sus: spec.sustain.clamp(0.0, 1.0),
+            sus_alpha,
+            rel_coeff: 1.0 - exp_f32(-rel_tc / rel_samples),
+        }
+    }
+}
+
+/// Block-rate precomputed coefficients for [`NonlinearWaveshaper`].
+#[derive(Debug, Clone, Copy)]
+pub struct PreparedWaveshaper {
+    pub active: bool,
+    pub mix: f32,
+    pub one_minus_mix: f32,
+    pub hp_r: f32,
+    pub drive: f32,
+    pub bias: f32,
+    pub bias_offset: f32,
+    pub lp_g: f32,
+    pub dc_r: f32,
+    pub norm: f32,
+    pub curve: [f32; WAVESHAPER_POINTS],
+}
+
+impl PreparedWaveshaper {
+    #[inline]
+    pub fn new(sample_rate: f32, spec: &WaveshaperSpec) -> Self {
+        let sr = clamp_sample_rate(sample_rate);
+        let mix = spec.mix.clamp(0.0, 1.0);
+        if mix <= 1e-4 {
+            return Self {
+                active: false,
+                mix,
+                one_minus_mix: 1.0 - mix,
+                hp_r: 0.0,
+                drive: 1.0,
+                bias: 0.0,
+                bias_offset: 0.0,
+                lp_g: 0.0,
+                dc_r: 0.0,
+                norm: 1.0,
+                curve: spec.curve,
+            };
+        }
+        let hp_fc = spec.pre_hpf_hz.clamp(8.0, 450.0);
+        let drive = spec.pre_gain.clamp(0.25, 64.0);
+        let bias = spec.bias.clamp(-0.9, 0.9);
+        let os_sr = sr * 2.0;
+        let lp_fc = spec.post_lpf_hz.clamp(800.0, sr * 0.46);
+        Self {
+            active: true,
+            mix,
+            one_minus_mix: 1.0 - mix,
+            hp_r: exp_f32(-TAU * hp_fc / sr),
+            drive,
+            bias,
+            bias_offset: eval_waveshaper_curve(bias, &spec.curve),
+            lp_g: 1.0 - exp_f32(-TAU * lp_fc / os_sr),
+            dc_r: exp_f32(-TAU * 20.0 / sr),
+            norm: 1.0 / (1.0 + 0.15 * ln_1p_f32((drive - 1.0).max(0.0))),
+            curve: spec.curve,
+        }
+    }
+}
+
+/// Block-rate precomputed coefficients for [`VoiceFilter`].
+#[derive(Debug, Clone, Copy)]
+pub struct PreparedFilter {
+    pub topology: FilterTopology,
+    pub nyq: f32,
+    pub ladder_nyq: f32,
+    pub res: f32,
+    pub k: f32,
+    pub drive: f32,
+    pub inv_sqrt_drive: f32,
+    pub svf_morph: f32,
+    pub fb_hp_alpha: f32,
+    pub comp: f32,
+    pub diode_mode: bool,
+}
+
+impl PreparedFilter {
+    #[inline]
+    pub fn new(sample_rate: f32, spec: &FilterSpec) -> Self {
+        let sr = clamp_sample_rate(sample_rate);
+        let res = spec.resonance.clamp(0.0, 0.985);
+        let os_rate = sr * 2.0;
+        let (k, drive, diode_mode, comp) = match spec.topology {
+            FilterTopology::ZdfSvf2Pole => {
+                (2.0 - 1.96 * res, spec.drive.clamp(0.5, 6.0), false, 1.0)
+            }
+            FilterTopology::ZdfLadder4Pole => (
+                res * 4.05,
+                spec.drive.clamp(0.5, 10.0),
+                false,
+                1.0 + 0.25 * res,
+            ),
+            FilterTopology::AcidDiodeLadder => (
+                powf_f32(res, 0.82) * 4.45,
+                spec.drive.clamp(0.5, 10.0),
+                true,
+                1.0 + 0.45 * res,
+            ),
+            FilterTopology::Bypass => (0.0, 1.0, false, 1.0),
+        };
+        Self {
+            topology: spec.topology,
+            nyq: sr * 0.46,
+            ladder_nyq: sr * 0.45,
+            res,
+            k,
+            drive,
+            inv_sqrt_drive: 1.0 / sqrt_f32(drive),
+            svf_morph: spec.svf_morph.clamp(0.0, 1.0),
+            fb_hp_alpha: 1.0 - exp_f32(-TAU * 135.0 / os_rate),
+            comp,
+            diode_mode,
+        }
+    }
+}
+
+/// Block-rate precomputed coefficients for [`MasterBus`].
+#[derive(Debug, Clone, Copy)]
+pub struct PreparedMasterFx {
+    pub fx: MasterFxSpec,
+    pub drive_dc_alpha: f32,
+    pub reverb_damp: f32,
+}
+
+impl PreparedMasterFx {
+    #[inline]
+    pub fn new(sample_rate: f32, fx: &MasterFxSpec) -> Self {
+        let sr = clamp_sample_rate(sample_rate);
+        let is_48k = (sr - 48_000.0).abs() < 0.5;
+        let drive_dc_alpha = if is_48k {
+            0.002
+        } else {
+            1.0 - powf_f32(0.998, 48_000.0 / sr)
+        };
+        let raw_damp = fx.reverb_damping.clamp(0.05, 0.92);
+        let reverb_damp = if is_48k {
+            raw_damp
+        } else {
+            powf_f32(raw_damp, 48_000.0 / sr)
+        };
+        Self {
+            fx: *fx,
+            drive_dc_alpha,
+            reverb_damp,
+        }
+    }
+}
+
+impl CurvedAdsr {
+    #[inline]
+    pub fn tick_prepared(&mut self, prep: &PreparedAdsr) -> f32 {
         match self.stage {
             EnvStage::Idle => 0.0,
             EnvStage::Attack => {
-                let atk_samples =
-                    ((spec.attack_ms.max(0.4) * 0.001) * self.sample_rate / rs).max(1.0);
-                // Overshoot target slightly above 1.0 for authentic analog RC charging curve.
-                let target = 1.0 + curve * 0.35;
-                let coeff = 1.0 - exp_f32(-2.2 / atk_samples);
-                self.level += (target - self.level) * coeff;
+                self.level += (prep.atk_target - self.level) * prep.atk_coeff;
                 if self.level >= 1.0 {
                     self.level = 1.0;
                     self.stage = EnvStage::Decay;
@@ -350,34 +528,19 @@ impl CurvedAdsr {
                 self.level
             }
             EnvStage::Decay => {
-                let dec_samples =
-                    ((spec.decay_ms.max(1.0) * 0.001) * self.sample_rate / rs).max(1.0);
-                let time_const = 1.5 + (1.0 - curve) * 3.5;
-                let coeff = 1.0 - exp_f32(-time_const / dec_samples);
-                let sus = spec.sustain.clamp(0.0, 1.0);
-                self.level += (sus - self.level) * coeff;
-                if (self.level - sus).abs() < 1e-4 {
-                    self.level = sus;
+                self.level += (prep.sus - self.level) * prep.dec_coeff;
+                if (self.level - prep.sus).abs() < 1e-4 {
+                    self.level = prep.sus;
                     self.stage = EnvStage::Sustain;
                 }
                 self.level
             }
             EnvStage::Sustain => {
-                let sus = spec.sustain.clamp(0.0, 1.0);
-                let alpha = if (self.sample_rate - 48_000.0).abs() < 0.5 {
-                    0.01
-                } else {
-                    1.0 - powf_f32(0.99, 48_000.0 / self.sample_rate)
-                };
-                self.level += (sus - self.level) * alpha;
+                self.level += (prep.sus - self.level) * prep.sus_alpha;
                 self.level
             }
             EnvStage::Release => {
-                let rel_samples =
-                    ((spec.release_ms.max(1.5) * 0.001) * self.sample_rate / rs).max(1.0);
-                let time_const = 1.8 + (1.0 - curve) * 3.2;
-                let coeff = 1.0 - exp_f32(-time_const / rel_samples);
-                self.level -= self.level * coeff;
+                self.level -= self.level * prep.rel_coeff;
                 if self.level < 1e-4 {
                     self.level = 0.0;
                     self.stage = EnvStage::Idle;
@@ -385,6 +548,12 @@ impl CurvedAdsr {
                 self.level
             }
         }
+    }
+
+    #[inline]
+    pub fn tick(&mut self, spec: &AdsrSpec, rate_scale: f32) -> f32 {
+        let prep = PreparedAdsr::new(self.sample_rate, spec, rate_scale);
+        self.tick_prepared(&prep)
     }
 }
 
@@ -450,49 +619,38 @@ impl NonlinearWaveshaper {
     }
 
     #[inline]
-    pub fn process(&mut self, input: f32, spec: &WaveshaperSpec) -> f32 {
-        let mix = spec.mix.clamp(0.0, 1.0);
-        if mix <= 1e-4 {
+    pub fn process_prepared(&mut self, input: f32, p: &PreparedWaveshaper) -> f32 {
+        if !p.active {
             self.prev_in = input;
             return input;
         }
 
-        // 1-pole pre-shaper highpass (tightens sub-bass before heavy saturation, like 303 coupling cap)
-        let hp_fc = spec.pre_hpf_hz.clamp(8.0, 450.0);
-        let hp_r = exp_f32(-TAU * hp_fc / self.sample_rate);
-        let hp_out = hp_r * (self.pre_hp_y + input - self.pre_hp_x);
+        let hp_out = p.hp_r * (self.pre_hp_y + input - self.pre_hp_x);
         self.pre_hp_x = input;
         self.pre_hp_y = hp_out;
-
-        let drive = spec.pre_gain.clamp(0.25, 64.0);
-        let bias = spec.bias.clamp(-0.9, 0.9);
-        let bias_offset = eval_waveshaper_curve(bias, &spec.curve);
-
-        // 2x linear oversampling through the nonlinear LUT + 1-pole post-shaper anti-fizz lowpass
-        let os_sr = self.sample_rate * 2.0;
-        let lp_fc = spec.post_lpf_hz.clamp(800.0, self.sample_rate * 0.46);
-        let lp_g = 1.0 - exp_f32(-TAU * lp_fc / os_sr);
 
         let mid_x = 0.5 * (self.prev_in + hp_out);
         self.prev_in = hp_out;
 
-        let y_mid = eval_waveshaper_curve(mid_x * drive + bias, &spec.curve) - bias_offset;
-        self.post_lp += lp_g * (y_mid - self.post_lp);
+        let y_mid = eval_waveshaper_curve(mid_x * p.drive + p.bias, &p.curve) - p.bias_offset;
+        self.post_lp += p.lp_g * (y_mid - self.post_lp);
 
-        let y_cur = eval_waveshaper_curve(hp_out * drive + bias, &spec.curve) - bias_offset;
-        self.post_lp += lp_g * (y_cur - self.post_lp);
+        let y_cur = eval_waveshaper_curve(hp_out * p.drive + p.bias, &p.curve) - p.bias_offset;
+        self.post_lp += p.lp_g * (y_cur - self.post_lp);
 
-        // Tight 20 Hz DC blocker after asymmetric waveshaping
-        let dc_r = exp_f32(-TAU * 20.0 / self.sample_rate);
-        let wet = flush_denormal_f32(dc_r * (self.dc_y + self.post_lp - self.dc_x));
+        let wet = flush_denormal_f32(p.dc_r * (self.dc_y + self.post_lp - self.dc_x));
         self.pre_hp_y = flush_denormal_f32(self.pre_hp_y);
         self.post_lp = flush_denormal_f32(self.post_lp);
         self.dc_x = self.post_lp;
         self.dc_y = wet;
 
-        // Normalize gain gently when drive is high so loudness stays bounded before master_gain calibration
-        let norm = 1.0 / (1.0 + 0.15 * ln_1p_f32((drive - 1.0).max(0.0)));
-        input * (1.0 - mix) + (wet * norm) * mix
+        input * p.one_minus_mix + (wet * p.norm) * p.mix
+    }
+
+    #[inline]
+    pub fn process(&mut self, input: f32, spec: &WaveshaperSpec) -> f32 {
+        let p = PreparedWaveshaper::new(self.sample_rate, spec);
+        self.process_prepared(input, &p)
     }
 }
 
@@ -533,28 +691,90 @@ impl VoiceFilter {
 
     #[inline]
     pub fn process(&mut self, input: f32, cutoff_hz: f32, spec: &FilterSpec) -> f32 {
-        match spec.topology {
+        let p = PreparedFilter::new(self.sample_rate, spec);
+        self.process_prepared(input, cutoff_hz, &p)
+    }
+
+    #[inline]
+    pub fn process_prepared(&mut self, input: f32, cutoff_hz: f32, p: &PreparedFilter) -> f32 {
+        match p.topology {
             FilterTopology::Bypass => input,
-            FilterTopology::ZdfSvf2Pole => self.tick_svf(input, cutoff_hz, spec),
-            FilterTopology::ZdfLadder4Pole => self.tick_ladder(input, cutoff_hz, spec, false),
-            FilterTopology::AcidDiodeLadder => self.tick_ladder(input, cutoff_hz, spec, true),
+            FilterTopology::ZdfSvf2Pole => {
+                let fc = cutoff_hz.clamp(20.0, p.nyq);
+                let g = tan_f32(PI * fc / self.sample_rate);
+                let a1 = 1.0 / (1.0 + g * (g + p.k));
+                let a2 = g * a1;
+                let a3 = g * a2;
+                self.tick_svf_coeffs(input, a1, a2, a3, p)
+            }
+            FilterTopology::ZdfLadder4Pole | FilterTopology::AcidDiodeLadder => {
+                let fc = cutoff_hz.clamp(20.0, p.ladder_nyq);
+                let g = tan_f32(PI * fc / (self.sample_rate * 2.0));
+                let gg = g / (1.0 + g);
+                let g2 = gg * gg;
+                let g3 = g2 * gg;
+                let g4 = g3 * gg;
+                let inv_den = 1.0 / (1.0 + p.k * g4);
+                self.tick_ladder_coeffs(input, gg, g2, g3, inv_den, p)
+            }
+        }
+    }
+
+    /// Processes a stereo pair sharing one pre-warped `tan_f32` cutoff evaluation per sample.
+    #[inline]
+    pub fn process_stereo_prepared(
+        fl: &mut VoiceFilter,
+        fr: &mut VoiceFilter,
+        in_l: f32,
+        in_r: f32,
+        cutoff_hz: f32,
+        p: &PreparedFilter,
+    ) -> (f32, f32) {
+        match p.topology {
+            FilterTopology::Bypass => (in_l, in_r),
+            FilterTopology::ZdfSvf2Pole => {
+                let fc = cutoff_hz.clamp(20.0, p.nyq);
+                let g = tan_f32(PI * fc / fl.sample_rate);
+                let a1 = 1.0 / (1.0 + g * (g + p.k));
+                let a2 = g * a1;
+                let a3 = g * a2;
+                let out_l = fl.tick_svf_coeffs(in_l, a1, a2, a3, p);
+                let out_r = if (out_l - in_r).abs() < 1e-6 {
+                    out_l
+                } else {
+                    fr.tick_svf_coeffs(in_r, a1, a2, a3, p)
+                };
+                (out_l, out_r)
+            }
+            FilterTopology::ZdfLadder4Pole | FilterTopology::AcidDiodeLadder => {
+                let fc = cutoff_hz.clamp(20.0, p.ladder_nyq);
+                let g = tan_f32(PI * fc / (fl.sample_rate * 2.0));
+                let gg = g / (1.0 + g);
+                let g2 = gg * gg;
+                let g3 = g2 * gg;
+                let g4 = g3 * gg;
+                let inv_den = 1.0 / (1.0 + p.k * g4);
+                let out_l = fl.tick_ladder_coeffs(in_l, gg, g2, g3, inv_den, p);
+                let out_r = if (out_l - in_r).abs() < 1e-6 {
+                    out_l
+                } else {
+                    fr.tick_ladder_coeffs(in_r, gg, g2, g3, inv_den, p)
+                };
+                (out_l, out_r)
+            }
         }
     }
 
     #[inline]
-    fn tick_svf(&mut self, input: f32, cutoff_hz: f32, spec: &FilterSpec) -> f32 {
-        let nyq = self.sample_rate * 0.46;
-        let fc = cutoff_hz.clamp(20.0, nyq);
-        let g = tan_f32(PI * fc / self.sample_rate);
-        let res = spec.resonance.clamp(0.0, 0.985);
-        let k = 2.0 - 1.96 * res;
-        let drive = spec.drive.clamp(0.5, 6.0);
-
-        let x = fast_tanh(input * drive) / sqrt_f32(drive);
-        let a1 = 1.0 / (1.0 + g * (g + k));
-        let a2 = g * a1;
-        let a3 = g * a2;
-
+    fn tick_svf_coeffs(
+        &mut self,
+        input: f32,
+        a1: f32,
+        a2: f32,
+        a3: f32,
+        p: &PreparedFilter,
+    ) -> f32 {
+        let x = fast_tanh(input * p.drive) * p.inv_sqrt_drive;
         let v3 = x - self.s2;
         let v1 = a1 * self.s1 + a2 * v3;
         let v2 = self.s2 + a2 * self.s1 + a3 * v3;
@@ -564,58 +784,40 @@ impl VoiceFilter {
 
         let lp = v2;
         let bp = v1;
-        let hp = x - k * v1 - v2;
+        let hp = x - p.k * v1 - v2;
 
-        let m = spec.svf_morph.clamp(0.0, 1.0);
-        if m < 0.5 {
-            let t = m * 2.0;
+        if p.svf_morph < 0.5 {
+            let t = p.svf_morph * 2.0;
             lp * (1.0 - t) + bp * t
         } else {
-            let t = (m - 0.5) * 2.0;
+            let t = (p.svf_morph - 0.5) * 2.0;
             bp * (1.0 - t) + hp * t
         }
     }
 
     /// 2x-oversampled Zero-Delay-Feedback 4-pole nonlinear Ladder / Acid Diode filter.
     #[inline]
-    fn tick_ladder(
+    fn tick_ladder_coeffs(
         &mut self,
         input: f32,
-        cutoff_hz: f32,
-        spec: &FilterSpec,
-        diode_mode: bool,
+        gg: f32,
+        g2: f32,
+        g3: f32,
+        inv_den: f32,
+        p: &PreparedFilter,
     ) -> f32 {
-        let os_rate = self.sample_rate * 2.0;
-        let fc = cutoff_hz.clamp(20.0, self.sample_rate * 0.45);
-        let g = tan_f32(PI * fc / os_rate);
-        let gg = g / (1.0 + g);
-
-        let res = spec.resonance.clamp(0.0, 0.985);
-        // 4-pole ladder self-oscillates near k = 4.0; diode ladder pushes higher Q with feedback HPF coupling.
-        let k = if diode_mode {
-            powf_f32(res, 0.82) * 4.45
-        } else {
-            res * 4.05
-        };
-        let drive = spec.drive.clamp(0.5, 10.0);
-        let fb_hp_alpha = 1.0 - exp_f32(-TAU * 135.0 / os_rate);
         let mut out = 0.0f32;
-
+        let driven_in = fast_tanh(input * p.drive);
         for _ in 0..2 {
-            let g2 = gg * gg;
-            let g3 = g2 * gg;
-            let g4 = g3 * gg;
-            // Instantaneous feedback estimate across the 4 trapezoidal integrators:
             let s_est = g3 * self.s1 + g2 * self.s2 + gg * self.s3 + self.s4;
-            let fb = if diode_mode {
-                // Authentic 303 diode-ladder ~135 Hz feedback highpass prevents low-end mud at high resonance
-                self.fb_lp += fb_hp_alpha * (s_est - self.fb_lp);
+            let fb = if p.diode_mode {
+                self.fb_lp += p.fb_hp_alpha * (s_est - self.fb_lp);
                 fast_tanh((s_est - 0.65 * self.fb_lp) * 1.35)
             } else {
                 s_est
             };
-            let u_raw = (fast_tanh(input * drive) - k * fb) / (1.0 + k * g4);
-            let u = if diode_mode {
+            let u_raw = (driven_in - p.k * fb) * inv_den;
+            let u = if p.diode_mode {
                 fast_tanh(u_raw * 1.2)
             } else {
                 u_raw
@@ -641,13 +843,7 @@ impl VoiceFilter {
             self.s3 = flush_denormal_f32(self.s3);
             self.fb_lp = flush_denormal_f32(self.fb_lp);
 
-            // Compensate ladder passband gain drop at high resonance when in diode/acid mode.
-            let comp = if diode_mode {
-                1.0 + 0.45 * res
-            } else {
-                1.0 + 0.25 * res
-            };
-            out = y4 * comp;
+            out = y4 * p.comp;
         }
         out
     }
@@ -859,18 +1055,21 @@ impl MasterBus {
     }
 
     #[inline]
-    pub fn tick(&mut self, mut l: f32, mut r: f32, fx: &MasterFxSpec) -> (f32, f32) {
+    pub fn tick(&mut self, l: f32, r: f32, fx: &MasterFxSpec) -> (f32, f32) {
+        let p = PreparedMasterFx::new(self.sample_rate, fx);
+        self.tick_prepared(l, r, &p)
+    }
+
+    #[inline]
+    pub fn tick_prepared(&mut self, mut l: f32, mut r: f32, p: &PreparedMasterFx) -> (f32, f32) {
+        let fx = &p.fx;
         // 1. Asymmetric / Symmetric Overdrive
         if fx.drive_mix > 1e-3 {
             let drv = fx.drive_amount.clamp(1.0, 12.0);
             let asym = fx.drive_asymmetry.clamp(-0.6, 0.6);
             let wl = fast_tanh(l * drv + asym) - fast_tanh(asym);
             let wr = fast_tanh(r * drv + asym) - fast_tanh(asym);
-            let dc_alpha = if (self.sample_rate - 48_000.0).abs() < 0.5 {
-                0.002
-            } else {
-                1.0 - powf_f32(0.998, 48_000.0 / self.sample_rate)
-            };
+            let dc_alpha = p.drive_dc_alpha;
             self.drive_dc_l =
                 flush_denormal_f32(self.drive_dc_l + dc_alpha * (wl - self.drive_dc_l));
             self.drive_dc_r =
@@ -952,12 +1151,7 @@ impl MasterBus {
         // 5. 4-Channel Householder FDN Reverb
         if fx.reverb_mix > 1e-3 {
             let mut outs = [0.0f32; 4];
-            let raw_damp = fx.reverb_damping.clamp(0.05, 0.92);
-            let damp = if (self.sample_rate - 48_000.0).abs() < 0.5 {
-                raw_damp
-            } else {
-                powf_f32(raw_damp, 48_000.0 / self.sample_rate)
-            };
+            let damp = p.reverb_damp;
             for i in 0..4 {
                 let raw = self.fdn_bufs[i][self.fdn_idx[i]];
                 self.fdn_lp[i] = flush_denormal_f32(raw * (1.0 - damp) + self.fdn_lp[i] * damp);

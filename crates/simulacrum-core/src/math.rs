@@ -99,6 +99,18 @@ pub fn exp_f32(x: f32) -> f32 {
 }
 
 #[inline]
+pub fn exp2_f32(x: f32) -> f32 {
+    #[cfg(feature = "std")]
+    {
+        x.exp2()
+    }
+    #[cfg(not(feature = "std"))]
+    {
+        exp2_f64(f64::from(x)) as f32
+    }
+}
+
+#[inline]
 pub fn log2_f32(x: f32) -> f32 {
     #[cfg(feature = "std")]
     {
