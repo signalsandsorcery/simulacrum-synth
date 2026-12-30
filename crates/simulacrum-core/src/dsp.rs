@@ -5,8 +5,8 @@ use alloc::vec::Vec;
 use core::f32::consts::{FRAC_PI_2, PI, TAU};
 
 use crate::math::{
-    ceil_f32, cos_f64, exp_f32, floor_f32, ln_1p_f32, log2_f32, powf_f32, powf_f64, sin_f32,
-    sin_f64, sqrt_f32, sqrt_f64, tan_f32,
+    ceil_f32, cos_f64, exp_f32, fast_sin_f32, fast_tan_pos_f32, floor_f32, ln_1p_f32, log2_f32,
+    powf_f32, powf_f64, sin_f32, sin_f64, sqrt_f32, sqrt_f64,
 };
 use crate::patch::{
     AdsrSpec, FilterSpec, FilterTopology, HarmonicFrame, MasterFxSpec, WaveshaperSpec,
@@ -701,7 +701,7 @@ impl VoiceFilter {
             FilterTopology::Bypass => input,
             FilterTopology::ZdfSvf2Pole => {
                 let fc = cutoff_hz.clamp(20.0, p.nyq);
-                let g = tan_f32(PI * fc / self.sample_rate);
+                let g = fast_tan_pos_f32(PI * fc / self.sample_rate);
                 let a1 = 1.0 / (1.0 + g * (g + p.k));
                 let a2 = g * a1;
                 let a3 = g * a2;
@@ -709,7 +709,7 @@ impl VoiceFilter {
             }
             FilterTopology::ZdfLadder4Pole | FilterTopology::AcidDiodeLadder => {
                 let fc = cutoff_hz.clamp(20.0, p.ladder_nyq);
-                let g = tan_f32(PI * fc / (self.sample_rate * 2.0));
+                let g = fast_tan_pos_f32(PI * fc / (self.sample_rate * 2.0));
                 let gg = g / (1.0 + g);
                 let g2 = gg * gg;
                 let g3 = g2 * gg;
@@ -734,7 +734,7 @@ impl VoiceFilter {
             FilterTopology::Bypass => (in_l, in_r),
             FilterTopology::ZdfSvf2Pole => {
                 let fc = cutoff_hz.clamp(20.0, p.nyq);
-                let g = tan_f32(PI * fc / fl.sample_rate);
+                let g = fast_tan_pos_f32(PI * fc / fl.sample_rate);
                 let a1 = 1.0 / (1.0 + g * (g + p.k));
                 let a2 = g * a1;
                 let a3 = g * a2;
@@ -748,7 +748,7 @@ impl VoiceFilter {
             }
             FilterTopology::ZdfLadder4Pole | FilterTopology::AcidDiodeLadder => {
                 let fc = cutoff_hz.clamp(20.0, p.ladder_nyq);
-                let g = tan_f32(PI * fc / (fl.sample_rate * 2.0));
+                let g = fast_tan_pos_f32(PI * fc / (fl.sample_rate * 2.0));
                 let gg = g / (1.0 + g);
                 let g2 = gg * gg;
                 let g3 = g2 * gg;
@@ -1098,8 +1098,8 @@ impl MasterBus {
                 self.chorus_phase -= 1.0;
             }
             let phase32 = self.chorus_phase as f32;
-            let mod_l = sin_f32(phase32 * TAU);
-            let mod_r = sin_f32(phase32 * TAU + FRAC_PI_2);
+            let mod_l = fast_sin_f32(phase32 * TAU);
+            let mod_r = fast_sin_f32(phase32 * TAU + FRAC_PI_2);
             let base_samps = 0.009 * self.sample_rate;
             let depth_samps = (fx.chorus_depth_ms.clamp(0.2, 12.0) * 0.001) * self.sample_rate;
 

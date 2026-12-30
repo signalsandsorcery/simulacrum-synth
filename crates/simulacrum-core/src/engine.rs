@@ -12,9 +12,7 @@ use crate::dsp::{
     NonlinearWaveshaper, PreparedAdsr, PreparedFilter, PreparedMasterFx, PreparedWaveshaper, Rng32,
     TuningTable, VoiceFilter,
 };
-use crate::math::{
-    exp2_f32, exp_f32, floor_f32, fract_f32, fract_f64, powf_f32, sin_f32, sqrt_f32,
-};
+use crate::math::{exp2_f32, exp_f32, fast_exp2_f32, fast_sin_f32, fract_f64, powf_f32, sqrt_f32};
 use crate::patch::{
     AdsrSpec, FilterSpec, FilterTopology, FmGroupSpec, HarmonicFrame, PatchSpec, VirtualAnalogSpec,
     VoiceGeneratorSpec, VoiceMode, WaveshaperSpec, WavetableSpec,
@@ -928,14 +926,14 @@ impl SimulacrumEngine {
                 }
                 v.lfo_fade = (v.lfo_fade + lfo_fade_inc).min(1.0);
                 let lfo_phase32 = v.lfo_phase as f32;
-                let lfo_sine = sin_f32(lfo_phase32 * TAU);
+                let lfo_sine = fast_sin_f32(lfo_phase32 * TAU);
                 let lfo_tri = 1.0 - 4.0 * (lfo_phase32 - 0.5).abs();
                 let lfo_raw = if lfo_shape <= 0.5 {
                     let t = lfo_shape * 2.0;
                     lfo_sine * (1.0 - t) + lfo_tri * t
                 } else {
                     let t = (lfo_shape - 0.5) * 2.0;
-                    let quant = (floor_f32(lfo_phase32 * 4.0) * 0.5 - 0.75).clamp(-1.0, 1.0);
+                    let quant = (((lfo_phase32 * 4.0) as u32) as f32 * 0.5 - 0.75).clamp(-1.0, 1.0);
                     lfo_tri * (1.0 - t) + quant * t
                 };
                 let lfo_sig = lfo_raw * v.lfo_fade;
@@ -947,7 +945,7 @@ impl SimulacrumEngine {
                 let pitch_note = v.current_note + voice_bend_semi + vib_semi + chirp_semi;
                 if pitch_note != last_pitch_note {
                     last_pitch_note = pitch_note;
-                    last_base_hz = a4_hz * exp2_f32((pitch_note - 69.0) * (1.0 / 12.0));
+                    last_base_hz = a4_hz * fast_exp2_f32((pitch_note - 69.0) * (1.0 / 12.0));
                 }
                 let base_hz = last_base_hz;
 
@@ -1022,7 +1020,7 @@ impl SimulacrumEngine {
                         (key_oct + env_oct + acc_oct + lfo_oct + filter_const_oct).clamp(-6.0, 8.0);
                     if total_oct != last_total_oct {
                         last_total_oct = total_oct;
-                        last_fc = filter_cutoff_base * exp2_f32(total_oct);
+                        last_fc = filter_cutoff_base * fast_exp2_f32(total_oct);
                     }
                     (sig_l, sig_r) = VoiceFilter::process_stereo_prepared(
                         &mut v.filter_l,
@@ -1150,7 +1148,14 @@ impl SimulacrumEngine {
             // Bandlimited Pulse
             let mut pulse1 = if p1 < pw { 1.0 } else { -1.0 };
             pulse1 += poly_blep(p1, dt1);
-            let p1_pw = fract_f32(p1 + 1.0 - pw);
+            let p1_pw = {
+                let x = p1 - pw;
+                if x < 0.0 {
+                    x + 1.0
+                } else {
+                    x
+                }
+            };
             pulse1 -= poly_blep(p1_pw, dt1);
 
             v.phases[i] += dt1;
@@ -1167,7 +1172,17 @@ impl SimulacrumEngine {
                 if va.osc2_shape > 0.01 {
                     let mut sq2 = if p2 < 0.5 { 1.0 } else { -1.0 };
                     sq2 += poly_blep(p2, dt2);
-                    sq2 -= poly_blep(fract_f32(p2 + 0.5), dt2);
+                    sq2 -= poly_blep(
+                        {
+                            let x = p2 + 0.5;
+                            if x >= 1.0 {
+                                x - 1.0
+                            } else {
+                                x
+                            }
+                        },
+                        dt2,
+                    );
                     let m = va.osc2_shape.clamp(0.0, 1.0);
                     saw2 = saw2 * (1.0 - m) + sq2 * m;
                 } else if va.osc2_shape < -0.01 {
@@ -1188,7 +1203,7 @@ impl SimulacrumEngine {
 
         if va.sub_level > 1e-4 {
             let sub_dt = (drifted_dt * 0.5).clamp(1e-6, 0.46);
-            let sub_s = sin_f32(v.sub_phase * TAU) * va.sub_level;
+            let sub_s = fast_sin_f32(v.sub_phase * TAU) * va.sub_level;
             v.sub_phase += sub_dt;
             if v.sub_phase >= 1.0 {
                 v.sub_phase -= 1.0;
@@ -1232,14 +1247,14 @@ impl SimulacrumEngine {
             let hz = (base_hz * op.ratio + op.detune_hz).max(0.1);
             // Anti-alias FM operators whose base frequency exceeds Nyquist
             if hz * inv_sr < 0.47 {
-                let raw = sin_f32(v.fm_phases[i] * TAU + pm);
+                let raw = fast_sin_f32(v.fm_phases[i] * TAU + pm);
                 if i == 0 {
                     v.fm_op0_prev = 0.5 * (v.fm_op0_prev + raw);
                 }
                 op_out[i] = raw * amp;
                 v.fm_phases[i] += hz * inv_sr;
                 if v.fm_phases[i] >= 1.0 {
-                    v.fm_phases[i] -= floor_f32(v.fm_phases[i]);
+                    v.fm_phases[i] -= (v.fm_phases[i] as u32) as f32;
                 }
             }
         }

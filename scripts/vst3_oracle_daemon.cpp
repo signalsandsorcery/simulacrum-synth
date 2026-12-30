@@ -284,7 +284,7 @@ struct HostedVst3 {
             }
         }
 
-        // JUCE placeholder setupProcessing before real prepare (required by several VST3 synths!)
+        // Placeholder setupProcessing before real prepare (required by several VST3 synths!)
         ProcessSetup preSetup{kRealtime, kSample32, 1024, 44100.0};
         processor->setupProcessing(preSetup);
 

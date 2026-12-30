@@ -3,7 +3,7 @@
 //! Converts commercial desktop preset formats directly into raw VST3 `IComponent::setState` streams:
 //! - `.fxp` (`CcnK` / `FPCh` / `FBCh` — Xfer Serum, Surge XT, OB-Xf)
 //! - `.h2p` (u-he Diva / Repro / Hive `#pgm=<name>\n` text script)
-//! - `.vital` (Vital UTF-8 JSON wrapped in JUCE `VstW` + `CcnK`/`FBCh`/`Vita` container)
+//! - `.vital` (Vital UTF-8 JSON wrapped in `VstW` + `CcnK`/`FBCh`/`Vita` container)
 //! - `.nksf` (Native Instruments NKS RIFF container -> `PCHK[4..]` VST3 chunk)
 //! - `.vstpreset` (Steinberg VST3 preset container -> `Comp` chunk)
 
@@ -58,7 +58,7 @@ pub fn unwrap_preset_for_vst3(preset_path: &Path, raw_bytes: &[u8]) -> Result<Ve
         return Ok(out);
     }
 
-    // 3. Vital `.vital` JSON -> wrap in JUCE `VstW` (16 bytes) + `CcnK`/`FBCh`/`Vita` (160 bytes)
+    // 3. Vital `.vital` JSON -> wrap in `VstW` (16 bytes) + `CcnK`/`FBCh`/`Vita` (160 bytes)
     if ext == "vital" {
         if raw_bytes.starts_with(b"VstW") {
             return Ok(raw_bytes.to_vec());

@@ -351,3 +351,120 @@ fn sin_cos_f64(x: f64) -> (f64, f64) {
         _ => (-c, s),
     }
 }
+
+/// Fast `2^x` for real-time audio inner loops.
+///
+/// Uses native `std` intrinsics when `std` is enabled and a branchless IEEE-754 `f32`
+/// polynomial (max rel err `< 2e-7` on `[-126, 126]`) under `no_std`.
+#[inline(always)]
+pub fn fast_exp2_f32(x: f32) -> f32 {
+    #[cfg(feature = "std")]
+    {
+        x.exp2()
+    }
+    #[cfg(not(feature = "std"))]
+    {
+        let xc = if x >= -126.0 { x.min(126.0) } else { -126.0 };
+        let n = (xc + 126.5) as i32 - 126;
+        let f = xc - n as f32;
+        let y = f * core::f32::consts::LN_2;
+        let p = 1.0
+            + y * (1.0
+                + y * (0.5
+                    + y * (1.0 / 6.0 + y * (1.0 / 24.0 + y * (1.0 / 120.0 + y * (1.0 / 720.0))))));
+        p * f32::from_bits(((n + 127) as u32) << 23)
+    }
+}
+
+/// Fast `sin(x)` for real-time audio inner loops.
+///
+/// Uses native `std` intrinsics when `std` is enabled and a branchless IEEE-754 `f32`
+/// triangle-wave polynomial (max abs err `< 7e-6` for `|x| <= 100` rad) under `no_std`.
+#[inline(always)]
+pub fn fast_sin_f32(x: f32) -> f32 {
+    #[cfg(feature = "std")]
+    {
+        x.sin()
+    }
+    #[cfg(not(feature = "std"))]
+    {
+        const INV_TAU: f32 = 1.0 / core::f32::consts::TAU;
+        let u = x * INV_TAU;
+        let ur = ((u + 8192.5) as i32 - 8192) as f32;
+        let t = u - ur;
+        let z = (0.25 - (t.abs() - 0.25).abs()).copysign(t);
+        let w = z * core::f32::consts::TAU;
+        let w2 = w * w;
+        w * (1.0
+            - w2 * (1.0 / 6.0 - w2 * (1.0 / 120.0 - w2 * (1.0 / 5040.0 - w2 * (1.0 / 362_880.0)))))
+    }
+}
+
+/// Fast `tan(x)` for positive filter pre-warp angles `x in [0, 1.48]`.
+///
+/// Uses native `std` intrinsics when `std` is enabled and a branchless half-angle `[5/4]` Pade
+/// approximant (max rel err `< 9e-7` on `[0, 1.48]`) under `no_std`.
+#[inline(always)]
+pub fn fast_tan_pos_f32(x: f32) -> f32 {
+    #[cfg(feature = "std")]
+    {
+        x.tan()
+    }
+    #[cfg(not(feature = "std"))]
+    {
+        let xc = if x >= 0.0 { x.min(1.48) } else { 0.0 };
+        let h = 0.5 * xc;
+        let h2 = h * h;
+        let h4 = h2 * h2;
+        let num = h * (945.0 - 105.0 * h2 + h4);
+        let den = 945.0 - 420.0 * h2 + 15.0 * h4;
+        (2.0 * num * den) / (den * den - num * num)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn fast_exp2_matches_ref() {
+        for i in -1200..=1200 {
+            let x = i as f32 * 0.1;
+            let got = fast_exp2_f32(x);
+            let want = exp2_f32(x);
+            let rel = (got - want).abs() / want.max(1e-30);
+            assert!(
+                rel < 1e-6,
+                "fast_exp2_f32({x}): got={got} want={want} rel={rel}"
+            );
+        }
+    }
+
+    #[test]
+    fn fast_sin_matches_ref() {
+        for i in -2000..=2000 {
+            let x = i as f32 * 0.05;
+            let got = fast_sin_f32(x);
+            let want = sin_f32(x);
+            let err = (got - want).abs();
+            assert!(
+                err < 2e-5,
+                "fast_sin_f32({x}): got={got} want={want} err={err}"
+            );
+        }
+    }
+
+    #[test]
+    fn fast_tan_pos_matches_ref() {
+        for i in 1..=1475 {
+            let x = i as f32 * 0.001;
+            let got = fast_tan_pos_f32(x);
+            let want = tan_f32(x);
+            let rel = (got - want).abs() / want.max(1e-12);
+            assert!(
+                rel < 3e-6,
+                "fast_tan_pos_f32({x}): got={got} want={want} rel={rel}"
+            );
+        }
+    }
+}
