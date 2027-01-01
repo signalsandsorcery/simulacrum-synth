@@ -30,6 +30,7 @@ pub use taxonomy::{
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::dsp::{NonlinearWaveshaper, PreparedFilter, PreparedWaveshaper, VoiceFilter};
 
     #[test]
     fn default_patch_renders_clean_finite_audio() {
@@ -260,5 +261,92 @@ mod tests {
         let mut pass2_r = [0.0f32; 256];
         engine.process_block(&mut pass2, &mut pass2_r);
         assert_eq!(pass1, pass2, "reseed must yield bit-exact replay");
+    }
+
+    /// A test tone for the two sides, not the same and not in step.
+    fn two_sides(n: usize) -> (Vec<f32>, Vec<f32>) {
+        let tone = |step: f32| (0..n).map(|i| (i as f32 * step).sin() * 0.7).collect();
+        (tone(0.021), tone(0.034))
+    }
+
+    #[test]
+    fn a_stereo_filter_is_two_separate_filters() {
+        for topology in [
+            FilterTopology::ZdfSvf2Pole,
+            FilterTopology::ZdfLadder4Pole,
+            FilterTopology::AcidDiodeLadder,
+        ] {
+            let mut spec = SimulacrumEngine::default_patch().filter;
+            spec.topology = topology;
+            let prep = PreparedFilter::new(48_000.0, &spec);
+            let (left, mut right) = two_sides(4_000);
+            let mut alone = VoiceFilter::new(48_000.0);
+            let want_l: Vec<f32> = (left.iter())
+                .map(|x| alone.process_prepared(*x, 900.0, &prep))
+                .collect();
+            // Now and then the right side's input is the left side's output, or the left side's input.
+            for i in (0..right.len()).step_by(7) {
+                right[i] = want_l[i];
+            }
+            for i in (3..right.len()).step_by(7) {
+                right[i] = left[i];
+            }
+            let mut alone = VoiceFilter::new(48_000.0);
+            let (mut fl, mut fr) = (alone, alone);
+            for i in 0..left.len() {
+                let want_r = alone.process_prepared(right[i], 900.0, &prep);
+                let got = VoiceFilter::process_stereo_prepared(
+                    &mut fl, &mut fr, left[i], right[i], 900.0, &prep,
+                );
+                assert_eq!(got, (want_l[i], want_r), "{topology:?}, sample {i}");
+            }
+        }
+    }
+
+    #[test]
+    fn a_stereo_shaper_is_two_separate_shapers() {
+        let spec = WaveshaperSpec {
+            mix: 0.8,
+            pre_gain: 3.0,
+            ..Default::default()
+        };
+        let prep = PreparedWaveshaper::new(48_000.0, &spec);
+        let (left, mut right) = two_sides(4_000);
+        for i in (0..right.len()).step_by(7) {
+            right[i] = left[i];
+        }
+        let new = || NonlinearWaveshaper::new(48_000.0);
+        let (mut al, mut ar, mut sl, mut sr) = (new(), new(), new(), new());
+        for i in 0..left.len() {
+            let want = (
+                al.process_prepared(left[i], &prep),
+                ar.process_prepared(right[i], &prep),
+            );
+            let got = NonlinearWaveshaper::process_stereo_prepared(
+                &mut sl, &mut sr, left[i], right[i], &prep,
+            );
+            assert_eq!(got, want, "sample {i}");
+        }
+    }
+
+    #[test]
+    fn a_mono_sound_is_the_same_on_both_sides() {
+        let mut patch = SimulacrumEngine::default_patch();
+        if let VoiceGeneratorSpec::VirtualAnalog(va) = &mut patch.generator {
+            va.unison_voices = 1;
+        }
+        let mut engine = SimulacrumEngine::new(48_000.0);
+        engine.load_patch(patch);
+        for note in [36, 48, 55] {
+            engine.midi_event(0x90, note, 100);
+        }
+        for block in 0..400 {
+            if block == 300 {
+                engine.all_notes_off();
+            }
+            let (mut l, mut r) = ([0.0f32; 256], [0.0f32; 256]);
+            engine.process_block(&mut l, &mut r);
+            assert_eq!(l, r, "block {block}");
+        }
     }
 }

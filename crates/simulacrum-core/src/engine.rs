@@ -1034,13 +1034,13 @@ impl SimulacrumEngine {
 
                 // Optional per-voice post-filter learnable waveshaper
                 if per_voice_shaper {
-                    let mono_same = (sig_l - sig_r).abs() < 1e-6;
-                    sig_l = v.shaper_l.process_prepared(sig_l, &shaper_prep);
-                    if mono_same {
-                        sig_r = sig_l;
-                    } else {
-                        sig_r = v.shaper_r.process_prepared(sig_r, &shaper_prep);
-                    }
+                    (sig_l, sig_r) = NonlinearWaveshaper::process_stereo_prepared(
+                        &mut v.shaper_l,
+                        &mut v.shaper_r,
+                        sig_l,
+                        sig_r,
+                        &shaper_prep,
+                    );
                 }
 
                 // VCA with velocity sensitivity, accent boost, and tremolo
@@ -1063,13 +1063,13 @@ impl SimulacrumEngine {
             let mut mix_l = out_l[n];
             let mut mix_r = out_r[n];
             if bus_shaper {
-                let mono_same = (mix_l - mix_r).abs() < 1e-6;
-                mix_l = self.bus_shaper_l.process_prepared(mix_l, &shaper_prep);
-                if mono_same {
-                    mix_r = mix_l;
-                } else {
-                    mix_r = self.bus_shaper_r.process_prepared(mix_r, &shaper_prep);
-                }
+                (mix_l, mix_r) = NonlinearWaveshaper::process_stereo_prepared(
+                    &mut self.bus_shaper_l,
+                    &mut self.bus_shaper_r,
+                    mix_l,
+                    mix_r,
+                    &shaper_prep,
+                );
             }
             let (post_l, post_r) =
                 self.master_bus

@@ -581,7 +581,7 @@ pub fn eval_waveshaper_curve(x: f32, curve: &[f32; WAVESHAPER_POINTS]) -> f32 {
 }
 
 /// Allocation-free 2x-oversampled nonlinear waveshaper stage with pre-HPF, DC bias cancellation, and post-LPF.
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub struct NonlinearWaveshaper {
     sample_rate: f32,
     pre_hp_x: f32,
@@ -647,6 +647,25 @@ impl NonlinearWaveshaper {
         input * p.one_minus_mix + (wet * p.norm) * p.mix
     }
 
+    /// Processes a stereo pair, as two separate shapers would: one of them is worked out when both are in the same
+    /// state and get the same input.
+    #[inline]
+    pub fn process_stereo_prepared(
+        sl: &mut NonlinearWaveshaper,
+        sr: &mut NonlinearWaveshaper,
+        in_l: f32,
+        in_r: f32,
+        p: &PreparedWaveshaper,
+    ) -> (f32, f32) {
+        let twins = in_l == in_r && *sl == *sr;
+        let out_l = sl.process_prepared(in_l, p);
+        if twins {
+            *sr = *sl;
+            return (out_l, out_l);
+        }
+        (out_l, sr.process_prepared(in_r, p))
+    }
+
     #[inline]
     pub fn process(&mut self, input: f32, spec: &WaveshaperSpec) -> f32 {
         let p = PreparedWaveshaper::new(self.sample_rate, spec);
@@ -655,7 +674,7 @@ impl NonlinearWaveshaper {
 }
 
 /// Zero-Delay Feedback nonlinear per-voice filter (2-pole Cytomic SVF, 4-pole Ladder, and 303 Diode Ladder).
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub struct VoiceFilter {
     s1: f32,
     s2: f32,
@@ -721,6 +740,8 @@ impl VoiceFilter {
     }
 
     /// Processes a stereo pair sharing one pre-warped `tan_f32` cutoff evaluation per sample.
+    /// The result is that of two separate filters. Two that are in the same state and get the same input (a mono
+    /// voice) give the same output, so one of them is worked out and the other follows it.
     #[inline]
     pub fn process_stereo_prepared(
         fl: &mut VoiceFilter,
@@ -730,6 +751,7 @@ impl VoiceFilter {
         cutoff_hz: f32,
         p: &PreparedFilter,
     ) -> (f32, f32) {
+        let twins = in_l == in_r && *fl == *fr;
         match p.topology {
             FilterTopology::Bypass => (in_l, in_r),
             FilterTopology::ZdfSvf2Pole => {
@@ -739,7 +761,8 @@ impl VoiceFilter {
                 let a2 = g * a1;
                 let a3 = g * a2;
                 let out_l = fl.tick_svf_coeffs(in_l, a1, a2, a3, p);
-                let out_r = if (out_l - in_r).abs() < 1e-6 {
+                let out_r = if twins {
+                    *fr = *fl;
                     out_l
                 } else {
                     fr.tick_svf_coeffs(in_r, a1, a2, a3, p)
@@ -755,7 +778,8 @@ impl VoiceFilter {
                 let g4 = g3 * gg;
                 let inv_den = 1.0 / (1.0 + p.k * g4);
                 let out_l = fl.tick_ladder_coeffs(in_l, gg, g2, g3, inv_den, p);
-                let out_r = if (out_l - in_r).abs() < 1e-6 {
+                let out_r = if twins {
+                    *fr = *fl;
                     out_l
                 } else {
                     fr.tick_ladder_coeffs(in_r, gg, g2, g3, inv_den, p)
