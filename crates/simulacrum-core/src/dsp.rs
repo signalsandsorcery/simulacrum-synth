@@ -724,7 +724,7 @@ impl VoiceFilter {
                 let a1 = 1.0 / (1.0 + g * (g + p.k));
                 let a2 = g * a1;
                 let a3 = g * a2;
-                self.tick_svf_coeffs(input, a1, a2, a3, p)
+                Self::tick_svf_coeffs([self], [input], a1, a2, a3, p)[0]
             }
             FilterTopology::ZdfLadder4Pole | FilterTopology::AcidDiodeLadder => {
                 let fc = cutoff_hz.clamp(20.0, p.ladder_nyq);
@@ -734,7 +734,7 @@ impl VoiceFilter {
                 let g3 = g2 * gg;
                 let g4 = g3 * gg;
                 let inv_den = 1.0 / (1.0 + p.k * g4);
-                self.tick_ladder_coeffs(input, gg, g2, g3, inv_den, p)
+                Self::tick_ladder_coeffs([self], [input], gg, g2, g3, inv_den, p)[0]
             }
         }
     }
@@ -760,13 +760,12 @@ impl VoiceFilter {
                 let a1 = 1.0 / (1.0 + g * (g + p.k));
                 let a2 = g * a1;
                 let a3 = g * a2;
-                let out_l = fl.tick_svf_coeffs(in_l, a1, a2, a3, p);
-                let out_r = if twins {
+                if twins {
+                    let [out] = Self::tick_svf_coeffs([fl], [in_l], a1, a2, a3, p);
                     *fr = *fl;
-                    out_l
-                } else {
-                    fr.tick_svf_coeffs(in_r, a1, a2, a3, p)
-                };
+                    return (out, out);
+                }
+                let [out_l, out_r] = Self::tick_svf_coeffs([fl, fr], [in_l, in_r], a1, a2, a3, p);
                 (out_l, out_r)
             }
             FilterTopology::ZdfLadder4Pole | FilterTopology::AcidDiodeLadder => {
@@ -777,100 +776,117 @@ impl VoiceFilter {
                 let g3 = g2 * gg;
                 let g4 = g3 * gg;
                 let inv_den = 1.0 / (1.0 + p.k * g4);
-                let out_l = fl.tick_ladder_coeffs(in_l, gg, g2, g3, inv_den, p);
-                let out_r = if twins {
+                if twins {
+                    let [out] = Self::tick_ladder_coeffs([fl], [in_l], gg, g2, g3, inv_den, p);
                     *fr = *fl;
-                    out_l
-                } else {
-                    fr.tick_ladder_coeffs(in_r, gg, g2, g3, inv_den, p)
-                };
+                    return (out, out);
+                }
+                let [out_l, out_r] =
+                    Self::tick_ladder_coeffs([fl, fr], [in_l, in_r], gg, g2, g3, inv_den, p);
                 (out_l, out_r)
             }
         }
     }
 
-    #[inline]
-    fn tick_svf_coeffs(
-        &mut self,
-        input: f32,
+    /// The states of `N` filters side by side, one array a state.
+    #[inline(always)]
+    fn gather<const N: usize>(f: &[&mut VoiceFilter; N]) -> [[f32; N]; 5] {
+        [
+            lanes(|i| f[i].s1),
+            lanes(|i| f[i].s2),
+            lanes(|i| f[i].s3),
+            lanes(|i| f[i].s4),
+            lanes(|i| f[i].fb_lp),
+        ]
+    }
+
+    /// One step of `N` two-pole filters with the same coefficients. Each gives what it would give alone, bit for bit.
+    #[inline(always)]
+    fn tick_svf_coeffs<const N: usize>(
+        f: [&mut VoiceFilter; N],
+        input: [f32; N],
         a1: f32,
         a2: f32,
         a3: f32,
         p: &PreparedFilter,
-    ) -> f32 {
-        let x = fast_tanh(input * p.drive) * p.inv_sqrt_drive;
-        let v3 = x - self.s2;
-        let v1 = a1 * self.s1 + a2 * v3;
-        let v2 = self.s2 + a2 * self.s1 + a3 * v3;
-
-        self.s1 = flush_denormal_f32(fast_tanh(2.0 * v1 - self.s1));
-        self.s2 = flush_denormal_f32(2.0 * v2 - self.s2);
-
-        let lp = v2;
-        let bp = v1;
-        let hp = x - p.k * v1 - v2;
-
-        if p.svf_morph < 0.5 {
-            let t = p.svf_morph * 2.0;
-            lp * (1.0 - t) + bp * t
-        } else {
-            let t = (p.svf_morph - 0.5) * 2.0;
-            bp * (1.0 - t) + hp * t
+    ) -> [f32; N] {
+        let [s1, s2, ..] = Self::gather(&f);
+        let x: [f32; N] = lanes(|i| fast_tanh(input[i] * p.drive) * p.inv_sqrt_drive);
+        let v3: [f32; N] = lanes(|i| x[i] - s2[i]);
+        let v1: [f32; N] = lanes(|i| a1 * s1[i] + a2 * v3[i]);
+        let v2: [f32; N] = lanes(|i| s2[i] + a2 * s1[i] + a3 * v3[i]);
+        let n1: [f32; N] = lanes(|i| flush_denormal_f32(fast_tanh(2.0 * v1[i] - s1[i])));
+        let n2: [f32; N] = lanes(|i| flush_denormal_f32(2.0 * v2[i] - s2[i]));
+        for (i, f) in f.into_iter().enumerate() {
+            f.s1 = n1[i];
+            f.s2 = n2[i];
         }
+
+        lanes(|i| {
+            let (lp, bp, hp) = (v2[i], v1[i], x[i] - p.k * v1[i] - v2[i]);
+            if p.svf_morph < 0.5 {
+                let t = p.svf_morph * 2.0;
+                lp * (1.0 - t) + bp * t
+            } else {
+                let t = (p.svf_morph - 0.5) * 2.0;
+                bp * (1.0 - t) + hp * t
+            }
+        })
     }
 
-    /// 2x-oversampled Zero-Delay-Feedback 4-pole nonlinear Ladder / Acid Diode filter.
-    #[inline]
-    fn tick_ladder_coeffs(
-        &mut self,
-        input: f32,
+    /// One step of `N` 2x-oversampled Zero-Delay-Feedback 4-pole nonlinear Ladder / Acid Diode filters with the same
+    /// coefficients. Each gives what it would give alone, bit for bit.
+    #[inline(always)]
+    fn tick_ladder_coeffs<const N: usize>(
+        f: [&mut VoiceFilter; N],
+        input: [f32; N],
         gg: f32,
         g2: f32,
         g3: f32,
         inv_den: f32,
         p: &PreparedFilter,
-    ) -> f32 {
-        let mut out = 0.0f32;
-        let driven_in = fast_tanh(input * p.drive);
+    ) -> [f32; N] {
+        let [mut s1, mut s2, mut s3, mut s4, mut fb_lp] = Self::gather(&f);
+        let mut out = [0.0f32; N];
+        let driven_in: [f32; N] = lanes(|i| fast_tanh(input[i] * p.drive));
         for _ in 0..2 {
-            let s_est = g3 * self.s1 + g2 * self.s2 + gg * self.s3 + self.s4;
-            let fb = if p.diode_mode {
-                self.fb_lp += p.fb_hp_alpha * (s_est - self.fb_lp);
-                fast_tanh((s_est - 0.65 * self.fb_lp) * 1.35)
+            let s_est: [f32; N] = lanes(|i| g3 * s1[i] + g2 * s2[i] + gg * s3[i] + s4[i]);
+            let u: [f32; N] = if p.diode_mode {
+                fb_lp = lanes(|i| fb_lp[i] + p.fb_hp_alpha * (s_est[i] - fb_lp[i]));
+                let fb: [f32; N] = lanes(|i| fast_tanh((s_est[i] - 0.65 * fb_lp[i]) * 1.35));
+                lanes(|i| fast_tanh(((driven_in[i] - p.k * fb[i]) * inv_den) * 1.2))
             } else {
-                s_est
-            };
-            let u_raw = (driven_in - p.k * fb) * inv_den;
-            let u = if p.diode_mode {
-                fast_tanh(u_raw * 1.2)
-            } else {
-                u_raw
+                lanes(|i| (driven_in[i] - p.k * s_est[i]) * inv_den)
             };
 
-            let v1 = (u - self.s1) * gg;
-            let y1 = v1 + self.s1;
-            self.s1 = fast_tanh(y1 + v1);
+            let v1: [f32; N] = lanes(|i| (u[i] - s1[i]) * gg);
+            let y1: [f32; N] = lanes(|i| v1[i] + s1[i]);
+            let v2: [f32; N] = lanes(|i| (y1[i] - s2[i]) * gg);
+            let y2: [f32; N] = lanes(|i| v2[i] + s2[i]);
+            let v3: [f32; N] = lanes(|i| (y2[i] - s3[i]) * gg);
+            let y3: [f32; N] = lanes(|i| v3[i] + s3[i]);
+            let v4: [f32; N] = lanes(|i| (y3[i] - s4[i]) * gg);
+            let y4: [f32; N] = lanes(|i| v4[i] + s4[i]);
 
-            let v2 = (y1 - self.s2) * gg;
-            let y2 = v2 + self.s2;
-            self.s2 = y2 + v2;
+            s1 = lanes(|i| flush_denormal_f32(fast_tanh(y1[i] + v1[i])));
+            s2 = lanes(|i| flush_denormal_f32(y2[i] + v2[i]));
+            s3 = lanes(|i| flush_denormal_f32(y3[i] + v3[i]));
+            s4 = lanes(|i| flush_denormal_f32(fast_tanh(y4[i] + v4[i])));
+            fb_lp = lanes(|i| flush_denormal_f32(fb_lp[i]));
 
-            let v3 = (y2 - self.s3) * gg;
-            let y3 = v3 + self.s3;
-            self.s3 = y3 + v3;
-
-            let v4 = (y3 - self.s4) * gg;
-            let y4 = v4 + self.s4;
-            self.s4 = flush_denormal_f32(fast_tanh(y4 + v4));
-            self.s1 = flush_denormal_f32(self.s1);
-            self.s2 = flush_denormal_f32(self.s2);
-            self.s3 = flush_denormal_f32(self.s3);
-            self.fb_lp = flush_denormal_f32(self.fb_lp);
-
-            out = y4 * p.comp;
+            out = lanes(|i| y4[i] * p.comp);
+        }
+        for (i, f) in f.into_iter().enumerate() {
+            (f.s1, f.s2, f.s3, f.s4, f.fb_lp) = (s1[i], s2[i], s3[i], s4[i], fb_lp[i]);
         }
         out
     }
+}
+
+/// One value for each of `N` filters.
+#[inline(always)]
+fn lanes<const N: usize>(f: impl FnMut(usize) -> f32) -> [f32; N] {
+    core::array::from_fn(f)
 }
 
 /// Double-precision (`f64`) Biquad EQ section for fixed body resonances and shelves.
