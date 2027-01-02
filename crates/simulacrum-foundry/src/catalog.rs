@@ -2,7 +2,7 @@
 //! - Hybrid Metadata + Acoustic Forensics Mapper -> 24 `OFFICIAL_PRESET_CATEGORIES` + 44 `-Low`/`-Hi` Desktop Buckets + Web `InstrumentType` Role
 //! - Two-Tier Deduplication Ledger (`source_sha256` pre-probe fast skip + `afp1` deterministic acoustic fingerprint post-probe skip)
 //! - Same-Name Collision Disambiguator (`"Reese"` vs `"Reese (Pack B)"` / `"Reese (2)"`)
-//! - Automated Held-Out Sequence QA Gate & Dual S&S Manifest Writer (`preset-manifest.json` + `desktop-category-manifest.json`)
+//! - Automated Held-Out Sequence QA Gate & S&S Manifest Writer (`preset-manifest.json`)
 
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::path::{Path, PathBuf};
@@ -604,7 +604,7 @@ pub struct WebPresetManifest {
     pub presets: Vec<WebManifestPresetEntry>,
 }
 
-/// Desktop `EnginePresetService` 44-bucket compatible manifest (`desktop-category-manifest.json`).
+/// Desktop `EnginePresetService` 44-bucket compatible manifest (`desktop-category-manifest.json`) of older libraries. Nothing writes it any more.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DesktopCategoryManifest {
     pub plugin: String,
@@ -1230,7 +1230,7 @@ pub struct CrawlOptions {
 /// - Maps every preset to the 24 official S&S categories + 44 Desktop `-Low`/`-Hi` buckets + Web `role`
 /// - Disambiguates same-name distinct sounds
 /// - Runs held-out musical sequence QA gate (with 1 automatic 2x-generation retry on borderline patches)
-/// - Incrementally flushes `preset-manifest.json`, `desktop-category-manifest.json`, and `crawl-report.json`
+/// - Incrementally flushes `preset-manifest.json` and `crawl-report.json`
 pub fn crawl_preset_bank<F>(
     bank_dir: &Path,
     out_library: &Path,

@@ -15,12 +15,12 @@ Modern music production is trapped behind heavy, platform-locked desktop plugins
 Simulacrum flips synthesizer design upside down:
 1. **Treat any synthesizer patch as an acoustic black box.** Simulacrum's **Foundry** sends a diagnostic MIDI probe suite into any hosted instrument (`.vst3`, `.component`, or headless C++ `.dylib`/`.so`)—sweeping octaves, velocities, staccato/sustain gates, overlapping legato slides, polyphonic chords, and host tempos (`100` vs `140 BPM`).
 2. **Listen with a deterministic perceptual ear.** A 48-band Log-ERB / Gammatone auditory filterbank + 3-scale Multi-Resolution STFT analyzer extracts harmonic wavetable trajectories (`[Early, Mid, Sustain]`), filter & loudness contours, RC glide circuits, LFO modulation, and nonlinear saturation.
-3. **Distill a featherweight micro-synth twin (`PatchSpec`).** A bi-level symbolic + `SEP-CMA-ES` evolutionary solver synthesizes a self-contained **3–8 KB JSON `PatchSpec`** (zero copyrighted samples, zero proprietary ROMs, zero ML runtime weights).
-4. **Play anywhere at native speed.** The `#![forbid(unsafe_code)]`, allocation-free **`simulacrum-core`** engine and **~319 KB `simulacrum_abi.wasm`** module render every compiled patch identically on macOS, Linux, Windows, iOS/Android browsers (`AudioWorklet`), and embedded Rust hosts.
+3. **Distill a featherweight micro-synth twin (`PatchSpec`).** A bi-level symbolic + `SEP-CMA-ES` evolutionary solver synthesizes a self-contained **3–10 KB JSON `PatchSpec`** (zero copyrighted samples, zero proprietary ROMs, zero ML runtime weights).
+4. **Play anywhere at native speed.** The `#![forbid(unsafe_code)]`, allocation-free **`simulacrum-core`** engine and **~340 KB `simulacrum_abi.wasm`** module render every compiled patch on macOS, Linux, Windows, iOS/Android browsers (`AudioWorklet`), and embedded Rust hosts.
 
 Out of the box, this repository ships **both**:
 - **The complete self-training Foundry & utilities** (`simulacrum` CLI, native VST3 render daemon, Python `pedalboard` AU/VST3 bridge, open-source C++ synth oracle builder, library merger & deduplicator, and library sanitizer).
-- **A ready-to-play 3,369-patch library (`library/`)** covering all **24** Signals & Sorcery instrument categories (`Basses`, `Leads`, `Pads`, `Keys`, `Plucks`, `Brass`, `Mallets`, `Arps`, `Strings`, `Choirs`, `Bells`, `FX`, and more), verified on held-out musical MIDI phrases at **`1.68 dB` mean MR-STFT error** and **`0.960` mean timbre cosine similarity**.
+- **A ready-to-play 3,369-patch library (`library/`)** covering all **24** Signals & Sorcery instrument categories (`Synths`, `Basses`, `Plucks`, `Pads`, `Keys`, `Brass`, `FX`, `Rhythms`, `Organs`, `Strings`, `Winds`, `Vocals`, and more; `Kicks`, `Snares`, `Hats` and `808s` have only a few), verified on held-out musical MIDI phrases at **`1.68 dB` mean MR-STFT error** and **`0.960` mean timbre cosine similarity**.
 
 ---
 
@@ -48,7 +48,7 @@ Out of the box, this repository ships **both**:
                │  3. Emits portable JSON + Two-Tier SHA-256 / Acoustic Dedup Ledger
                ▼
 ┌──────────────────────────────┐
-│   PatchSpec JSON (3–8 KB)    │ ──► simulacrum-core (Rust)  &  simulacrum_abi.wasm (319 KB WebAudio)
+│   PatchSpec JSON (3–10 KB)   │ ──► simulacrum-core (Rust)  &  simulacrum_abi.wasm (340 KB WebAudio)
 └──────────────────────────────┘
 ```
 
@@ -71,7 +71,7 @@ Desktop Rust and WebAssembly builds match within **`< 0.05 dB` MR-STFT** across 
 
 ## Step 0: Prerequisites & 60-Second Setup
 
-You only need the standard **Rust toolchain** (`1.78+`) to play patches, embed the engine, compile WebAssembly, or run the Foundry.
+You only need the standard **Rust toolchain** (`1.87+`) to play patches, embed the engine, compile WebAssembly, or run the Foundry.
 
 - **macOS:** `xcode-select --install` + [rustup.rs](https://rustup.rs)
 - **Linux (Ubuntu/Debian):** `sudo apt-get install build-essential clang pkg-config git` + [rustup.rs](https://rustup.rs)
@@ -91,7 +91,7 @@ rustup target add wasm32-unknown-unknown
 # Run the unit + ABI roundtrip + deduplication test suite
 cargo test --workspace
 
-# Build the release CLI (`target/release/simulacrum`) and 319 KB Wasm synth (`simulacrum_abi.wasm`)
+# Build the release CLI (`target/release/simulacrum`) and 340 KB Wasm synth (`simulacrum_abi.wasm`)
 cargo build --release --workspace
 cargo build --release --target wasm32-unknown-unknown -p simulacrum-abi
 ```
@@ -267,7 +267,14 @@ chmod +x ./scripts/pedalboard_vst_oracle.py
 ![The playback engine takes a PatchSpec and MIDI, synthesizes up to 16 voices, filters each voice, then mixes and processes the stereo output.](docs/images/playback-engine.png)
 
 ### Option 1: Pure Rust (`simulacrum-core`)
-`simulacrum-core` has `#![forbid(unsafe_code)]`, zero runtime allocations on the audio thread, and depends only on `serde` / `serde_json` for loading `PatchSpec` JSONs:
+`simulacrum-core` has `#![forbid(unsafe_code)]`, zero runtime allocations on the audio thread, and depends only on `serde` / `serde_json` for loading `PatchSpec` JSONs. It also builds without the standard library (`default-features = false`), and it takes MPE (`set_mpe_mode`) and your own tuning (`set_tuning_table`).
+
+The crates are not on crates.io yet, so take them from this repository:
+
+```toml
+[dependencies]
+simulacrum-core = { git = "https://github.com/signalsandsorcery/simulacrum-synth", rev = "<a commit>" }
+```
 
 ```rust
 use simulacrum_core::SimulacrumEngine;
@@ -276,7 +283,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let sample_rate = 48_000.0;
     let mut engine = SimulacrumEngine::new(sample_rate);
 
-    // Load any compiled 3-8 KB PatchSpec JSON directly from bytes
+    // Load any compiled 3-10 KB PatchSpec JSON directly from bytes
     let json_bytes = std::fs::read("patches/04_fm_crystal_tines_ep.json")?;
     engine.load_patch_bytes(&json_bytes)?;
 
@@ -296,7 +303,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 ```
 
 ### Option 2: Browser WebAssembly `AudioWorklet` (`simulacrum-abi`)
-`simulacrum-abi` compiles to a standalone **~319 KB** `wasm32-unknown-unknown` module implementing Signals & Sorcery's `WEB_INSTRUMENT_ABI_V1` (`0x46574901`). Drop [`crates/simulacrum-abi/web/simulacrum_standalone.worklet.mjs`](crates/simulacrum-abi/web/simulacrum_standalone.worklet.mjs) + `simulacrum_abi.wasm` into any web app:
+`simulacrum-abi` compiles to a standalone **~340 KB** `wasm32-unknown-unknown` module implementing Signals & Sorcery's `WEB_INSTRUMENT_ABI_V1` (`0x46574901`). Drop [`crates/simulacrum-abi/web/simulacrum_standalone.worklet.mjs`](crates/simulacrum-abi/web/simulacrum_standalone.worklet.mjs) + `simulacrum_abi.wasm` into any web app:
 
 ```js
 // 1. Register the standalone AudioWorklet processor
@@ -335,7 +342,7 @@ synthNode.port.onmessage = ({ data }) => {
 | :--- | :--- |
 | `simulacrum render` | Render any `PatchSpec` JSON (`--patch`) to a 48 kHz stereo `.wav` (`--out`) using an automatic or chosen musical phrase (`--phrase auto\|bass\|chords\|keys`). |
 | `simulacrum compile` | Probe a single external synth patch (`--vst3`, `--oracle-lib`, or `--oracle-cmd`) and inverse-compile a `PatchSpec` JSON (`--out-patch`), with optional held-out A/B WAV output (`--out-renders`). |
-| `simulacrum crawl` | Recursively distill an entire preset bank (`--bank-dir`) into a deduplicated, QA-gated Simulacrum library (`--out-library`) with `preset-manifest.json` + `desktop-category-manifest.json`. |
+| `simulacrum crawl` | Recursively distill an entire preset bank (`--bank-dir`) into a deduplicated, QA-gated Simulacrum library (`--out-library`) with one `preset-manifest.json`. |
 | `simulacrum merge-libraries` | Deterministically merge multiple parallel shard crawls (`--inputs a,b,c`) into one unified library (`--out-library`) with full two-tier deduplication. |
 | `simulacrum benchmark` | Run the reproducible 9-patch cross-architecture blind benchmark across Open303, MSFA DX7, and OB-Xf and emit `target/validation/VALIDATION_REPORT.md` + paired A/B WAVs. |
 
@@ -348,7 +355,7 @@ synthNode.port.onmessage = ({ data }) => {
 | [`crates/simulacrum-core`](crates/simulacrum-core) | `#![forbid(unsafe_code)]`, realtime-safe synth engine: mip-mapped 2D harmonic wavetables (`[Early, Mid, Sustain]`), dual PolyBLEP VA oscillators, 4-operator FM with feedback, 2x-oversampled ZDF SVF / 4-pole Ladder / Acid-Diode filters, 17-knot `NonlinearWaveshaper`, mono-legato RC glide + accent circuits, 3-band `BodyEq`, stereo BBD `Chorus`, `Delay`, 4-channel Householder FDN `Reverb`, 8 MIDI CC Macros, and 24/44 S&S taxonomy + FIPS 180-4 `SHA-256`. |
 | [`crates/simulacrum-abi`](crates/simulacrum-abi) | `WEB_INSTRUMENT_ABI_V1` (`0x46574901`) C FFI & `wasm32-unknown-unknown` target + [`simulacrum_headless.worklet.mjs`](crates/simulacrum-abi/web/simulacrum_headless.worklet.mjs). |
 | [`crates/simulacrum-foundry`](crates/simulacrum-foundry) | Active MIDI Probe Suite, Log-ERB & Multi-Resolution STFT perceptual analyzer, Bi-Level Symbolic + `SEP-CMA-ES` inverse compiler, native VST3 daemon pool, and two-tier deduplicating batch crawler. |
-| [`library/`](library) | **3,369** QA-verified Simulacrum `PatchSpec` JSON presets + Web (`preset-manifest.json`) and Desktop (`desktop-category-manifest.json`) category indexes. |
+| [`library/`](library) | **3,369** QA-verified Simulacrum `PatchSpec` JSON presets + their index by category (`preset-manifest.json`). |
 | [`patches/`](patches) | **9** reference benchmark `PatchSpec` JSONs from the cross-architecture validation suite ([`VALIDATION_REPORT.md`](VALIDATION_REPORT.md)). |
 | [`scripts/`](scripts) | Turnkey build & training utilities: `build-oracles.sh`, `build-vst3-daemon.sh`, `vst3_oracle_daemon.cpp`, `pedalboard_vst_oracle.py`, `sanitize-library.py`, and `smoke-test-wasm.mjs`. |
 

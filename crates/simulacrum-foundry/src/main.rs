@@ -84,7 +84,7 @@ enum Commands {
     /// Unattended batch patch foundry crawler: recursively imports presets from a folder,
     /// skips duplicates via two-tier signatures (`source_sha256` + `afp1` acoustic fingerprint),
     /// maps to S&S 24/44 official preset categories, gates on held-out musical sequences,
-    /// and emits Web Lab `preset-manifest.json` + Desktop `desktop-category-manifest.json`.
+    /// and emits one index, `preset-manifest.json`.
     Crawl {
         /// Human-readable source synthesizer name (e.g. "Serum", "Diva", "Surge XT", "OB-Xf", "MSFA DX7").
         #[arg(long)]
@@ -92,7 +92,7 @@ enum Commands {
         /// Folder (or single preset file) to crawl recursively for presets.
         #[arg(long)]
         bank_dir: PathBuf,
-        /// Output library directory (receives `patches/*.json`, `preset-manifest.json`, `desktop-category-manifest.json`).
+        /// Output library directory (receives `patches/*.json` and `preset-manifest.json`).
         #[arg(long)]
         out_library: PathBuf,
         /// Path to a WEB_INSTRUMENT_ABI_V1 shared library (.dylib / .so).
@@ -545,9 +545,8 @@ fn main() -> Result<(), String> {
                 summary.total_catalog_presets
             );
             println!(
-                "    Manifests: {}/preset-manifest.json & {}/desktop-category-manifest.json",
-                out_library.display(),
-                out_library.display()
+                "    Manifest: {}",
+                out_library.join("preset-manifest.json").display()
             );
             Ok(())
         }
