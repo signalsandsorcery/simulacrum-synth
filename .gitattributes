@@ -1,0 +1,3 @@
+# The manifest names the SHA-256 of every patch: the files keep their bytes, also where Git is set to turn line ends into
+# CRLF, as it is on Windows unless told otherwise.
+library/** -text
