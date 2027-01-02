@@ -4,6 +4,8 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
+# Not on crates.io yet.
+publish = false
 description = "WEB_INSTRUMENT_ABI_V1 (0x46574901) C ABI and WebAssembly wrapper for Simulacrum Synth"
 
 [lib]
